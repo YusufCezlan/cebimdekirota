@@ -41,6 +41,12 @@ $(function () {
     $('#limit-kartlari').html(kategoriIdleri('gider').map(limitKarti).join(''));
   }
 
+  function limitleriGoster() {
+    genelDurumuGoster();
+    kartlariGoster();
+    kartlariFiltrele();
+  }
+
   // --- Kategori butonları ve arama (jQuery fadeIn, fadeOut) ---
   function kartlariFiltrele() {
     const grup = $('.filtre-butonu.active').data('grup');
@@ -78,9 +84,7 @@ $(function () {
 
     veri.limitler[id] = Number($('#limit-tutar').val());
     kaydet('limitler');
-    genelDurumuGoster();
-    kartlariGoster();
-    kartlariFiltrele();
+    limitleriGoster();
 
     bootstrap.Modal.getInstance('#limitModal').hide();
     this.reset();
@@ -135,7 +139,8 @@ $(function () {
     hedefleriHesapla();
   });
 
-  genelDurumuGoster();
-  kartlariGoster();
   hedefleriHesapla();
+
+  // --- Ay değiştikçe limitleri yenile ---
+  aySeciciyiBaslat(limitleriGoster);
 });

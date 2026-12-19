@@ -70,40 +70,37 @@
           <div class="col-lg-6">
             <p class="badge text-bg-light border mb-3 px-3 py-2"><i class="bi bi-stars text-warning"></i> Kişisel bütçe takibi</p>
             <h1 id="hero-baslik">Paranın nereye gittiğini <span>tek ekranda</span> gör.</h1>
-            <p class="lead text-muted-2 mt-3">Günlük gelir ve giderlerini kaydet, kategori bazlı grafiklerle incele, ay sonunda raporunu al. Bütçeni tahminle değil verilerle yönet.</p>
+            <p class="lead text-muted-2 mt-3">Gelir ve giderlerini kaydet, gelecek ayları planla, bütçeni verilerle yönet.</p>
             <div class="d-flex flex-wrap gap-2 mt-4">
               <a class="btn btn-brand btn-lg" href="islemler.html#yeni-islem"><i class="bi bi-plus-lg"></i> İşlem Ekle</a>
               <a class="btn btn-outline-brand btn-lg" href="aylik-rapor.html"><i class="bi bi-bar-chart-line"></i> Aylık Raporu Gör</a>
             </div>
-            <ul class="hero-points">
-              <li><i class="bi bi-check-circle-fill"></i> Kategori bazlı grafikler</li>
-              <li><i class="bi bi-check-circle-fill"></i> Aylık rapor</li>
-              <li><i class="bi bi-check-circle-fill"></i> Bütçe limitleri</li>
-            </ul>
           </div>
-          <div class="col-lg-6">
-            <img class="img-fluid" src="img/hero-illustration.svg" width="560" height="420"
+          <div class="col-lg-6 d-none d-lg-block text-center">
+            <img class="img-fluid hero-gorsel" src="img/hero-illustration.svg" width="560" height="420"
                  alt="Bakiye, halka grafik ve sütun grafik gösteren bütçe paneli illüstrasyonu">
           </div>
         </div>
       </div>
     </section>
 
-    <!-- --- Bilgi Uyarısı (Alert) --- -->
-    <div class="container mt-4">
-      <div class="alert alert-info alert-dismissible fade show d-flex align-items-start gap-2" role="alert">
-        <i class="bi bi-info-circle-fill mt-1"></i>
-        <div>Başlangıçtaki rakamlar <strong>örnek verilerdir</strong>. İşlem ekledikçe tüm hesaplar güncellenir ve kayıtların yalnızca bu tarayıcıda saklanır.</div>
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Uyarıyı kapat"></button>
-      </div>
-    </div>
-
     <!-- --- Aylık Özet Kutuları --- -->
-    <section class="section pt-3" aria-labelledby="ozet-baslik">
+    <section class="section pt-4" aria-labelledby="ozet-baslik">
       <div class="container">
+        <!-- --- Hızlı Menü ve Ay Seçici --- -->
+        <div class="arac-cubugu">
+          <nav class="hizli-menu" aria-label="Tablolar ve raporlar">
+            <a href="islemler.html"><i class="bi bi-list-ul"></i> İşlemler</a>
+            <a href="aylik-rapor.html"><i class="bi bi-bar-chart-line"></i> Aylık Rapor</a>
+            <a href="kategoriler.html"><i class="bi bi-pie-chart"></i> Kategoriler</a>
+            <a href="butce.html"><i class="bi bi-bullseye"></i> Bütçe</a>
+          </nav>
+          <div class="ay-secici" id="ay-secici"></div>
+        </div>
+
         <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-3">
           <div>
-            <h2 class="section-title" id="ozet-baslik">Kasım 2026 özeti</h2>
+            <h2 class="section-title" id="ozet-baslik"><span class="ay-adi"></span> özeti</h2>
             <p class="section-lead mb-0">Bu ayın gelir, gider ve birikim durumu.</p>
           </div>
         </div>
@@ -111,9 +108,9 @@
           <div class="col-sm-6 col-xl-3">
             <article class="card card-soft card-hover h-100"><div class="card-body stat-card">
               <span class="stat-icon"><i class="bi bi-wallet2"></i></span>
-              <div><p class="stat-label">Güncel bakiye</p>
+              <div><p class="stat-label">Ay sonu bakiyesi</p>
                 <p class="stat-value" id="ozet-bakiye"></p>
-                <p class="stat-note">Tüm hesaplar toplamı</p></div>
+                <p class="stat-note">Bu aya kadarki net toplam</p></div>
             </div></article>
           </div>
           <div class="col-sm-6 col-xl-3">
@@ -121,7 +118,7 @@
               <span class="stat-icon is-income"><i class="bi bi-arrow-down-left-circle"></i></span>
               <div><p class="stat-label">Toplam gelir</p>
                 <p class="stat-value text-income" id="ozet-gelir"></p>
-                <span id="fark-gelir"></span> <small class="text-muted-2">Ekim'e göre</small></div>
+                <span id="fark-gelir"></span> <small class="d-block text-muted-2">geçen aya göre</small></div>
             </div></article>
           </div>
           <div class="col-sm-6 col-xl-3">
@@ -129,7 +126,7 @@
               <span class="stat-icon is-expense"><i class="bi bi-arrow-up-right-circle"></i></span>
               <div><p class="stat-label">Toplam gider</p>
                 <p class="stat-value text-expense" id="ozet-gider"></p>
-                <span id="fark-gider"></span> <small class="text-muted-2">Ekim'e göre</small></div>
+                <span id="fark-gider"></span> <small class="d-block text-muted-2">geçen aya göre</small></div>
             </div></article>
           </div>
           <div class="col-sm-6 col-xl-3">
@@ -141,6 +138,43 @@
             </div></article>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- --- Bütçe Durumu Tablosu --- -->
+    <section class="section pt-0" aria-labelledby="durum-baslik">
+      <div class="container">
+        <div class="card card-soft"><div class="card-body">
+          <div class="card-title-row">
+            <h2 id="durum-baslik">Bütçe durumu</h2>
+            <a class="btn btn-outline-brand btn-sm" href="butce.html">Hedefleri gör</a>
+          </div>
+            <p class="small text-muted-2">Limiti değiştir; kalan tutar ve ilerleme çubuğu otomatik hesaplansın.</p>
+            <div class="table-responsive">
+              <table class="table table-modern tablo-hesap" id="butce-tablosu">
+                <caption class="visually-hidden">Kategorilere göre limit, harcanan ve kalan tutarlar</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Kategori</th>
+                    <th scope="col">Limit (₺)</th>
+                    <th scope="col" class="text-end">Harcanan</th>
+                    <th scope="col" class="text-end">Kalan</th>
+                    <th scope="col">İlerleme</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+                <tfoot>
+                  <tr>
+                    <td>Toplam</td>
+                    <td data-etiket="Limit" id="toplam-limit"></td>
+                    <td class="amount" data-etiket="Harcanan" id="toplam-harcanan"></td>
+                    <td class="amount kalan" data-etiket="Kalan"></td>
+                    <td class="cubuk-hucresi"><div class="meter"><span></span></div><small class="oran"></small></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+        </div></div>
       </div>
     </section>
 
@@ -176,45 +210,14 @@
       </div>
     </section>
 
-    <!-- --- Bütçe Durumu Tablosu --- -->
-    <section class="section pt-0" aria-labelledby="durum-baslik">
-      <div class="container">
-        <div class="card card-soft"><div class="card-body">
-          <div class="card-title-row">
-            <h2 id="durum-baslik">Bütçe durumu</h2>
-            <button type="button" class="btn btn-outline-brand btn-sm" id="tablo-gizle"
-                    aria-expanded="true" aria-controls="butce-tablosu-alani">Tabloyu gizle</button>
-          </div>
-          <div id="butce-tablosu-alani">
-            <p class="small text-muted-2">Limiti değiştir; kalan tutar ve ilerleme çubuğu otomatik hesaplansın.</p>
-            <div class="table-responsive">
-              <table class="table table-modern tablo-hesap" id="butce-tablosu">
-                <caption class="visually-hidden">Kategorilere göre limit, harcanan ve kalan tutarlar</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Kategori</th>
-                    <th scope="col">Limit (₺)</th>
-                    <th scope="col" class="text-end">Harcanan</th>
-                    <th scope="col" class="text-end">Kalan</th>
-                    <th scope="col">İlerleme</th>
-                  </tr>
-                </thead>
-                <tbody></tbody>
-                <tfoot>
-                  <tr>
-                    <td>Toplam</td>
-                    <td data-etiket="Limit" id="toplam-limit"></td>
-                    <td class="amount" data-etiket="Harcanan" id="toplam-harcanan"></td>
-                    <td class="amount kalan" data-etiket="Kalan"></td>
-                    <td class="cubuk-hucresi"><div class="meter"><span></span></div><small class="oran"></small></td>
-                  </tr>
-                </tfoot>
-              </table>
-            </div>
-          </div>
-        </div></div>
+    <!-- --- Bilgi Uyarısı (Alert) --- -->
+    <div class="container mb-5">
+      <div class="alert alert-info alert-dismissible fade show d-flex align-items-start gap-2" role="alert">
+        <i class="bi bi-info-circle-fill mt-1"></i>
+        <div>Başlangıçtaki rakamlar <strong>örnek verilerdir</strong>. İşlem ekledikçe tüm hesaplar güncellenir ve kayıtların yalnızca bu tarayıcıda saklanır.</div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Uyarıyı kapat"></button>
       </div>
-    </section>
+    </div>
 
     <!-- --- Nasıl Çalışır (Carousel) --- -->
     <section class="section pt-0" aria-labelledby="nasil-baslik">

@@ -1,56 +1,34 @@
-/* rapor.js | Aylık rapor kutuları, grafikler ve karşılaştırma tabloları */
+/* rapor.js | Aylık rapor kutuları, karşılaştırma tabloları ve grafikler */
 
 $(function () {
-  const ekim = GECMIS_AYLAR.at(-1);
-  const kasim = { ad: 'Kasım', gelir: turToplami('gelir'), gider: turToplami('gider') };
-  const aylar = [...GECMIS_AYLAR, kasim];
-  const net = kasim.gelir - kasim.gider;
-  const tasarruf = yuzdeYaz(yuzdeBul(net, kasim.gelir));
+  // Bir ayın gelir, gider ve net toplamı
+  function ayOzeti(ay) {
+    const gelir = turToplami('gelir', ay);
+    const gider = turToplami('gider', ay);
+    return { ay: ay, gelir: gelir, gider: gider, net: gelir - gider };
+  }
 
   // --- Özet kutuları ---
-  $('#rapor-gelir').text(para(kasim.gelir));
-  $('#rapor-gider').text(para(kasim.gider));
-  $('#rapor-net').text(para(net));
-  $('#rapor-oran').text(tasarruf);
-  $('#rapor-gelir-fark').html(farkRozeti(kasim.gelir, ekim.gelir, true));
-  $('#rapor-gider-fark').html(farkRozeti(kasim.gider, ekim.gider, false));
-  $('#rapor-net-fark').html(farkRozeti(net, ekim.gelir - ekim.gider, true));
-
-  // --- Son 6 ay grafiği ---
-  const enBuyuk = Math.max(...aylar.flatMap(ay => [ay.gelir, ay.gider]));
-
-  $('#ay-grafigi').html(aylar.map(ay => `
-    <div class="chart-group">
-      <div class="chart-bar bar-income" style="--h:${yuzdeBul(ay.gelir, enBuyuk)}" title="${ay.ad} gelir: ${para(ay.gelir)}"></div>
-      <div class="chart-bar bar-expense" style="--h:${yuzdeBul(ay.gider, enBuyuk)}" title="${ay.ad} gider: ${para(ay.gider)}"></div>
-    </div>`).join(''));
-  $('#ay-etiketleri').html(aylar.map(ay => `<span>${ay.ad.slice(0, 3)}</span>`).join(''));
-
-  // --- Haftalık gider ---
-  const haftalar = [0, 0, 0, 0];
-
-  veri.islemler.forEach(islem => {
-    if (KATEGORILER[islem.kategori].tur === 'gelir') return;
-    const gun = Number(islem.tarih.slice(-2));
-    const hafta = Math.min(Math.ceil(gun / 7), 4); // 29 ve 30. günler 4. haftaya eklenir
-    haftalar[hafta - 1] += islem.tutar;
-  });
-
-  $('#haftalik-gider').html(haftalar.map((tutar, sira) => `
-    <div class="chart-hbar">
-      <span>${sira + 1}. hafta</span>
-      ${cubuk(yuzdeBul(tutar, Math.max(...haftalar)), 'is-over')}
-      <b>${para(tutar)}</b>
-    </div>`).join(''));
+  function ozetiGoster(secili, onceki) {
+    $('#rapor-gelir').text(para(secili.gelir));
+    $('#rapor-gider').text(para(secili.gider));
+    $('#rapor-net').text(para(secili.net));
+    $('#rapor-oran').text(yuzdeYaz(yuzdeBul(secili.net, secili.gelir)));
+    $('#rapor-gelir-fark').html(farkRozeti(secili.gelir, onceki.gelir, true));
+    $('#rapor-gider-fark').html(farkRozeti(secili.gider, onceki.gider, false));
+    $('#rapor-net-fark').html(farkRozeti(secili.net, onceki.net, true));
+  }
 
   // --- Aylık karşılaştırma tablosu ---
-  $('#ay-tablosu').html(aylar.map(ay => `
-    <tr>
-      <th scope="row">${ay.ad} 2026</th>
-      <td class="amount amount-gelir">${para(ay.gelir)}</td>
-      <td class="amount amount-gider">${para(ay.gider)}</td>
-      <td class="amount">${para(ay.gelir - ay.gider)}</td>
-    </tr>`).join(''));
+  function ayTablosunuGoster(aylar) {
+    $('#ay-tablosu').html(aylar.map(kayit => `
+      <tr class="${kayit.ay === veri.ay ? 'secili-satir' : ''}">
+        <th scope="row">${ayYaz(kayit.ay)}</th>
+        <td class="amount amount-gelir">${para(kayit.gelir)}</td>
+        <td class="amount amount-gider">${para(kayit.gider)}</td>
+        <td class="amount">${para(kayit.net)}</td>
+      </tr>`).join(''));
+  }
 
   // --- Kategori değişimi tablosu ---
   function degisimSatiri(baslik, eski, yeni) {
@@ -62,15 +40,63 @@ $(function () {
     </tr>`;
   }
 
-  $('#degisim-tablosu').html(kategoriIdleri('gider')
-    .map(id => degisimSatiri(kategoriRozeti(id), EKIM_GIDERLERI[id], kategoriToplami(id))).join(''));
-  $('#degisim-toplam').html(degisimSatiri('Toplam', ekim.gider, kasim.gider));
+  function degisimTablosunuGoster(secili, onceki) {
+    $('#degisim-tablosu').html(kategoriIdleri('gider')
+      .map(id => degisimSatiri(kategoriRozeti(id), kategoriToplami(id, onceki.ay), kategoriToplami(id))).join(''));
+    $('#degisim-toplam').html(degisimSatiri('Toplam', onceki.gider, secili.gider));
+  }
+
+  // --- Son 6 ay grafiği ---
+  function ayGrafiginiGoster(aylar) {
+    const enBuyuk = Math.max(...aylar.flatMap(kayit => [kayit.gelir, kayit.gider]));
+
+    $('#ay-grafigi').html(aylar.map(kayit => `
+      <div class="chart-group">
+        <div class="chart-bar bar-income" style="--h:${yuzdeBul(kayit.gelir, enBuyuk)}" title="${ayYaz(kayit.ay)} gelir: ${para(kayit.gelir)}"></div>
+        <div class="chart-bar bar-expense" style="--h:${yuzdeBul(kayit.gider, enBuyuk)}" title="${ayYaz(kayit.ay)} gider: ${para(kayit.gider)}"></div>
+      </div>`).join(''));
+    $('#ay-etiketleri').html(aylar.map(kayit => `<span>${ayYaz(kayit.ay, 'short')}</span>`).join(''));
+  }
+
+  // --- Haftalık gider ---
+  function haftalikGideriGoster() {
+    const haftalar = [0, 0, 0, 0];
+
+    ayinIslemleri().forEach(islem => {
+      if (KATEGORILER[islem.kategori].tur === 'gelir') return;
+      const gun = Number(islem.tarih.slice(8));
+      const hafta = Math.min(Math.ceil(gun / 7), 4); // 29, 30 ve 31. günler 4. haftaya eklenir
+      haftalar[hafta - 1] += islem.tutar;
+    });
+
+    $('#haftalik-gider').html(haftalar.map((tutar, sira) => `
+      <div class="chart-hbar">
+        <span>${sira + 1}. hafta</span>
+        ${cubuk(yuzdeBul(tutar, Math.max(...haftalar)), 'is-over')}
+        <b>${para(tutar)}</b>
+      </div>`).join(''));
+  }
 
   // --- Değerlendirme yazıları ---
-  const asanlar = limitiAsanlar();
-  $('#genel-durum').text(`Kasım ayında ${para(kasim.gelir)} gelir ve ${para(kasim.gider)} gider var. Tasarruf oranı ${tasarruf}.`);
-  $('#dikkat').text(asanlar ? `Limiti aşan kategoriler: ${asanlar}.` : 'Bu ay limiti aşan kategori yok.');
+  function degerlendirmeyiYaz(secili) {
+    const asanlar = limitiAsanlar();
+    const oran = yuzdeYaz(yuzdeBul(secili.net, secili.gelir));
 
-  // --- Yazdır / PDF ---
-  $('#yazdir').on('click', () => window.print());
+    $('#genel-durum').text(`${ayYaz(secili.ay)} ayında ${para(secili.gelir)} gelir ve ${para(secili.gider)} gider var. Tasarruf oranı ${oran}.`);
+    $('#dikkat').text(asanlar ? `Limiti aşan kategoriler: ${asanlar}.` : 'Bu ay limiti aşan kategori yok.');
+  }
+
+  // --- Ay değiştikçe sayfayı yenile ---
+  aySeciciyiBaslat(() => {
+    const aylar = [-5, -4, -3, -2, -1, 0].map(fark => ayOzeti(ayKaydir(veri.ay, fark)));
+    const secili = aylar[5];
+    const onceki = aylar[4];
+
+    ozetiGoster(secili, onceki);
+    ayTablosunuGoster(aylar);
+    degisimTablosunuGoster(secili, onceki);
+    ayGrafiginiGoster(aylar);
+    haftalikGideriGoster();
+    degerlendirmeyiYaz(secili);
+  });
 });

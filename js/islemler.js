@@ -1,24 +1,25 @@
-/* islemler.js | İşlem ekleme, silme ve toplamların hesaplanması */
+/* islemler.js | İşlem ekleme, aylık tekrar, silme ve toplamların hesaplanması */
 
 $(function () {
+  const TEKRAR_SINIRI = 60; // En fazla 60 ay (5 yıl) ileriye tekrar
   const $form = $('#islem-formu');
   const silModal = new bootstrap.Modal('#silModal');
-  let silinecekId = null;
+  let silinecek = null;
 
   // --- Listeyi ve toplamları göster ---
   function listeyiGoster() {
     const gelir = turToplami('gelir');
     const gider = turToplami('gider');
     const oran = yuzdeBul(gider, gelir);
-    const satirlar = siraliIslemler().map(islem => islemSatiri(islem, true)).join('');
+    const islemler = siraliIslemler();
 
-    $('#islem-listesi').html(satirlar || '<tr><td colspan="6" class="text-center py-4">Henüz işlem yok.</td></tr>');
-    $('#kayit-sayisi').text(`${veri.islemler.length} kayıt`);
-    $('#toplam-gelir').text('+' + para(gelir));
-    $('#toplam-gider').text('-' + para(gider));
+    $('#islem-listesi').html(islemler.map(islem => islemSatiri(islem, true)).join('') || bosSatir(6));
+    $('#kayit-sayisi').text(`${islemler.length} kayıt`);
+    $('#toplam-gelir').text((gelir ? '+' : '') + para(gelir));
+    $('#toplam-gider').text((gider ? '-' : '') + para(gider));
     $('#toplam-net').text(para(gelir - gider));
 
-    $('#harcama-orani').text(yuzdeYaz(oran));
+    $('#harcama-notu').text(gelir > 0 ? `Gelirin ${yuzdeYaz(oran)} kadarı harcandı` : 'Bu ay için gelir kaydı yok');
     cubuguAyarla($('#harcama-cubugu'), oran, limitDurumu(oran).cubuk);
   }
 
@@ -30,9 +31,40 @@ $(function () {
   }
 
   $('input[name="tur"]').on('change', kategorileriDoldur);
-  $form.on('reset', () => setTimeout(kategorileriDoldur)); // Form sıfırlandıktan sonra çalışır
 
-  // --- Not alanını aç / kapat (jQuery slideToggle) ---
+  // --- Aylık tekrar: "hangi aya kadar" seçenekleri ---
+  function tekrarAylariniDoldur() {
+    const tarih = $('#tarih').val();
+    if (!tarih) return;
+
+    const ilkAy = tarih.slice(0, 7);
+    const oncekiSecim = $('#tekrar-son').val();
+    const aylar = Array.from({ length: TEKRAR_SINIRI }, (_, sira) => ayKaydir(ilkAy, sira + 1));
+
+    $('#tekrar-son')
+      .html(aylar.map(ay => `<option value="${ay}">${ayYaz(ay)}</option>`).join(''))
+      .val(aylar.includes(oncekiSecim) ? oncekiSecim : aylar[10]); // Başlangıçta toplam 12 ay
+    tekrarOzetiniYaz();
+  }
+
+  function tekrarOzetiniYaz() {
+    const tarih = $('#tarih').val();
+    const sonAy = $('#tekrar-son').val();
+    const gun = Number(tarih.slice(8));
+    const adet = aylikTarihler(tarih, sonAy).length;
+    const kisaAyNotu = gun > 28 ? ' Kısa aylarda ayın son günü kullanılır.' : '';
+
+    $('#tekrar-ozet').text(`Her ayın ${gun}. günü, ${ayYaz(sonAy)} dahil ${adet} kayıt eklenir.${kisaAyNotu}`);
+  }
+
+  $('#tarih').on('change', tekrarAylariniDoldur);
+  $('#tekrar-son').on('change', tekrarOzetiniYaz);
+
+  // --- Tekrar ve not alanlarını aç / kapat (jQuery slideDown, slideUp, slideToggle) ---
+  $('#tekrar').on('change', function () {
+    $('#tekrar-alani').stop(true, true)[this.checked ? 'slideDown' : 'slideUp'](250);
+  });
+
   $('#not-butonu').on('click', function () {
     const acikMi = $(this).attr('aria-expanded') === 'true';
     $('#not-alani').slideToggle(250);
@@ -42,23 +74,36 @@ $(function () {
   // --- Yeni işlem ekle ---
   $form.on('submit', function (olay) {
     olay.preventDefault();
+    const tarih = $('#tarih').val();
     const kategori = $('#kategori').val();
+    const tekrarMi = $('#tekrar').is(':checked');
+    const tarihler = tekrarMi ? aylikTarihler(tarih, $('#tekrar-son').val()) : [tarih];
+    const kimlik = Date.now();
 
-    veri.islemler.push({
-      id: Date.now(),
-      tarih: $('#tarih').val(),
+    tarihler.forEach((gun, sira) => veri.islemler.push({
+      id: kimlik + sira,
+      seri: tekrarMi ? kimlik : null, // Birlikte eklenen kayıtların ortak numarası
+      tarih: gun,
       kategori: kategori,
       tutar: Number($('#tutar').val()),
       aciklama: $('#aciklama').val().trim(),
       not: $('#not').val().trim()
-    });
+    }));
 
     kaydet('islemler');
-    listeyiGoster();
+    ayiDegistir(tarih.slice(0, 7)); // Eklenen kaydın ayını göster
     this.reset();
-    bildir('İşlem kaydedildi.');
+    bildir(tekrarMi ? `${tarihler.length} ay için kayıt eklendi.` : `İşlem ${ayYaz(veri.ay)} ayına kaydedildi.`);
     limitiKontrolEt(kategori);
   });
+
+  // --- Form temizlenince seçimleri başa al ---
+  $form.on('reset', () => setTimeout(() => { // Form sıfırlandıktan sonra çalışır
+    kategorileriDoldur();
+    $('#tekrar-son').empty(); // Süre yeniden 12 ay olsun
+    tekrarAylariniDoldur();
+    $('#tekrar-alani').stop(true, true).slideUp(250);
+  }));
 
   // --- Gider limite yaklaştıysa uyar ---
   function limitiKontrolEt(id) {
@@ -67,20 +112,32 @@ $(function () {
     if (yuzde >= 90) bildir(`${KATEGORILER[id].ad}: limitin ${yuzdeYaz(yuzde)} kadarı kullanıldı.`, 'warning');
   }
 
-  // --- İşlem sil ---
+  // --- Silme penceresi ---
   $('#islem-listesi').on('click', '.sil-butonu', function () {
-    silinecekId = $(this).data('id');
+    const id = String($(this).data('id'));
+    silinecek = veri.islemler.find(islem => String(islem.id) === id);
+    $('#sil-seri, #sil-seri-notu').toggleClass('d-none', !silinecek.seri);
     silModal.show();
   });
 
-  $('#sil-onayla').on('click', function () {
+  function sil(silinsinMi, mesaj) {
     silModal.hide();
-    veri.islemler = veri.islemler.filter(islem => islem.id !== silinecekId);
+    veri.islemler = veri.islemler.filter(islem => !silinsinMi(islem));
     kaydet('islemler');
-    $(`.sil-butonu[data-id="${silinecekId}"]`).closest('tr').fadeOut(300, listeyiGoster);
-    bildir('İşlem silindi.', 'danger');
-  });
+    $(`.sil-butonu[data-id="${silinecek.id}"]`).closest('tr').fadeOut(300, () => ayiDegistir(veri.ay));
+    bildir(mesaj, 'danger');
+  }
 
+  $('#sil-onayla').on('click', () => sil(islem => islem.id === silinecek.id, 'İşlem silindi.'));
+
+  $('#sil-seri').on('click', () => sil(
+    islem => islem.seri === silinecek.seri && islem.tarih >= silinecek.tarih,
+    'Bu kayıt ve sonraki tekrarları silindi.'
+  ));
+
+  // --- Başlangıç: bugünün tarihi ve seçili ay ---
+  $('#tarih').prop('defaultValue', new Date().toLocaleDateString('sv-SE')); // YYYY-AA-GG biçimi
   kategorileriDoldur();
-  listeyiGoster();
+  tekrarAylariniDoldur();
+  aySeciciyiBaslat(listeyiGoster);
 });

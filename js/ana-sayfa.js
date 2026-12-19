@@ -1,34 +1,43 @@
-/* ana-sayfa.js | Özet kutuları, son işlemler ve bütçe durumu tablosu */
+/* ana-sayfa.js | Özet kutuları, bütçe durumu tablosu ve son işlemler */
 
 $(function () {
-  const gelir = turToplami('gelir');
-  const gider = turToplami('gider');
-  const net = gelir - gider;
-  const ekim = GECMIS_AYLAR.at(-1);
-
   // --- Özet kutuları ---
-  $('#ozet-bakiye').text(para(DEVREDEN_BAKIYE + net));
-  $('#ozet-gelir').text(para(gelir));
-  $('#ozet-gider').text(para(gider));
-  $('#ozet-oran').text(yuzdeYaz(yuzdeBul(net, gelir)));
-  $('#ozet-net').text(para(net));
-  $('#fark-gelir').html(farkRozeti(gelir, ekim.gelir, true));
-  $('#fark-gider').html(farkRozeti(gider, ekim.gider, false));
+  function ozetiGoster() {
+    const gelir = turToplami('gelir');
+    const gider = turToplami('gider');
+    const oncekiAy = ayKaydir(veri.ay, -1);
+
+    $('#ozet-bakiye').text(para(aySonuBakiyesi()));
+    $('#ozet-gelir').text(para(gelir));
+    $('#ozet-gider').text(para(gider));
+    $('#ozet-oran').text(yuzdeYaz(yuzdeBul(gelir - gider, gelir)));
+    $('#ozet-net').text(para(gelir - gider));
+    $('#fark-gelir').html(farkRozeti(gelir, turToplami('gelir', oncekiAy), true));
+    $('#fark-gider').html(farkRozeti(gider, turToplami('gider', oncekiAy), false));
+  }
 
   // --- Son işlemler ve en çok harcananlar ---
-  $('#son-islemler').html(siraliIslemler().slice(0, 5).map(islem => islemSatiri(islem)).join(''));
-  $('#en-coklar').html(siraliKategoriler('gider').slice(0, 4).map(id => kategoriSatiri(id, gider)).join(''));
+  function listeleriGoster() {
+    const satirlar = siraliIslemler().slice(0, 5).map(islem => islemSatiri(islem)).join('');
+    const gider = turToplami('gider');
+
+    $('#son-islemler').html(satirlar || bosSatir(5));
+    $('#en-coklar').html(siraliKategoriler('gider').slice(0, 4).map(id => kategoriSatiri(id, gider)).join(''));
+  }
 
   // --- Bütçe durumu tablosu: satırları oluştur ---
-  $('#butce-tablosu tbody').html(kategoriIdleri('gider').map(id => `
-    <tr data-kategori="${id}">
-      <td>${kategoriRozeti(id)}</td>
-      <td data-etiket="Limit (₺)"><input type="number" class="form-control form-control-sm tutar-girdisi" min="1" value="${veri.limitler[id]}"
-                 aria-label="${KATEGORILER[id].ad} limiti"></td>
-      <td class="amount" data-etiket="Harcanan">${para(kategoriToplami(id))}</td>
-      <td class="amount kalan" data-etiket="Kalan"></td>
-      <td class="cubuk-hucresi"><div class="meter"><span></span></div><small class="oran"></small></td>
-    </tr>`).join(''));
+  function tabloyuOlustur() {
+    $('#butce-tablosu tbody').html(kategoriIdleri('gider').map(id => `
+      <tr data-kategori="${id}">
+        <td>${kategoriRozeti(id)}</td>
+        <td data-etiket="Limit (₺)"><input type="number" class="form-control form-control-sm tutar-girdisi" min="1"
+            value="${veri.limitler[id]}" aria-label="${KATEGORILER[id].ad} limiti"></td>
+        <td class="amount" data-etiket="Harcanan">${para(kategoriToplami(id))}</td>
+        <td class="amount kalan" data-etiket="Kalan"></td>
+        <td class="cubuk-hucresi"><div class="meter"><span></span></div><small class="oran"></small></td>
+      </tr>`).join(''));
+    tabloyuHesapla();
+  }
 
   // --- Bütçe durumu tablosu: kalan tutarı ve çubuğu hesapla ---
   function satiriHesapla($satir, limit, harcanan) {
@@ -42,6 +51,7 @@ $(function () {
 
   function tabloyuHesapla() {
     const toplamLimit = topla(Object.values(veri.limitler));
+    const gider = turToplami('gider');
 
     $('#butce-tablosu tbody tr').each(function () {
       const id = $(this).data('kategori');
@@ -64,12 +74,10 @@ $(function () {
     tabloyuHesapla();
   });
 
-  // --- Tabloyu gizle / göster (jQuery slideToggle) ---
-  $('#tablo-gizle').on('click', function () {
-    const acikMi = $(this).attr('aria-expanded') === 'true';
-    $('#butce-tablosu-alani').slideToggle(300);
-    $(this).attr('aria-expanded', !acikMi).text(acikMi ? 'Tabloyu göster' : 'Tabloyu gizle');
+  // --- Ay değiştikçe sayfayı yenile ---
+  aySeciciyiBaslat(() => {
+    ozetiGoster();
+    tabloyuOlustur();
+    listeleriGoster();
   });
-
-  tabloyuHesapla();
 });

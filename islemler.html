@@ -71,12 +71,23 @@
         </ol>
       </nav>
       <h1>Gelir ve Gider İşlemleri</h1>
-      <p>Yeni işlem ekle, önceki kayıtlarını listele.</p>
+      <p>Geçmiş, bugünkü veya gelecek aylardaki gelir ve giderlerini ekle.</p>
     </div>
   </section>
 
   <main id="icerik" class="section">
     <div class="container">
+      <!-- --- Hızlı Menü ve Ay Seçici --- -->
+      <div class="arac-cubugu">
+        <nav class="hizli-menu" aria-label="Tablolar ve raporlar">
+          <a class="active" aria-current="page" href="islemler.html"><i class="bi bi-list-ul"></i> İşlemler</a>
+          <a href="aylik-rapor.html"><i class="bi bi-bar-chart-line"></i> Aylık Rapor</a>
+          <a href="kategoriler.html"><i class="bi bi-pie-chart"></i> Kategoriler</a>
+          <a href="butce.html"><i class="bi bi-bullseye"></i> Bütçe</a>
+        </nav>
+        <div class="ay-secici" id="ay-secici"></div>
+      </div>
+
       <div class="row g-4">
 
         <!-- --- Yeni İşlem Formu --- -->
@@ -105,7 +116,17 @@
 
                 <div class="mb-3">
                   <label for="tarih" class="form-label">Tarih</label>
-                  <input type="date" class="form-control" id="tarih" name="tarih" value="2026-11-30" min="2026-11-01" max="2026-11-30" required>
+                  <input type="date" class="form-control" id="tarih" name="tarih" min="2000-01-01" max="2099-12-31" required>
+                </div>
+
+                <div class="form-check form-switch mb-3">
+                  <input class="form-check-input" type="checkbox" role="switch" id="tekrar" name="tekrar">
+                  <label class="form-check-label" for="tekrar">Her ay aynı gün tekrarla</label>
+                </div>
+                <div class="mb-3" id="tekrar-alani">
+                  <label for="tekrar-son" class="form-label">Hangi aya kadar?</label>
+                  <select class="form-select" id="tekrar-son" name="tekrar_son" aria-describedby="tekrar-ozet"></select>
+                  <p class="form-text mb-0" id="tekrar-ozet"></p>
                 </div>
 
                 <div class="mb-3">
@@ -140,14 +161,14 @@
           <section class="card card-soft" aria-labelledby="liste-baslik">
             <div class="card-body">
               <div class="card-title-row">
-                <h2 id="liste-baslik">Kasım 2026 işlemleri</h2>
+                <h2 id="liste-baslik"><span class="ay-adi"></span> işlemleri</h2>
                 <span class="badge text-bg-secondary" id="kayit-sayisi"></span>
               </div>
-              <p class="small mb-2">Gelirin <strong id="harcama-orani"></strong> kadarı harcandı</p>
+              <p class="small mb-2" id="harcama-notu"></p>
               <div class="meter mb-4" id="harcama-cubugu"><span></span></div>
               <div class="table-responsive">
                 <table class="table table-modern">
-                  <caption class="visually-hidden">Kasım 2026 gelir ve gider işlemleri</caption>
+                  <caption class="visually-hidden">Seçili ayın gelir ve gider işlemleri</caption>
                   <thead>
                     <tr>
                       <th scope="col">Tarih</th><th scope="col">Açıklama</th><th scope="col">Kategori</th>
@@ -177,9 +198,13 @@
           <h2 class="modal-title h5" id="silBaslik">İşlemi sil</h2>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
         </div>
-        <div class="modal-body">Bu işlemi silmek istediğine emin misin? Bu işlem geri alınamaz.</div>
+        <div class="modal-body">
+          Bu işlemi silmek istediğine emin misin? Silinen kayıt geri alınamaz.
+          <p class="small text-muted-2 mt-2 mb-0" id="sil-seri-notu">Bu kayıt her ay tekrarlanıyor. Yalnızca bu ayı veya bu ay ile sonrasını silebilirsin.</p>
+        </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Vazgeç</button>
+          <button type="button" class="btn btn-outline-danger" id="sil-seri">Bunu ve sonrakileri sil</button>
           <button type="button" class="btn btn-danger" id="sil-onayla"><i class="bi bi-trash3"></i> Sil</button>
         </div>
       </div>

@@ -21,27 +21,44 @@ $(function () {
     $(`#${tur}-liste`).html(idler.map(id => kategoriSatiri(id, toplam)).join(''));
   }
 
-  dagilimiGoster('gider');
-  dagilimiGoster('gelir');
-
   // --- Tutara göre sıralama ---
-  const giderler = siraliKategoriler('gider');
-  const enYuksek = kategoriToplami(giderler[0]);
+  function siralamayiGoster() {
+    const giderler = siraliKategoriler('gider');
+    const enYuksek = kategoriToplami(giderler[0]);
 
-  $('#siralama').html(giderler.map(id => `
-    <div class="chart-hbar cat-${id}">
-      <span>${KATEGORILER[id].ad}</span>
-      ${cubuk(yuzdeBul(kategoriToplami(id), enYuksek))}
-      <b>${para(kategoriToplami(id))}</b>
-    </div>`).join(''));
+    $('#siralama').html(giderler.map(id => `
+      <div class="chart-hbar cat-${id}">
+        <span>${KATEGORILER[id].ad}</span>
+        ${cubuk(yuzdeBul(kategoriToplami(id), enYuksek))}
+        <b>${para(kategoriToplami(id))}</b>
+      </div>`).join(''));
+  }
 
   // --- Kısa notlar ---
-  const degisim = id => yuzdeBul(kategoriToplami(id) - EKIM_GIDERLERI[id], EKIM_GIDERLERI[id]);
-  const enAzalan = [...giderler].sort((a, b) => degisim(a) - degisim(b))[0];
+  function notlariGoster() {
+    const oncekiAy = ayKaydir(veri.ay, -1);
+    const enYuksek = siraliKategoriler('gider')[0];
+    const pay = yuzdeBul(kategoriToplami(enYuksek), turToplami('gider'));
 
-  $('#en-yuksek').text(KATEGORILER[giderler[0]].ad);
-  $('#en-yuksek-pay').text(yuzdeYaz(yuzdeBul(enYuksek, turToplami('gider'))));
-  $('#en-azalan').text(KATEGORILER[enAzalan].ad);
-  $('#en-azalan-fark').html(farkRozeti(kategoriToplami(enAzalan), EKIM_GIDERLERI[enAzalan], false));
-  $('#limit-asan').text(limitiAsanlar() || 'Yok');
+    // Geçen aya göre yüzde olarak en çok azalan kategori
+    const degisim = id => yuzdeBul(kategoriToplami(id) - kategoriToplami(id, oncekiAy), kategoriToplami(id, oncekiAy));
+    const enAzalan = kategoriIdleri('gider').sort((a, b) => degisim(a) - degisim(b))[0];
+    const azalanVarMi = degisim(enAzalan) < 0;
+
+    $('#en-yuksek').text(pay > 0 ? KATEGORILER[enYuksek].ad : 'Yok');
+    $('#en-yuksek-pay').text(yuzdeYaz(pay));
+    $('#en-azalan').text(azalanVarMi ? KATEGORILER[enAzalan].ad : 'Yok');
+    $('#en-azalan-fark').html(azalanVarMi
+      ? farkRozeti(kategoriToplami(enAzalan), kategoriToplami(enAzalan, oncekiAy), false)
+      : 'azalan kategori yok');
+    $('#limit-asan').text(limitiAsanlar() || 'Yok');
+  }
+
+  // --- Ay değiştikçe sayfayı yenile ---
+  aySeciciyiBaslat(() => {
+    dagilimiGoster('gider');
+    dagilimiGoster('gelir');
+    siralamayiGoster();
+    notlariGoster();
+  });
 });
