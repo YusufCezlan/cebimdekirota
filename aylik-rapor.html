@@ -7,21 +7,22 @@
   <title>Aylık Rapor | Bütçem</title>
   <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 
-  <!-- Bootstrap 5 ve Bootstrap Icons (CDN) -->
+  <!-- --- Bootstrap 5 ve Bootstrap Icons --- -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-  <!-- Google Fonts: 3 palet icin gereken aileler. Palet secilince kullanilmayanlari silin -->
+  <!-- --- Google Fonts --- -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&family=Poppins:wght@600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Site stilleri: once degiskenler, sonra ortak stiller -->
+  <!-- --- Site Stilleri ve Tema --- -->
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/tema.js"></script>
 </head>
 <body>
-  <!-- ===== Ust menu (tum sayfalarda ayni) ===== -->
+  <!-- --- Üst Menü --- -->
   <header class="site-header sticky-top">
     <nav class="navbar navbar-expand-lg" aria-label="Ana menü">
       <div class="container">
@@ -29,6 +30,9 @@
           <img src="img/logo.svg" alt="Bütçem logosu" width="34" height="34">
           <span>Bütçem</span>
         </a>
+        <button type="button" class="btn tema-butonu ms-auto me-2 ms-lg-2 me-lg-0 order-lg-last" id="tema-butonu" aria-label="Temayı değiştir">
+          <i class="bi bi-moon-stars"></i>
+        </button>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu"
                 aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü aç veya kapat">
           <span class="navbar-toggler-icon"></span>
@@ -41,9 +45,9 @@
               <a class="nav-link dropdown-toggle active" href="#" role="button"
                  data-bs-toggle="dropdown" aria-expanded="false">Raporlar</a>
               <ul class="dropdown-menu dropdown-menu-end">
-            <li><a class="dropdown-item" href="kategoriler.html"><i class="bi bi-pie-chart"></i>Kategori Grafikleri</a></li>
-            <li><a class="dropdown-item active" href="aylik-rapor.html"><i class="bi bi-calendar3"></i>Aylık Rapor</a></li>
-            <li><a class="dropdown-item" href="butce.html"><i class="bi bi-bullseye"></i>Bütçe Hedefleri</a></li>
+                <li><a class="dropdown-item" href="kategoriler.html"><i class="bi bi-pie-chart"></i>Kategori Grafikleri</a></li>
+                <li><a class="dropdown-item active" href="aylik-rapor.html"><i class="bi bi-calendar3"></i>Aylık Rapor</a></li>
+                <li><a class="dropdown-item" href="butce.html"><i class="bi bi-bullseye"></i>Bütçe Hedefleri</a></li>
               </ul>
             </li>
             <li class="nav-item"><a class="nav-link" href="hakkinda.html">Hakkında</a></li>
@@ -57,7 +61,7 @@
     </nav>
   </header>
 
-  <!-- ===== Sayfa basligi ===== -->
+  <!-- --- Sayfa Başlığı --- -->
   <section class="page-header">
     <div class="container">
       <nav aria-label="Sayfa yolu">
@@ -74,37 +78,32 @@
   <main id="icerik" class="section">
     <div class="container">
 
-      <!-- BACKEND NOTU: ay secimi GET /api/rapor?ay=2026-11 istegine baglanacak -->
       <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
-        <div class="d-flex align-items-center gap-2">
-          <a class="btn btn-outline-brand btn-sm" href="#" aria-label="Önceki ay"><i class="bi bi-chevron-left"></i></a>
-          <h2 class="h4 m-0 px-2">Kasım 2026</h2>
-          <a class="btn btn-outline-brand btn-sm disabled" href="#" aria-label="Sonraki ay" aria-disabled="true"><i class="bi bi-chevron-right"></i></a>
-        </div>
-        <button type="button" class="btn btn-brand" disabled title="Backend eklenince çalışacak"><i class="bi bi-download"></i> PDF indir</button>
+        <h2 class="h4 m-0">Kasım 2026</h2>
+        <button type="button" class="btn btn-brand" id="yazdir"><i class="bi bi-printer"></i> Yazdır / PDF</button>
       </div>
 
-      <!-- ===== Ozet ===== -->
+      <!-- --- Özet Kutuları --- -->
       <div class="row g-3">
         <div class="col-sm-6 col-xl-3"><article class="card card-soft h-100"><div class="card-body stat-card">
           <span class="stat-icon is-income"><i class="bi bi-arrow-down-left-circle"></i></span>
-          <div><p class="stat-label">Gelir</p><p class="stat-value text-income">40.000,00 ₺</p><span class="badge-delta is-bad">%9,1 düşük</span> <small class="text-muted-2">Ekim'e göre</small></div>
+          <div><p class="stat-label">Gelir</p><p class="stat-value text-income" id="rapor-gelir"></p><span id="rapor-gelir-fark"></span> <small class="text-muted-2">Ekim'e göre</small></div>
         </div></article></div>
         <div class="col-sm-6 col-xl-3"><article class="card card-soft h-100"><div class="card-body stat-card">
           <span class="stat-icon is-expense"><i class="bi bi-arrow-up-right-circle"></i></span>
-          <div><p class="stat-label">Gider</p><p class="stat-value text-expense">23.100,00 ₺</p><span class="badge-delta is-good">%15,4 düşük</span> <small class="text-muted-2">Ekim'e göre</small></div>
+          <div><p class="stat-label">Gider</p><p class="stat-value text-expense" id="rapor-gider"></p><span id="rapor-gider-fark"></span> <small class="text-muted-2">Ekim'e göre</small></div>
         </div></article></div>
         <div class="col-sm-6 col-xl-3"><article class="card card-soft h-100"><div class="card-body stat-card">
           <span class="stat-icon"><i class="bi bi-piggy-bank"></i></span>
-          <div><p class="stat-label">Net birikim</p><p class="stat-value">16.900,00 ₺</p><span class="badge-delta is-good">%1,2 yüksek</span> <small class="text-muted-2">Ekim'e göre</small></div>
+          <div><p class="stat-label">Net birikim</p><p class="stat-value" id="rapor-net"></p><span id="rapor-net-fark"></span> <small class="text-muted-2">Ekim'e göre</small></div>
         </div></article></div>
         <div class="col-sm-6 col-xl-3"><article class="card card-soft h-100"><div class="card-body stat-card">
           <span class="stat-icon is-accent"><i class="bi bi-percent"></i></span>
-          <div><p class="stat-label">Tasarruf oranı</p><p class="stat-value">%42,3</p><p class="stat-note">Gelirin yüzde kaçı birikti</p></div>
+          <div><p class="stat-label">Tasarruf oranı</p><p class="stat-value" id="rapor-oran"></p><p class="stat-note">Gelirin yüzde kaçı birikti</p></div>
         </div></article></div>
       </div>
 
-      <!-- ===== Son 6 ay grafigi ve haftalik gider ===== -->
+      <!-- --- Son 6 Ay Grafiği ve Haftalık Gider --- -->
       <div class="row g-4 mt-1">
         <div class="col-lg-8">
           <section class="card card-soft h-100"><div class="card-body">
@@ -113,71 +112,19 @@
               <li><span class="dot" style="--c:var(--income)"></span> Gelir</li>
               <li><span class="dot" style="--c:#ef4444"></span> Gider</li>
             </ul>
-            <div class="chart-cols" role="img" aria-label="Haziran'dan Kasım'a aylık gelir ve gider sütun grafiği. Tüm değerler aşağıdaki tabloda yer alır.">
-          <div class="chart-group">
-            <div class="chart-bar bar-income" style="--h:84.4" title="Haziran gelir: 38.000,00 ₺"></div>
-            <div class="chart-bar bar-expense" style="--h:54.4" title="Haziran gider: 24.500,00 ₺"></div>
-          </div>
-          <div class="chart-group">
-            <div class="chart-bar bar-income" style="--h:84.4" title="Temmuz gelir: 38.000,00 ₺"></div>
-            <div class="chart-bar bar-expense" style="--h:59.6" title="Temmuz gider: 26.800,00 ₺"></div>
-          </div>
-          <div class="chart-group">
-            <div class="chart-bar bar-income" style="--h:92.2" title="Ağustos gelir: 41.500,00 ₺"></div>
-            <div class="chart-bar bar-expense" style="--h:50.9" title="Ağustos gider: 22.900,00 ₺"></div>
-          </div>
-          <div class="chart-group">
-            <div class="chart-bar bar-income" style="--h:86.7" title="Eylül gelir: 39.000,00 ₺"></div>
-            <div class="chart-bar bar-expense" style="--h:56.2" title="Eylül gider: 25.300,00 ₺"></div>
-          </div>
-          <div class="chart-group">
-            <div class="chart-bar bar-income" style="--h:97.8" title="Ekim gelir: 44.000,00 ₺"></div>
-            <div class="chart-bar bar-expense" style="--h:60.7" title="Ekim gider: 27.300,00 ₺"></div>
-          </div>
-          <div class="chart-group">
-            <div class="chart-bar bar-income" style="--h:88.9" title="Kasım gelir: 40.000,00 ₺"></div>
-            <div class="chart-bar bar-expense" style="--h:51.3" title="Kasım gider: 23.100,00 ₺"></div>
-          </div>
-            </div>
-            <div class="chart-labels" aria-hidden="true">
-          <span>Haz</span>
-          <span>Tem</span>
-          <span>Ağu</span>
-          <span>Eyl</span>
-          <span>Eki</span>
-          <span>Kas</span>
-            </div>
+            <div class="chart-cols" id="ay-grafigi" role="img" aria-label="Haziran'dan Kasım'a aylık gelir ve gider sütun grafiği. Tüm değerler aşağıdaki tabloda yer alır."></div>
+            <div class="chart-labels" id="ay-etiketleri" aria-hidden="true"></div>
           </div></section>
         </div>
         <div class="col-lg-4">
           <section class="card card-soft h-100"><div class="card-body">
             <h2 class="h5 mb-3">Haftalık gider</h2>
-            <div class="chart-hbar">
-              <span>1. hafta</span>
-              <div class="meter" style="--value:100.0; --c:var(--expense)" role="img" aria-label="1. hafta gider 12.400,00 lira"><span></span></div>
-              <b>12.400 ₺</b>
-            </div>
-            <div class="chart-hbar">
-              <span>2. hafta</span>
-              <div class="meter" style="--value:31.5; --c:var(--expense)" role="img" aria-label="2. hafta gider 3.900,00 lira"><span></span></div>
-              <b>3.900 ₺</b>
-            </div>
-            <div class="chart-hbar">
-              <span>3. hafta</span>
-              <div class="meter" style="--value:33.1; --c:var(--expense)" role="img" aria-label="3. hafta gider 4.100,00 lira"><span></span></div>
-              <b>4.100 ₺</b>
-            </div>
-            <div class="chart-hbar">
-              <span>4. hafta</span>
-              <div class="meter" style="--value:21.8; --c:var(--expense)" role="img" aria-label="4. hafta gider 2.700,00 lira"><span></span></div>
-              <b>2.700 ₺</b>
-            </div>
-            <p class="small text-muted-2 mt-3 mb-0">İlk hafta kira ödemesi nedeniyle yüksek görünüyor.</p>
+            <div id="haftalik-gider"></div>
           </div></section>
         </div>
       </div>
 
-      <!-- ===== Tablolar ===== -->
+      <!-- --- Tablolar --- -->
       <div class="row g-4 mt-1">
         <div class="col-lg-6">
           <section class="card card-soft h-100"><div class="card-body">
@@ -186,14 +133,7 @@
               <table class="table table-modern">
                 <caption class="visually-hidden">Haziran'dan Kasım'a aylık gelir, gider ve net tutarlar</caption>
                 <thead><tr><th scope="col">Ay</th><th scope="col" class="text-end">Gelir</th><th scope="col" class="text-end">Gider</th><th scope="col" class="text-end">Net</th></tr></thead>
-                <tbody>
-            <tr><th scope="row">Haziran 2026</th><td class="amount amount-gelir">38.000,00 ₺</td><td class="amount amount-gider">24.500,00 ₺</td><td class="amount">13.500,00 ₺</td></tr>
-            <tr><th scope="row">Temmuz 2026</th><td class="amount amount-gelir">38.000,00 ₺</td><td class="amount amount-gider">26.800,00 ₺</td><td class="amount">11.200,00 ₺</td></tr>
-            <tr><th scope="row">Ağustos 2026</th><td class="amount amount-gelir">41.500,00 ₺</td><td class="amount amount-gider">22.900,00 ₺</td><td class="amount">18.600,00 ₺</td></tr>
-            <tr><th scope="row">Eylül 2026</th><td class="amount amount-gelir">39.000,00 ₺</td><td class="amount amount-gider">25.300,00 ₺</td><td class="amount">13.700,00 ₺</td></tr>
-            <tr><th scope="row">Ekim 2026</th><td class="amount amount-gelir">44.000,00 ₺</td><td class="amount amount-gider">27.300,00 ₺</td><td class="amount">16.700,00 ₺</td></tr>
-            <tr><th scope="row">Kasım 2026</th><td class="amount amount-gelir">40.000,00 ₺</td><td class="amount amount-gider">23.100,00 ₺</td><td class="amount">16.900,00 ₺</td></tr>
-                </tbody>
+                <tbody id="ay-tablosu"></tbody>
               </table>
             </div>
           </div></section>
@@ -205,44 +145,36 @@
               <table class="table table-modern">
                 <caption class="visually-hidden">Kategorilere göre Ekim ve Kasım giderleri</caption>
                 <thead><tr><th scope="col">Kategori</th><th scope="col" class="text-end">Ekim</th><th scope="col" class="text-end">Kasım</th><th scope="col" class="text-end">Değişim</th></tr></thead>
-                <tbody>
-            <tr><td><span class="badge-cat cat-kira">Kira / Konut</span></td><td class="amount">9.000,00 ₺</td><td class="amount">9.000,00 ₺</td><td class="text-end"><span class="badge-delta is-neutral">%0,0</span></td></tr>
-            <tr><td><span class="badge-cat cat-market">Market</span></td><td class="amount">6.100,00 ₺</td><td class="amount">5.400,00 ₺</td><td class="text-end"><span class="badge-delta is-good">%11,5 düşüş</span></td></tr>
-            <tr><td><span class="badge-cat cat-ulasim">Ulaşım</span></td><td class="amount">2.400,00 ₺</td><td class="amount">2.100,00 ₺</td><td class="text-end"><span class="badge-delta is-good">%12,5 düşüş</span></td></tr>
-            <tr><td><span class="badge-cat cat-fatura">Fatura</span></td><td class="amount">3.100,00 ₺</td><td class="amount">2.700,00 ₺</td><td class="text-end"><span class="badge-delta is-good">%12,9 düşüş</span></td></tr>
-            <tr><td><span class="badge-cat cat-eglence">Eğlence</span></td><td class="amount">3.200,00 ₺</td><td class="amount">1.800,00 ₺</td><td class="text-end"><span class="badge-delta is-good">%43,8 düşüş</span></td></tr>
-            <tr><td><span class="badge-cat cat-saglik">Sağlık</span></td><td class="amount">1.700,00 ₺</td><td class="amount">900,00 ₺</td><td class="text-end"><span class="badge-delta is-good">%47,1 düşüş</span></td></tr>
-            <tr><td><span class="badge-cat cat-diger">Diğer</span></td><td class="amount">1.800,00 ₺</td><td class="amount">1.200,00 ₺</td><td class="text-end"><span class="badge-delta is-good">%33,3 düşüş</span></td></tr>
-                </tbody>
-                <tfoot><tr><td>Toplam</td><td class="amount">27.300,00 ₺</td><td class="amount">23.100,00 ₺</td><td class="text-end"><span class="badge-delta is-good">%15,4 düşüş</span></td></tr></tfoot>
+                <tbody id="degisim-tablosu"></tbody>
+                <tfoot id="degisim-toplam"></tfoot>
               </table>
             </div>
           </div></section>
         </div>
       </div>
 
-      <!-- ===== Degerlendirme (Accordion) ===== -->
+      <!-- --- Değerlendirme (Accordion) --- -->
       <section class="mt-4" aria-labelledby="deg-baslik">
         <h2 class="h4 mb-3" id="deg-baslik">Ayın değerlendirmesi</h2>
         <div class="accordion" id="degerlendirme">
           <div class="accordion-item">
             <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#d1" aria-expanded="true" aria-controls="d1">Genel durum</button></h3>
-            <div id="d1" class="accordion-collapse collapse show" data-bs-parent="#degerlendirme"><div class="accordion-body">Kasım'da gelirin yaklaşık %42'si biriktirildi. Giderler Ekim'e göre %15,4 azaldı. Bu düşüşün büyük kısmı eğlence, sağlık ve market kalemlerinden geldi.</div></div>
+            <div id="d1" class="accordion-collapse collapse show" data-bs-parent="#degerlendirme"><div class="accordion-body"><span id="genel-durum"></span></div></div>
           </div>
           <div class="accordion-item">
             <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#d2" aria-expanded="false" aria-controls="d2">Dikkat edilecekler</button></h3>
-            <div id="d2" class="accordion-collapse collapse" data-bs-parent="#degerlendirme"><div class="accordion-body">Eğlence kategorisi bu ay belirlenen limiti %20 aştı. Market ve fatura harcamaları limitin %90'ına ulaştı.</div></div>
+            <div id="d2" class="accordion-collapse collapse" data-bs-parent="#degerlendirme"><div class="accordion-body"><span id="dikkat"></span></div></div>
           </div>
           <div class="accordion-item">
             <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#d3" aria-expanded="false" aria-controls="d3">Veriler hakkında</button></h3>
-            <div id="d3" class="accordion-collapse collapse" data-bs-parent="#degerlendirme"><div class="accordion-body">Bu sayfadaki rakamlar örnek veridir. Sistem tamamlandığında rapor, kullanıcının kendi kayıtlarından otomatik hesaplanacaktır.</div></div>
+            <div id="d3" class="accordion-collapse collapse" data-bs-parent="#degerlendirme"><div class="accordion-body">Haziran-Ekim rakamları örnek veridir. Kasım ayı, İşlemler sayfasındaki kayıtlardan otomatik hesaplanır.</div></div>
           </div>
         </div>
       </section>
     </div>
   </main>
 
-  <!-- ===== Alt bilgi (tum sayfalarda ayni) ===== -->
+  <!-- --- Alt Bilgi --- -->
   <footer class="site-footer">
     <div class="container">
       <div class="row g-4">
@@ -277,7 +209,15 @@
     </div>
   </footer>
 
-  <!-- Bootstrap JS: menü, dropdown, modal, sekme, akordeon ve carousel icin gerekli (kendi JavaScript kodumuz yok) -->
+  <!-- --- Bildirimler (Toast) ve Yukarı Çık Butonu --- -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="bildirimler"></div>
+  <button type="button" class="btn btn-brand" id="yukari-cik" aria-label="Yukarı çık"><i class="bi bi-arrow-up"></i></button>
+
+  <!-- --- JavaScript --- -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/veri.js"></script>
+  <script src="js/ortak.js"></script>
+  <script src="js/rapor.js"></script>
 </body>
 </html>

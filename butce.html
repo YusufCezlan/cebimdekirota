@@ -7,21 +7,22 @@
   <title>Bütçe Hedefleri | Bütçem</title>
   <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 
-  <!-- Bootstrap 5 ve Bootstrap Icons (CDN) -->
+  <!-- --- Bootstrap 5 ve Bootstrap Icons --- -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-  <!-- Google Fonts: 3 palet icin gereken aileler. Palet secilince kullanilmayanlari silin -->
+  <!-- --- Google Fonts --- -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&family=Poppins:wght@600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Site stilleri: once degiskenler, sonra ortak stiller -->
+  <!-- --- Site Stilleri ve Tema --- -->
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/tema.js"></script>
 </head>
 <body>
-  <!-- ===== Ust menu (tum sayfalarda ayni) ===== -->
+  <!-- --- Üst Menü --- -->
   <header class="site-header sticky-top">
     <nav class="navbar navbar-expand-lg" aria-label="Ana menü">
       <div class="container">
@@ -29,6 +30,9 @@
           <img src="img/logo.svg" alt="Bütçem logosu" width="34" height="34">
           <span>Bütçem</span>
         </a>
+        <button type="button" class="btn tema-butonu ms-auto me-2 ms-lg-2 me-lg-0 order-lg-last" id="tema-butonu" aria-label="Temayı değiştir">
+          <i class="bi bi-moon-stars"></i>
+        </button>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu"
                 aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü aç veya kapat">
           <span class="navbar-toggler-icon"></span>
@@ -41,9 +45,9 @@
               <a class="nav-link dropdown-toggle active" href="#" role="button"
                  data-bs-toggle="dropdown" aria-expanded="false">Raporlar</a>
               <ul class="dropdown-menu dropdown-menu-end">
-            <li><a class="dropdown-item" href="kategoriler.html"><i class="bi bi-pie-chart"></i>Kategori Grafikleri</a></li>
-            <li><a class="dropdown-item" href="aylik-rapor.html"><i class="bi bi-calendar3"></i>Aylık Rapor</a></li>
-            <li><a class="dropdown-item active" href="butce.html"><i class="bi bi-bullseye"></i>Bütçe Hedefleri</a></li>
+                <li><a class="dropdown-item" href="kategoriler.html"><i class="bi bi-pie-chart"></i>Kategori Grafikleri</a></li>
+                <li><a class="dropdown-item" href="aylik-rapor.html"><i class="bi bi-calendar3"></i>Aylık Rapor</a></li>
+                <li><a class="dropdown-item active" href="butce.html"><i class="bi bi-bullseye"></i>Bütçe Hedefleri</a></li>
               </ul>
             </li>
             <li class="nav-item"><a class="nav-link" href="hakkinda.html">Hakkında</a></li>
@@ -57,7 +61,7 @@
     </nav>
   </header>
 
-  <!-- ===== Sayfa basligi ===== -->
+  <!-- --- Sayfa Başlığı --- -->
   <section class="page-header">
     <div class="container">
       <nav aria-label="Sayfa yolu">
@@ -74,19 +78,20 @@
   <main id="icerik" class="section">
     <div class="container">
 
-      <div class="alert alert-warning d-flex align-items-start gap-2" role="alert">
-        <i class="bi bi-exclamation-triangle-fill mt-1"></i>
-        <div><strong>Eğlence</strong> kategorisinde bu ayki limitini aştın (1.800 ₺ / 1.500 ₺). <strong>Market</strong> ve <strong>Fatura</strong> limitin %90'ına ulaştı.</div>
+      <!-- --- Limit Uyarısı (Alert) --- -->
+      <div class="alert alert-warning d-none" id="limit-uyarisi" role="alert">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        Bu ay limitini aştığın kategoriler: <strong id="asan-kategoriler"></strong>
       </div>
 
-      <!-- ===== Genel durum ===== -->
+      <!-- --- Genel Durum --- -->
       <section class="card card-soft mb-4" aria-labelledby="genel-baslik"><div class="card-body p-4">
         <div class="row align-items-center g-3">
           <div class="col-md-8">
             <h2 class="h5" id="genel-baslik">Toplam bütçe, Kasım 2026</h2>
-            <p class="stat-value mb-2">23.100 ₺ <small class="fs-6 text-muted-2 fw-medium">/ 25.000 ₺</small></p>
-            <div class="meter is-warn" style="--value:92.4" role="img" aria-label="Toplam bütçenin yüzde 92,4'ü kullanıldı"><span></span></div>
-            <p class="stat-note mt-2 mb-0">%92,4 kullanıldı, kalan 1.900 ₺</p>
+            <p class="stat-value mb-2"><span id="genel-harcanan"></span> <small class="fs-6 text-muted-2 fw-medium" id="genel-limit"></small></p>
+            <div class="meter" id="genel-cubuk"><span></span></div>
+            <p class="stat-note mt-2 mb-0" id="genel-not"></p>
           </div>
           <div class="col-md-4 text-md-end">
             <button type="button" class="btn btn-brand" data-bs-toggle="modal" data-bs-target="#limitModal"><i class="bi bi-sliders"></i> Limit belirle</button>
@@ -94,82 +99,53 @@
         </div>
       </div></section>
 
-      <!-- ===== Kategori limitleri ===== -->
-      <h2 class="h4 mb-3">Kategori limitleri</h2>
-      <div class="row g-3">
-        <div class="col-md-6 col-xl-4">
-          <article class="card card-soft card-hover h-100" data-category="kira"><div class="card-body">
-            <div class="d-flex align-items-center justify-content-between mb-3">
-              <span class="badge-cat cat-kira"><i class="bi bi-house-door"></i> Kira / Konut</span><span class="badge-delta is-warn">Limit doldu</span>
-            </div>
-            <p class="stat-value mb-1">9.000 ₺ <small class="fs-6 text-muted-2 fw-medium">/ 9.000 ₺</small></p>
-            <div class="meter is-warn my-2" style="--value:100" role="img" aria-label="Kira / Konut bütçesinin yüzde 100'i kullanıldı"><span></span></div>
-            <p class="stat-note mb-0">%100 kullanıldı</p>
-          </div></article>
+      <!-- --- Kategori Limitleri: Filtre ve Arama --- -->
+      <section aria-labelledby="limit-kart-baslik">
+        <h2 class="h4 mb-3" id="limit-kart-baslik">Kategori limitleri</h2>
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+          <div class="d-flex flex-wrap gap-2" role="group" aria-label="Kategori filtresi">
+            <button type="button" class="btn btn-outline-brand btn-sm filtre-butonu active" data-grup="tumu" aria-pressed="true">Tümü</button>
+            <button type="button" class="btn btn-outline-brand btn-sm filtre-butonu" data-grup="zorunlu" aria-pressed="false">Zorunlu</button>
+            <button type="button" class="btn btn-outline-brand btn-sm filtre-butonu" data-grup="gunluk" aria-pressed="false">Günlük</button>
+            <button type="button" class="btn btn-outline-brand btn-sm filtre-butonu" data-grup="keyfi" aria-pressed="false">Keyfi</button>
+          </div>
+          <input type="search" class="form-control" id="kart-arama" placeholder="Kategori ara" aria-label="Kategori ara">
         </div>
-        <div class="col-md-6 col-xl-4">
-          <article class="card card-soft card-hover h-100" data-category="market"><div class="card-body">
-            <div class="d-flex align-items-center justify-content-between mb-3">
-              <span class="badge-cat cat-market"><i class="bi bi-basket"></i> Market</span><span class="badge-delta is-warn">Yaklaşıyor</span>
-            </div>
-            <p class="stat-value mb-1">5.400 ₺ <small class="fs-6 text-muted-2 fw-medium">/ 6.000 ₺</small></p>
-            <div class="meter is-warn my-2" style="--value:90" role="img" aria-label="Market bütçesinin yüzde 90'i kullanıldı"><span></span></div>
-            <p class="stat-note mb-0">%90 kullanıldı</p>
-          </div></article>
-        </div>
-        <div class="col-md-6 col-xl-4">
-          <article class="card card-soft card-hover h-100" data-category="ulasim"><div class="card-body">
-            <div class="d-flex align-items-center justify-content-between mb-3">
-              <span class="badge-cat cat-ulasim"><i class="bi bi-bus-front"></i> Ulaşım</span><span class="badge-delta is-good">Rahat</span>
-            </div>
-            <p class="stat-value mb-1">2.100 ₺ <small class="fs-6 text-muted-2 fw-medium">/ 2.500 ₺</small></p>
-            <div class="meter is-ok my-2" style="--value:84" role="img" aria-label="Ulaşım bütçesinin yüzde 84'i kullanıldı"><span></span></div>
-            <p class="stat-note mb-0">%84 kullanıldı</p>
-          </div></article>
-        </div>
-        <div class="col-md-6 col-xl-4">
-          <article class="card card-soft card-hover h-100" data-category="fatura"><div class="card-body">
-            <div class="d-flex align-items-center justify-content-between mb-3">
-              <span class="badge-cat cat-fatura"><i class="bi bi-lightning-charge"></i> Fatura</span><span class="badge-delta is-warn">Yaklaşıyor</span>
-            </div>
-            <p class="stat-value mb-1">2.700 ₺ <small class="fs-6 text-muted-2 fw-medium">/ 3.000 ₺</small></p>
-            <div class="meter is-warn my-2" style="--value:90" role="img" aria-label="Fatura bütçesinin yüzde 90'i kullanıldı"><span></span></div>
-            <p class="stat-note mb-0">%90 kullanıldı</p>
-          </div></article>
-        </div>
-        <div class="col-md-6 col-xl-4">
-          <article class="card card-soft card-hover h-100" data-category="eglence"><div class="card-body">
-            <div class="d-flex align-items-center justify-content-between mb-3">
-              <span class="badge-cat cat-eglence"><i class="bi bi-controller"></i> Eğlence</span><span class="badge-delta is-bad">Aşıldı</span>
-            </div>
-            <p class="stat-value mb-1">1.800 ₺ <small class="fs-6 text-muted-2 fw-medium">/ 1.500 ₺</small></p>
-            <div class="meter is-over my-2" style="--value:120" role="img" aria-label="Eğlence bütçesinin yüzde 120'i kullanıldı"><span></span></div>
-            <p class="stat-note mb-0">%120 kullanıldı</p>
-          </div></article>
-        </div>
-        <div class="col-md-6 col-xl-4">
-          <article class="card card-soft card-hover h-100" data-category="saglik"><div class="card-body">
-            <div class="d-flex align-items-center justify-content-between mb-3">
-              <span class="badge-cat cat-saglik"><i class="bi bi-heart-pulse"></i> Sağlık</span><span class="badge-delta is-good">Rahat</span>
-            </div>
-            <p class="stat-value mb-1">900 ₺ <small class="fs-6 text-muted-2 fw-medium">/ 1.500 ₺</small></p>
-            <div class="meter is-ok my-2" style="--value:60" role="img" aria-label="Sağlık bütçesinin yüzde 60'i kullanıldı"><span></span></div>
-            <p class="stat-note mb-0">%60 kullanıldı</p>
-          </div></article>
-        </div>
-        <div class="col-md-6 col-xl-4">
-          <article class="card card-soft card-hover h-100" data-category="diger"><div class="card-body">
-            <div class="d-flex align-items-center justify-content-between mb-3">
-              <span class="badge-cat cat-diger"><i class="bi bi-three-dots"></i> Diğer</span><span class="badge-delta is-good">Rahat</span>
-            </div>
-            <p class="stat-value mb-1">1.200 ₺ <small class="fs-6 text-muted-2 fw-medium">/ 1.500 ₺</small></p>
-            <div class="meter is-ok my-2" style="--value:80" role="img" aria-label="Diğer bütçesinin yüzde 80'i kullanıldı"><span></span></div>
-            <p class="stat-note mb-0">%80 kullanıldı</p>
-          </div></article>
-        </div>
-      </div>
+        <div class="row g-3" id="limit-kartlari"></div>
+        <p class="text-center text-muted-2 py-4 mb-0 d-none" id="sonuc-yok" role="status">Aramana uygun kategori yok.</p>
+      </section>
 
-      <!-- ===== Ipuclari (Accordion) ===== -->
+      <!-- --- Birikim Hedefleri Tablosu --- -->
+      <section class="card card-soft mt-5" aria-labelledby="hedef-baslik"><div class="card-body p-4">
+        <h2 class="h5" id="hedef-baslik">Birikim hedefleri</h2>
+        <p class="small text-muted-2">Hedef veya biriken tutarı değiştir; kalan ve ilerleme çubuğu otomatik hesaplansın.</p>
+        <div class="table-responsive">
+          <table class="table table-modern tablo-hesap" id="hedef-tablosu">
+            <caption class="visually-hidden">Birikim hedefleri, biriken ve kalan tutarlar</caption>
+            <thead>
+              <tr>
+                <th scope="col">Hedef</th>
+                <th scope="col">Hedef tutar (₺)</th>
+                <th scope="col">Biriken (₺)</th>
+                <th scope="col" class="text-end">Kalan</th>
+                <th scope="col">İlerleme</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+            <tfoot>
+              <tr>
+                <td>Toplam</td>
+                <td data-etiket="Hedef" id="toplam-hedef"></td>
+                <td data-etiket="Biriken" id="toplam-biriken"></td>
+                <td class="amount kalan" data-etiket="Kalan"></td>
+                <td class="cubuk-hucresi"><div class="meter"><span></span></div><small class="oran"></small></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div></section>
+
+      <!-- --- İpuçları (Accordion) --- -->
       <section class="mt-5" aria-labelledby="ipucu-baslik">
         <h2 class="h4 mb-3" id="ipucu-baslik">Bütçe belirleme ipuçları</h2>
         <div class="accordion" id="ipuclari">
@@ -179,7 +155,7 @@
           </div>
           <div class="accordion-item">
             <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#i2" aria-expanded="false" aria-controls="i2">Sabit giderleri nasıl yönetirim?</button></h3>
-            <div id="i2" class="accordion-collapse collapse" data-bs-parent="#ipuclari"><div class="accordion-body">Kira ve fatura gibi her ay tekrarlanan ödemeleri işlem eklerken "Her ay tekrarlansın" seçeneğiyle işaretle. Limitlerini de bu tutarlara göre belirle.</div></div>
+            <div id="i2" class="accordion-collapse collapse" data-bs-parent="#ipuclari"><div class="accordion-body">Kira ve fatura gibi her ay tekrarlanan ödemeler için "Zorunlu" filtresini kullan. Limitlerini bu ödemelerin gerçek tutarlarına göre belirle.</div></div>
           </div>
           <div class="accordion-item">
             <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#i3" aria-expanded="false" aria-controls="i3">Limiti aşarsam ne olur?</button></h3>
@@ -190,11 +166,10 @@
     </div>
   </main>
 
-  <!-- ===== Limit belirleme (Bootstrap Modal) =====
-       BACKEND NOTU: form PUT /api/butce-limitleri ile baglanacak. -->
+  <!-- --- Limit Belirleme (Modal) --- -->
   <div class="modal fade" id="limitModal" tabindex="-1" aria-labelledby="limitBaslik" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-      <form class="modal-content" action="#" method="post">
+      <form class="modal-content" id="limit-formu">
         <div class="modal-header">
           <h2 class="modal-title h5" id="limitBaslik">Aylık limit belirle</h2>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
@@ -202,15 +177,8 @@
         <div class="modal-body">
           <div class="mb-3">
             <label for="limit-kategori" class="form-label">Kategori</label>
-            <select class="form-select" id="limit-kategori" name="kategori_id" required>
+            <select class="form-select" id="limit-kategori" name="kategori" required>
               <option value="" selected disabled>Kategori seç</option>
-              <option value="kira">Kira / Konut</option>
-              <option value="market">Market</option>
-              <option value="ulasim">Ulaşım</option>
-              <option value="fatura">Fatura</option>
-              <option value="eglence">Eğlence</option>
-              <option value="saglik">Sağlık</option>
-              <option value="diger">Diğer</option>
             </select>
           </div>
           <div class="mb-3">
@@ -219,14 +187,6 @@
               <input type="number" class="form-control" id="limit-tutar" name="limit" min="1" step="1" required>
               <span class="input-group-text">₺</span>
             </div>
-          </div>
-          <div class="mb-3">
-            <label for="limit-esik" class="form-label">Uyarı eşiği: limitin %90'ına gelince</label>
-            <input type="range" class="form-range" id="limit-esik" name="uyari_esigi" min="50" max="100" step="5" value="90">
-          </div>
-          <div class="form-check">
-            <input class="form-check-input" type="checkbox" id="limit-eposta" name="eposta_bildirim" value="1">
-            <label class="form-check-label" for="limit-eposta">Limite yaklaşınca e-posta ile haber ver</label>
           </div>
         </div>
         <div class="modal-footer">
@@ -237,7 +197,7 @@
     </div>
   </div>
 
-  <!-- ===== Alt bilgi (tum sayfalarda ayni) ===== -->
+  <!-- --- Alt Bilgi --- -->
   <footer class="site-footer">
     <div class="container">
       <div class="row g-4">
@@ -272,7 +232,15 @@
     </div>
   </footer>
 
-  <!-- Bootstrap JS: menü, dropdown, modal, sekme, akordeon ve carousel icin gerekli (kendi JavaScript kodumuz yok) -->
+  <!-- --- Bildirimler (Toast) ve Yukarı Çık Butonu --- -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="bildirimler"></div>
+  <button type="button" class="btn btn-brand" id="yukari-cik" aria-label="Yukarı çık"><i class="bi bi-arrow-up"></i></button>
+
+  <!-- --- JavaScript --- -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/veri.js"></script>
+  <script src="js/ortak.js"></script>
+  <script src="js/butce.js"></script>
 </body>
 </html>

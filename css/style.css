@@ -1,20 +1,6 @@
-/* =========================================================
-   style.css  |  Butcem, ortak stiller (tum sayfalar)
-   Not: Projede kendi JavaScript kodu yok. Grafikler, hover ve renkler saf CSS.
-   Icindekiler:
-     1. Temel ayarlar
-     2. Navbar ve footer
-     3. Butonlar
-     4. Sayfa basliklari ve hero
-     5. Kartlar ve ozet kutulari
-     6. Tablo ve rozetler
-     7. Grafikler (saf CSS)
-     8. Form
-     9. Bootstrap bilesen ayarlari
-    10. Yardimci siniflar ve responsive
-   ========================================================= */
+/* style.css | Bütçem, ortak stiller (tüm sayfalar) */
 
-/* ---------- 1. Temel ayarlar ---------- */
+/* --- Temel Ayarlar --- */
 :root {
   --bs-body-font-family: var(--font-body);
   --bs-body-bg: var(--bg);
@@ -23,6 +9,9 @@
   --bs-link-hover-color: var(--brand-dark);
   --bs-border-color: var(--border);
 }
+
+/* jQuery animate ile çakışmasın diye tarayıcının yumuşak kaydırması kapalı */
+html { scroll-behavior: auto; }
 
 body {
   font-family: var(--font-body);
@@ -51,9 +40,9 @@ a { text-underline-offset: 3px; }
 .section-title { font-size: clamp(1.4rem, 2.4vw, 1.9rem); margin-bottom: 0.4rem; }
 .section-lead { color: var(--muted); max-width: 60ch; }
 
-/* ---------- 2. Navbar ve footer ---------- */
+/* --- Navbar ve Footer --- */
 .site-header {
-  background: rgba(255, 255, 255, 0.92);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
   z-index: 1030;
@@ -95,7 +84,10 @@ a { text-underline-offset: 3px; }
 }
 .dropdown-item:hover,
 .dropdown-item:focus { background: var(--brand-soft); color: var(--brand-dark); }
-.dropdown-item.active { background: var(--brand); color: #fff; }
+.dropdown-item.active { background: var(--brand); color: var(--on-brand); }
+
+.tema-butonu { padding: 0.45rem 0.7rem; border: 1px solid var(--border); color: var(--text); }
+.tema-butonu:hover { background: var(--brand-soft); color: var(--brand-dark); }
 
 .site-footer {
   background: #0f172a;
@@ -116,20 +108,20 @@ a { text-underline-offset: 3px; }
   color: #94a3b8;
 }
 
-/* ---------- 3. Butonlar ---------- */
+/* --- Butonlar --- */
 .btn { border-radius: 999px; font-weight: 600; padding: 0.55rem 1.25rem; }
 
 .btn-brand {
   background: var(--brand);
   border: 2px solid var(--brand);
-  color: #fff;
+  color: var(--on-brand);
   transition: transform 0.15s, background-color 0.2s, box-shadow 0.2s;
 }
 .btn-brand:hover,
 .btn-brand:focus {
   background: var(--brand-dark);
   border-color: var(--brand-dark);
-  color: #fff;
+  color: var(--on-brand);
   transform: translateY(-2px);
   box-shadow: 0 8px 18px color-mix(in srgb, var(--brand) 35%, transparent);
 }
@@ -143,8 +135,19 @@ a { text-underline-offset: 3px; }
 .btn-outline-brand:hover,
 .btn-outline-brand:focus {
   background: var(--brand);
-  color: #fff;
+  color: var(--on-brand);
   transform: translateY(-2px);
+}
+.btn-outline-brand.active { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+
+/* Sayfa aşağı kayınca jQuery ile görünür */
+#yukari-cik {
+  display: none;
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 1020;
+  padding: 0.6rem 0.9rem;
 }
 
 .btn-light-glass {
@@ -154,11 +157,11 @@ a { text-underline-offset: 3px; }
 }
 .btn-light-glass:hover { background: #fff; color: var(--brand-dark); }
 
-/* ---------- 4. Sayfa basliklari ve hero ---------- */
+/* --- Sayfa Başlıkları ve Karşılama Alanı --- */
 .hero {
   background:
     radial-gradient(900px 400px at 85% 0%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%),
-    linear-gradient(135deg, var(--brand-soft), #ffffff 70%);
+    linear-gradient(135deg, var(--brand-soft), var(--surface) 70%);
   padding: 4rem 0 3.5rem;
 }
 .hero h1 { font-size: clamp(2rem, 4.6vw, 3.2rem); line-height: 1.12; }
@@ -168,7 +171,7 @@ a { text-underline-offset: 3px; }
 .hero-points i { color: var(--brand); }
 
 .page-header {
-  background: linear-gradient(120deg, var(--brand-dark), var(--brand));
+  background: linear-gradient(120deg, var(--band-from), var(--band-to));
   color: #fff;
   padding: 2.6rem 0 2.4rem;
 }
@@ -178,7 +181,7 @@ a { text-underline-offset: 3px; }
 .page-header .breadcrumb a { color: #fff; }
 .page-header .breadcrumb-item.active { color: rgba(255, 255, 255, 0.75); }
 
-/* ---------- 5. Kartlar ve ozet kutulari ---------- */
+/* --- Kartlar ve Özet Kutuları --- */
 .card-soft {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -220,16 +223,16 @@ a { text-underline-offset: 3px; }
 .team-card img { width: 88px; height: 88px; border-radius: 50%; margin-bottom: 0.8rem; }
 
 .cta-band {
-  background: linear-gradient(120deg, var(--brand-dark), var(--brand));
+  background: linear-gradient(120deg, var(--band-from), var(--band-to));
   color: #fff;
   border-radius: calc(var(--radius) + 6px);
   padding: 2.5rem;
 }
 .cta-band p { color: rgba(255, 255, 255, 0.85); }
 
-/* ---------- 6. Tablo ve rozetler ---------- */
-/* Gizli (visually-hidden) basliklar tabloyu tasirmasin diye kaydirma alani konumlu olmali */
-.table-responsive { position: relative; }
+/* --- Tablo ve Rozetler --- */
+/* Gizli başlıklar tabloyu taşırmasın diye kaydırma alanı konumlu olmalı */
+.table-responsive { position: relative; overflow-y: hidden; }
 
 .table-modern { --bs-table-bg: transparent; margin: 0; }
 .table-modern thead th {
@@ -258,7 +261,7 @@ a { text-underline-offset: 3px; }
   border-radius: 999px;
   font-size: 0.8rem;
   font-weight: 600;
-  background: color-mix(in srgb, var(--c) 13%, white);
+  background: color-mix(in srgb, var(--c) 16%, var(--surface));
   color: var(--text);
   white-space: nowrap;
 }
@@ -282,10 +285,15 @@ a { text-underline-offset: 3px; }
 .badge-delta.is-good { background: var(--income-soft); color: var(--income); }
 .badge-delta.is-bad { background: var(--expense-soft); color: var(--expense); }
 .badge-delta.is-warn { background: var(--warning-soft); color: var(--warning-text); }
-.badge-delta.is-neutral { background: #e2e8f0; color: #334155; }
+.badge-delta.is-neutral { background: var(--track); color: var(--text); }
 
-/* ---------- 7. Grafikler (saf CSS, JavaScript gerekmez) ---------- */
-/* Halka grafik: --donut degiskenine conic-gradient yazilir */
+/* Hesaplanan tablolar: sayı girdisi ve ilerleme çubuğu hücresi */
+.tutar-girdisi { width: 8rem; padding: 0.35rem 0.6rem; }
+.cubuk-hucresi { min-width: 11rem; }
+.cubuk-hucresi small { color: var(--muted); font-weight: 500; }
+
+/* --- Grafikler ve İlerleme Çubukları --- */
+/* Halka grafik: --donut değerini JavaScript yazar */
 .donut {
   position: relative;
   width: 220px;
@@ -315,10 +323,10 @@ a { text-underline-offset: 3px; }
 .donut-center small { color: var(--muted); font-size: 0.78rem; }
 .donut-center strong { font-family: var(--font-heading); font-size: 1.2rem; }
 
-/* Yatay ilerleme cubugu: --value yuzde, --c renk */
+/* İlerleme çubuğu: --value yüzdesini JavaScript yazar, --c renktir */
 .meter {
   height: 9px;
-  background: #e8edf3;
+  background: var(--track);
   border-radius: 999px;
   overflow: hidden;
 }
@@ -342,7 +350,7 @@ a { text-underline-offset: 3px; }
 .cat-row .meter { grid-column: 1 / -1; }
 .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--c); flex: none; }
 
-/* Sutun grafik: --h yukseklik yuzdesi */
+/* Sütun grafik: --h yükseklik yüzdesi */
 .chart-cols {
   display: grid;
   grid-auto-flow: column;
@@ -369,16 +377,16 @@ a { text-underline-offset: 3px; }
 .legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: 0 0 1rem; padding: 0; list-style: none; font-size: 0.85rem; color: var(--muted); }
 .legend li { display: flex; align-items: center; gap: 0.45rem; }
 
-.chart-hbar { display: grid; grid-template-columns: 90px 1fr 80px; align-items: center; gap: 0.75rem; margin-bottom: 0.7rem; font-size: 0.9rem; }
+.chart-hbar { display: grid; grid-template-columns: 5.5rem 1fr 6.5rem; align-items: center; gap: 0.75rem; margin-bottom: 0.7rem; font-size: 0.9rem; }
 .chart-hbar .meter { height: 14px; }
-.chart-hbar b { text-align: right; font-variant-numeric: tabular-nums; }
+.chart-hbar b { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
-/* ---------- 8. Form ---------- */
+/* --- Form --- */
 .form-label { font-weight: 600; font-size: 0.9rem; }
 .form-control,
 .form-select {
   border-radius: var(--radius-sm);
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--input-border);
   padding: 0.65rem 0.85rem;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
@@ -390,24 +398,28 @@ a { text-underline-offset: 3px; }
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 18%, transparent);
 }
 .form-check-input:checked { background-color: var(--brand); border-color: var(--brand); }
-.input-group-text { border-radius: var(--radius-sm); background: var(--brand-soft); border-color: #cbd5e1; color: var(--brand-dark); font-weight: 600; }
+.input-group-text { border-radius: var(--radius-sm); background: var(--brand-soft); border-color: var(--input-border); color: var(--brand-dark); font-weight: 600; }
 .form-range { accent-color: var(--brand); }
 .select-auto { width: auto; min-width: 11rem; padding-right: 2.2rem; }
 
-/* Gelir / Gider secici (radio dugmeleri) */
-.tur-switch .btn { border-radius: var(--radius-sm); border: 2px solid var(--border); background: #fff; color: var(--text); }
+/* Gelir / gider seçici (radio düğmeleri) */
+.tur-switch .btn { border-radius: var(--radius-sm); border: 2px solid var(--border); background: var(--surface); color: var(--text); }
 .btn-check:checked + .btn-tur-gelir { border-color: var(--income); background: var(--income-soft); color: var(--income); }
 .btn-check:checked + .btn-tur-gider { border-color: var(--expense); background: var(--expense-soft); color: var(--expense); }
 .btn-check:focus-visible + .btn { outline: 3px solid color-mix(in srgb, var(--brand) 45%, white); outline-offset: 2px; }
 
-/* Ana sayfadan #yeni-islem ile gelince formu vurgula (JavaScript'siz) */
+/* Kapalı başlar, jQuery slideToggle ile açılır */
+#not-alani { display: none; }
+#kart-arama { width: 16rem; }
+
+/* Ana sayfadan #yeni-islem ile gelince formu vurgula */
 #yeni-islem:target { animation: vurgu 1.6s ease; }
 @keyframes vurgu {
   0%, 100% { box-shadow: var(--shadow); }
   30% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--brand) 28%, transparent); }
 }
 
-/* ---------- 9. Bootstrap bilesen ayarlari ---------- */
+/* --- Bootstrap Bileşen Ayarları --- */
 .nav-tabs { border-bottom: 2px solid var(--border); gap: 0.25rem; }
 .nav-tabs .nav-link { border: 0; border-radius: 10px 10px 0 0; color: var(--muted); font-weight: 600; padding: 0.7rem 1.2rem; }
 .nav-tabs .nav-link:hover { color: var(--brand); background: var(--brand-soft); }
@@ -424,7 +436,7 @@ a { text-underline-offset: 3px; }
 .accordion-button { font-weight: 600; font-family: var(--font-heading); }
 
 .carousel { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); background: #f1f5f9; }
-/* Yazi, gorselin ustune binmesin diye altta ayri bir serit olarak durur */
+/* Yazı, görselin üstüne binmesin diye altta ayrı bir şerit olarak durur */
 .carousel-caption {
   position: relative;
   inset: auto;
@@ -439,9 +451,8 @@ a { text-underline-offset: 3px; }
 .alert { border-radius: var(--radius-sm); }
 .modal-content { border: 0; border-radius: var(--radius); }
 .modal-header, .modal-footer { border-color: var(--border); }
-.pagination { --bs-pagination-active-bg: var(--brand); --bs-pagination-active-border-color: var(--brand); --bs-pagination-color: var(--brand); --bs-pagination-hover-color: var(--brand-dark); }
 
-/* ---------- 10. Yardimci siniflar ve responsive ---------- */
+/* --- Yardımcı Sınıflar ve Responsive --- */
 .text-income { color: var(--income); }
 .text-expense { color: var(--expense); }
 .text-muted-2 { color: var(--muted); }
@@ -454,13 +465,38 @@ a { text-underline-offset: 3px; }
   .section { padding: 2.5rem 0; }
 }
 
+/* Hesaplanan tablolar küçük ekranda satır satır dizilir, çubuk hep görünür */
+@media (max-width: 767.98px) {
+  .tablo-hesap thead { display: none; }
+  .tablo-hesap tr {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .tablo-hesap td,
+  .tablo-hesap th { padding: 0; border: 0; text-align: left; }
+  .tablo-hesap tr > :first-child,
+  .tablo-hesap .cubuk-hucresi { grid-column: 1 / -1; }
+  .tablo-hesap [data-etiket]::before {
+    content: attr(data-etiket);
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .tutar-girdisi { width: 100%; }
+}
+
 @media (max-width: 575.98px) {
   .donut { width: 190px; }
   .chart-cols { height: 200px; gap: 0.4rem; }
   .chart-bar { width: min(16px, 40%); }
-  .chart-hbar { grid-template-columns: 70px 1fr 64px; font-size: 0.8rem; }
+  .chart-hbar { grid-template-columns: 4.4rem 1fr 5.6rem; font-size: 0.8rem; }
   .stat-value { font-size: 1.35rem; }
   .cta-band { padding: 1.6rem; }
+  #kart-arama { width: 100%; }
   .table-modern { font-size: 0.85rem; }
 }
 
@@ -469,5 +505,5 @@ a { text-underline-offset: 3px; }
 }
 
 @media print {
-  .site-header, .site-footer, .btn { display: none !important; }
+  .site-header, .site-footer, .btn, .toast-container { display: none !important; }
 }

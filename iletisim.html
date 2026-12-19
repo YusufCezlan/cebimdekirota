@@ -7,21 +7,22 @@
   <title>İletişim | Bütçem</title>
   <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 
-  <!-- Bootstrap 5 ve Bootstrap Icons (CDN) -->
+  <!-- --- Bootstrap 5 ve Bootstrap Icons --- -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-  <!-- Google Fonts: 3 palet icin gereken aileler. Palet secilince kullanilmayanlari silin -->
+  <!-- --- Google Fonts --- -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&family=Poppins:wght@600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Site stilleri: once degiskenler, sonra ortak stiller -->
+  <!-- --- Site Stilleri ve Tema --- -->
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/tema.js"></script>
 </head>
 <body>
-  <!-- ===== Ust menu (tum sayfalarda ayni) ===== -->
+  <!-- --- Üst Menü --- -->
   <header class="site-header sticky-top">
     <nav class="navbar navbar-expand-lg" aria-label="Ana menü">
       <div class="container">
@@ -29,6 +30,9 @@
           <img src="img/logo.svg" alt="Bütçem logosu" width="34" height="34">
           <span>Bütçem</span>
         </a>
+        <button type="button" class="btn tema-butonu ms-auto me-2 ms-lg-2 me-lg-0 order-lg-last" id="tema-butonu" aria-label="Temayı değiştir">
+          <i class="bi bi-moon-stars"></i>
+        </button>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu"
                 aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü aç veya kapat">
           <span class="navbar-toggler-icon"></span>
@@ -41,9 +45,9 @@
               <a class="nav-link dropdown-toggle" href="#" role="button"
                  data-bs-toggle="dropdown" aria-expanded="false">Raporlar</a>
               <ul class="dropdown-menu dropdown-menu-end">
-            <li><a class="dropdown-item" href="kategoriler.html"><i class="bi bi-pie-chart"></i>Kategori Grafikleri</a></li>
-            <li><a class="dropdown-item" href="aylik-rapor.html"><i class="bi bi-calendar3"></i>Aylık Rapor</a></li>
-            <li><a class="dropdown-item" href="butce.html"><i class="bi bi-bullseye"></i>Bütçe Hedefleri</a></li>
+                <li><a class="dropdown-item" href="kategoriler.html"><i class="bi bi-pie-chart"></i>Kategori Grafikleri</a></li>
+                <li><a class="dropdown-item" href="aylik-rapor.html"><i class="bi bi-calendar3"></i>Aylık Rapor</a></li>
+                <li><a class="dropdown-item" href="butce.html"><i class="bi bi-bullseye"></i>Bütçe Hedefleri</a></li>
               </ul>
             </li>
             <li class="nav-item"><a class="nav-link" href="hakkinda.html">Hakkında</a></li>
@@ -57,7 +61,7 @@
     </nav>
   </header>
 
-  <!-- ===== Sayfa basligi ===== -->
+  <!-- --- Sayfa Başlığı --- -->
   <section class="page-header">
     <div class="container">
       <nav aria-label="Sayfa yolu">
@@ -75,36 +79,48 @@
     <div class="container">
       <div class="row g-4">
 
-        <!-- ===== Iletisim formu =====
-             BACKEND NOTU: form POST /api/iletisim ile baglanacak.
-             Tarayicinin kendi dogrulamasi (required, type=email) calisir. -->
+        <!-- --- İletişim Formu --- -->
         <div class="col-lg-7">
           <section class="card card-soft" aria-labelledby="iletisim-baslik">
             <div class="card-body p-4">
               <h2 class="h4 mb-3" id="iletisim-baslik">Bize yazın</h2>
-              <form action="#" method="post">
+              <form id="iletisim-formu" novalidate>
                 <div class="row g-3">
                   <div class="col-md-6">
                     <label for="ad" class="form-label">Ad Soyad</label>
-                    <input type="text" class="form-control" id="ad" name="ad_soyad" autocomplete="name" placeholder="Adınız Soyadınız" required>
+                    <input type="text" class="form-control" id="ad" name="ad_soyad" autocomplete="name" placeholder="Adınız Soyadınız" aria-describedby="ad-hata" required>
+                    <div class="invalid-feedback" id="ad-hata"></div>
                   </div>
                   <div class="col-md-6">
                     <label for="eposta" class="form-label">E-posta</label>
-                    <input type="email" class="form-control" id="eposta" name="eposta" autocomplete="email" placeholder="ornek@mail.com" required>
+                    <input type="email" class="form-control" id="eposta" name="eposta" autocomplete="email" placeholder="ornek@mail.com" aria-describedby="eposta-hata" required>
+                    <div class="invalid-feedback" id="eposta-hata"></div>
                   </div>
                   <div class="col-md-6">
                     <label for="telefon" class="form-label">Telefon <span class="text-muted-2 fw-normal">(isteğe bağlı)</span></label>
-                    <input type="tel" class="form-control" id="telefon" name="telefon" autocomplete="tel" placeholder="05XX XXX XX XX">
+                    <input type="tel" class="form-control" id="telefon" name="telefon" autocomplete="tel" placeholder="05XX XXX XX XX" aria-describedby="telefon-hata">
+                    <div class="invalid-feedback" id="telefon-hata"></div>
                   </div>
                   <div class="col-md-6">
                     <label for="konu" class="form-label">Konu</label>
-                    <select class="form-select" id="konu" name="konu" required>
+                    <select class="form-select" id="konu" name="konu" aria-describedby="konu-hata" required>
                       <option value="" selected disabled>Konu seçin</option>
                       <option value="oneri">Öneri</option>
                       <option value="hata">Hata bildirimi</option>
                       <option value="soru">Soru</option>
                       <option value="diger">Diğer</option>
                     </select>
+                    <div class="invalid-feedback" id="konu-hata"></div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="sifre" class="form-label">Mesaj takip şifresi</label>
+                    <input type="password" class="form-control" id="sifre" name="sifre" autocomplete="new-password" placeholder="En az 8 karakter" aria-describedby="sifre-hata" required>
+                    <div class="invalid-feedback" id="sifre-hata"></div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="sifre-tekrar" class="form-label">Şifre tekrarı</label>
+                    <input type="password" class="form-control" id="sifre-tekrar" name="sifre_tekrar" autocomplete="new-password" placeholder="Şifreyi tekrar yazın" aria-describedby="sifre-tekrar-hata" required>
+                    <div class="invalid-feedback" id="sifre-tekrar-hata"></div>
                   </div>
 
                   <fieldset class="col-12">
@@ -121,13 +137,16 @@
 
                   <div class="col-12">
                     <label for="mesaj" class="form-label">Mesajınız</label>
-                    <textarea class="form-control" id="mesaj" name="mesaj" rows="5" minlength="10" maxlength="1000" placeholder="Mesajınızı buraya yazın" required></textarea>
+                    <textarea class="form-control" id="mesaj" name="mesaj" rows="5" minlength="10" maxlength="1000" placeholder="Mesajınızı buraya yazın" aria-describedby="mesaj-hata" required></textarea>
+                    <div class="invalid-feedback" id="mesaj-hata"></div>
+                    <small class="text-muted-2" id="mesaj-sayac">0 / 1000</small>
                   </div>
 
                   <div class="col-12">
                     <div class="form-check">
-                      <input class="form-check-input" type="checkbox" id="kvkk" name="kvkk" value="1" required>
+                      <input class="form-check-input" type="checkbox" id="kvkk" name="kvkk" value="1" aria-describedby="kvkk-hata" required>
                       <label class="form-check-label" for="kvkk">Kişisel verilerimin yanıt verilmesi amacıyla işlenmesini kabul ediyorum.</label>
+                      <div class="invalid-feedback" id="kvkk-hata"></div>
                     </div>
                   </div>
 
@@ -141,7 +160,7 @@
           </section>
         </div>
 
-        <!-- ===== Iletisim bilgileri ===== -->
+        <!-- --- İletişim Bilgileri --- -->
         <div class="col-lg-5">
           <aside class="d-grid gap-3" aria-label="İletişim bilgileri">
             <article class="card card-soft card-hover"><div class="card-body stat-card">
@@ -167,7 +186,7 @@
               </div>
             </div></article>
             <div class="alert alert-secondary mb-0" role="alert">
-              <i class="bi bi-info-circle"></i> Bu form şimdilik bir yere gönderilmiyor. Arka yüz eklendiğinde mesajlar kaydedilecek.
+              <i class="bi bi-info-circle"></i> Bu site yalnızca ön yüzdür. Form doğrulanır ancak mesaj bir sunucuya gönderilmez; gerçek şifrenizi yazmayın.
             </div>
           </aside>
         </div>
@@ -175,7 +194,21 @@
     </div>
   </main>
 
-  <!-- ===== Alt bilgi (tum sayfalarda ayni) ===== -->
+  <!-- --- Başarı Mesajı (Modal) --- -->
+  <div class="modal fade" id="basariModal" tabindex="-1" aria-labelledby="basari-baslik" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content text-center">
+        <div class="modal-body p-4">
+          <i class="bi bi-check-circle-fill text-income display-4"></i>
+          <h2 class="h4 mt-3" id="basari-baslik">Teşekkürler, <span id="basari-ad"></span>!</h2>
+          <p class="text-muted-2">Form başarıyla doğrulandı. Bu bir ön yüz ödevi olduğu için mesaj sunucuya gönderilmedi.</p>
+          <button type="button" class="btn btn-brand" data-bs-dismiss="modal">Tamam</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- --- Alt Bilgi --- -->
   <footer class="site-footer">
     <div class="container">
       <div class="row g-4">
@@ -210,7 +243,15 @@
     </div>
   </footer>
 
-  <!-- Bootstrap JS: menü, dropdown, modal, sekme, akordeon ve carousel icin gerekli (kendi JavaScript kodumuz yok) -->
+  <!-- --- Bildirimler (Toast) ve Yukarı Çık Butonu --- -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="bildirimler"></div>
+  <button type="button" class="btn btn-brand" id="yukari-cik" aria-label="Yukarı çık"><i class="bi bi-arrow-up"></i></button>
+
+  <!-- --- JavaScript --- -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/veri.js"></script>
+  <script src="js/ortak.js"></script>
+  <script src="js/iletisim.js"></script>
 </body>
 </html>

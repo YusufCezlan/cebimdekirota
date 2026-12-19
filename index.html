@@ -7,21 +7,22 @@
   <title>Ana Sayfa | Bütçem</title>
   <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 
-  <!-- Bootstrap 5 ve Bootstrap Icons (CDN) -->
+  <!-- --- Bootstrap 5 ve Bootstrap Icons --- -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-  <!-- Google Fonts: 3 palet icin gereken aileler. Palet secilince kullanilmayanlari silin -->
+  <!-- --- Google Fonts --- -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&family=Poppins:wght@600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Site stilleri: once degiskenler, sonra ortak stiller -->
+  <!-- --- Site Stilleri ve Tema --- -->
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/tema.js"></script>
 </head>
 <body>
-  <!-- ===== Ust menu (tum sayfalarda ayni) ===== -->
+  <!-- --- Üst Menü --- -->
   <header class="site-header sticky-top">
     <nav class="navbar navbar-expand-lg" aria-label="Ana menü">
       <div class="container">
@@ -29,6 +30,9 @@
           <img src="img/logo.svg" alt="Bütçem logosu" width="34" height="34">
           <span>Bütçem</span>
         </a>
+        <button type="button" class="btn tema-butonu ms-auto me-2 ms-lg-2 me-lg-0 order-lg-last" id="tema-butonu" aria-label="Temayı değiştir">
+          <i class="bi bi-moon-stars"></i>
+        </button>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu"
                 aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü aç veya kapat">
           <span class="navbar-toggler-icon"></span>
@@ -41,9 +45,9 @@
               <a class="nav-link dropdown-toggle" href="#" role="button"
                  data-bs-toggle="dropdown" aria-expanded="false">Raporlar</a>
               <ul class="dropdown-menu dropdown-menu-end">
-            <li><a class="dropdown-item" href="kategoriler.html"><i class="bi bi-pie-chart"></i>Kategori Grafikleri</a></li>
-            <li><a class="dropdown-item" href="aylik-rapor.html"><i class="bi bi-calendar3"></i>Aylık Rapor</a></li>
-            <li><a class="dropdown-item" href="butce.html"><i class="bi bi-bullseye"></i>Bütçe Hedefleri</a></li>
+                <li><a class="dropdown-item" href="kategoriler.html"><i class="bi bi-pie-chart"></i>Kategori Grafikleri</a></li>
+                <li><a class="dropdown-item" href="aylik-rapor.html"><i class="bi bi-calendar3"></i>Aylık Rapor</a></li>
+                <li><a class="dropdown-item" href="butce.html"><i class="bi bi-bullseye"></i>Bütçe Hedefleri</a></li>
               </ul>
             </li>
             <li class="nav-item"><a class="nav-link" href="hakkinda.html">Hakkında</a></li>
@@ -59,7 +63,7 @@
 
   <main id="icerik">
 
-    <!-- ===== Hero ===== -->
+    <!-- --- Karşılama Alanı --- -->
     <section class="hero" aria-labelledby="hero-baslik">
       <div class="container">
         <div class="row align-items-center g-4 g-lg-5">
@@ -85,16 +89,16 @@
       </div>
     </section>
 
-    <!-- ===== Bilgi uyarisi (Bootstrap Alert) ===== -->
+    <!-- --- Bilgi Uyarısı (Alert) --- -->
     <div class="container mt-4">
       <div class="alert alert-info alert-dismissible fade show d-flex align-items-start gap-2" role="alert">
         <i class="bi bi-info-circle-fill mt-1"></i>
-        <div>Bu sayfadaki rakamlar <strong>örnek verilerdir</strong>. Sistem tamamlandığında burada kendi kayıtların görünecek.</div>
+        <div>Başlangıçtaki rakamlar <strong>örnek verilerdir</strong>. İşlem ekledikçe tüm hesaplar güncellenir ve kayıtların yalnızca bu tarayıcıda saklanır.</div>
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Uyarıyı kapat"></button>
       </div>
     </div>
 
-    <!-- ===== Aylik ozet kutulari ===== -->
+    <!-- --- Aylık Özet Kutuları --- -->
     <section class="section pt-3" aria-labelledby="ozet-baslik">
       <div class="container">
         <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-3">
@@ -108,7 +112,7 @@
             <article class="card card-soft card-hover h-100"><div class="card-body stat-card">
               <span class="stat-icon"><i class="bi bi-wallet2"></i></span>
               <div><p class="stat-label">Güncel bakiye</p>
-                <p class="stat-value money">48.350 ₺</p>
+                <p class="stat-value" id="ozet-bakiye"></p>
                 <p class="stat-note">Tüm hesaplar toplamı</p></div>
             </div></article>
           </div>
@@ -116,31 +120,31 @@
             <article class="card card-soft card-hover h-100"><div class="card-body stat-card">
               <span class="stat-icon is-income"><i class="bi bi-arrow-down-left-circle"></i></span>
               <div><p class="stat-label">Toplam gelir</p>
-                <p class="stat-value text-income money">40.000 ₺</p>
-                <span class="badge-delta is-bad">%9,1 düşük</span> <small class="text-muted-2">Ekim'e göre</small></div>
+                <p class="stat-value text-income" id="ozet-gelir"></p>
+                <span id="fark-gelir"></span> <small class="text-muted-2">Ekim'e göre</small></div>
             </div></article>
           </div>
           <div class="col-sm-6 col-xl-3">
             <article class="card card-soft card-hover h-100"><div class="card-body stat-card">
               <span class="stat-icon is-expense"><i class="bi bi-arrow-up-right-circle"></i></span>
               <div><p class="stat-label">Toplam gider</p>
-                <p class="stat-value text-expense money">23.100 ₺</p>
-                <span class="badge-delta is-good">%15,4 düşük</span> <small class="text-muted-2">Ekim'e göre</small></div>
+                <p class="stat-value text-expense" id="ozet-gider"></p>
+                <span id="fark-gider"></span> <small class="text-muted-2">Ekim'e göre</small></div>
             </div></article>
           </div>
           <div class="col-sm-6 col-xl-3">
             <article class="card card-soft card-hover h-100"><div class="card-body stat-card">
               <span class="stat-icon is-accent"><i class="bi bi-piggy-bank"></i></span>
               <div><p class="stat-label">Tasarruf oranı</p>
-                <p class="stat-value">%42,3</p>
-                <p class="stat-note">Net birikim 16.900,00 ₺</p></div>
+                <p class="stat-value" id="ozet-oran"></p>
+                <p class="stat-note">Net birikim <span id="ozet-net"></span></p></div>
             </div></article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== Son islemler ve kategori ozeti ===== -->
+    <!-- --- Son İşlemler ve Kategori Özeti --- -->
     <section class="section pt-0" aria-labelledby="son-baslik">
       <div class="container">
         <div class="row g-4">
@@ -154,43 +158,7 @@
                 <table class="table table-modern">
                   <caption class="visually-hidden">Son beş gelir ve gider işlemi</caption>
                   <thead><tr><th scope="col">Tarih</th><th scope="col">Açıklama</th><th scope="col">Kategori</th><th scope="col">Tür</th><th scope="col" class="text-end">Tutar</th></tr></thead>
-                  <tbody>
-        <tr data-id="110" data-type="gider" data-category="market">
-          <td><time datetime="2026-11-17">17.11.2026</time></td>
-          <td>Haftalık market alışverişi</td>
-          <td><span class="badge-cat cat-market">Market</span></td>
-          <td><span class="badge-tur is-gider">Gider</span></td>
-          <td class="amount amount-gider">-640,00 ₺</td>
-        </tr>
-        <tr data-id="109" data-type="gider" data-category="ulasim">
-          <td><time datetime="2026-11-16">16.11.2026</time></td>
-          <td>İstanbulkart yükleme</td>
-          <td><span class="badge-cat cat-ulasim">Ulaşım</span></td>
-          <td><span class="badge-tur is-gider">Gider</span></td>
-          <td class="amount amount-gider">-250,00 ₺</td>
-        </tr>
-        <tr data-id="108" data-type="gelir" data-category="freelans">
-          <td><time datetime="2026-11-15">15.11.2026</time></td>
-          <td>Web tasarım projesi</td>
-          <td><span class="badge-cat cat-freelans">Freelans</span></td>
-          <td><span class="badge-tur is-gelir">Gelir</span></td>
-          <td class="amount amount-gelir">+6.500,00 ₺</td>
-        </tr>
-        <tr data-id="107" data-type="gider" data-category="eglence">
-          <td><time datetime="2026-11-14">14.11.2026</time></td>
-          <td>Sinema bileti</td>
-          <td><span class="badge-cat cat-eglence">Eğlence</span></td>
-          <td><span class="badge-tur is-gider">Gider</span></td>
-          <td class="amount amount-gider">-320,00 ₺</td>
-        </tr>
-        <tr data-id="106" data-type="gider" data-category="fatura">
-          <td><time datetime="2026-11-12">12.11.2026</time></td>
-          <td>Elektrik faturası</td>
-          <td><span class="badge-cat cat-fatura">Fatura</span></td>
-          <td><span class="badge-tur is-gider">Gider</span></td>
-          <td class="amount amount-gider">-540,00 ₺</td>
-        </tr>
-                  </tbody>
+                  <tbody id="son-islemler"></tbody>
                 </table>
               </div>
             </div></div>
@@ -201,40 +169,59 @@
                 <h2>En çok harcananlar</h2>
                 <a href="kategoriler.html" class="small fw-semibold">Grafikler</a>
               </div>
-              <ul class="list-unstyled m-0">
-          <li class="cat-row cat-kira">
-            <span class="cat-name"><span class="dot"></span>Kira / Konut</span>
-            <span class="cat-value">9.000,00 ₺</span>
-            <div class="meter" style="--value:39.0" role="img" aria-label="Kira / Konut payı yüzde 39,0"><span></span></div>
-          </li>
-          <li class="cat-row cat-market">
-            <span class="cat-name"><span class="dot"></span>Market</span>
-            <span class="cat-value">5.400,00 ₺</span>
-            <div class="meter" style="--value:23.4" role="img" aria-label="Market payı yüzde 23,4"><span></span></div>
-          </li>
-          <li class="cat-row cat-ulasim">
-            <span class="cat-name"><span class="dot"></span>Ulaşım</span>
-            <span class="cat-value">2.100,00 ₺</span>
-            <div class="meter" style="--value:9.1" role="img" aria-label="Ulaşım payı yüzde 9,1"><span></span></div>
-          </li>
-          <li class="cat-row cat-fatura">
-            <span class="cat-name"><span class="dot"></span>Fatura</span>
-            <span class="cat-value">2.700,00 ₺</span>
-            <div class="meter" style="--value:11.7" role="img" aria-label="Fatura payı yüzde 11,7"><span></span></div>
-          </li>
-              </ul>
+              <ul class="list-unstyled m-0" id="en-coklar"></ul>
             </div></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== Nasil calisir (Carousel) ===== -->
+    <!-- --- Bütçe Durumu Tablosu --- -->
+    <section class="section pt-0" aria-labelledby="durum-baslik">
+      <div class="container">
+        <div class="card card-soft"><div class="card-body">
+          <div class="card-title-row">
+            <h2 id="durum-baslik">Bütçe durumu</h2>
+            <button type="button" class="btn btn-outline-brand btn-sm" id="tablo-gizle"
+                    aria-expanded="true" aria-controls="butce-tablosu-alani">Tabloyu gizle</button>
+          </div>
+          <div id="butce-tablosu-alani">
+            <p class="small text-muted-2">Limiti değiştir; kalan tutar ve ilerleme çubuğu otomatik hesaplansın.</p>
+            <div class="table-responsive">
+              <table class="table table-modern tablo-hesap" id="butce-tablosu">
+                <caption class="visually-hidden">Kategorilere göre limit, harcanan ve kalan tutarlar</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Kategori</th>
+                    <th scope="col">Limit (₺)</th>
+                    <th scope="col" class="text-end">Harcanan</th>
+                    <th scope="col" class="text-end">Kalan</th>
+                    <th scope="col">İlerleme</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+                <tfoot>
+                  <tr>
+                    <td>Toplam</td>
+                    <td data-etiket="Limit" id="toplam-limit"></td>
+                    <td class="amount" data-etiket="Harcanan" id="toplam-harcanan"></td>
+                    <td class="amount kalan" data-etiket="Kalan"></td>
+                    <td class="cubuk-hucresi"><div class="meter"><span></span></div><small class="oran"></small></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- --- Nasıl Çalışır (Carousel) --- -->
     <section class="section pt-0" aria-labelledby="nasil-baslik">
       <div class="container">
         <h2 class="section-title" id="nasil-baslik">3 adımda nasıl çalışır?</h2>
         <p class="section-lead mb-4">Kaydet, kategorilere ayır, raporunu al.</p>
-        <div id="adimlar" class="carousel slide" data-bs-ride="carousel" aria-label="Kullanım adımları">
+        <div id="adimlar" class="carousel slide" data-bs-ride="carousel" role="region" aria-label="Kullanım adımları">
           <div class="carousel-indicators">
             <button type="button" data-bs-target="#adimlar" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Adım 1"></button>
             <button type="button" data-bs-target="#adimlar" data-bs-slide-to="1" aria-label="Adım 2"></button>
@@ -264,14 +251,14 @@
       </div>
     </section>
 
-    <!-- ===== Ozellikler ===== -->
+    <!-- --- Özellikler --- -->
     <section class="section pt-0" aria-labelledby="ozellik-baslik">
       <div class="container">
         <h2 class="section-title mb-4" id="ozellik-baslik">Neden Bütçem?</h2>
         <div class="row g-3">
           <div class="col-md-4"><article class="card card-soft card-hover feature-card h-100"><div class="card-body">
             <span class="stat-icon"><i class="bi bi-pencil-square"></i></span>
-            <h3>Hızlı kayıt</h3><p>Tek formla gelir ve gider ekle. Tekrarlayan ödemeleri bir kez tanımla.</p>
+            <h3>Hızlı kayıt</h3><p>Tek formla gelir ve gider ekle, toplamlar kendiliğinden hesaplansın.</p>
           </div></article></div>
           <div class="col-md-4"><article class="card card-soft card-hover feature-card h-100"><div class="card-body">
             <span class="stat-icon is-income"><i class="bi bi-pie-chart"></i></span>
@@ -279,7 +266,7 @@
           </div></article></div>
           <div class="col-md-4"><article class="card card-soft card-hover feature-card h-100"><div class="card-body">
             <span class="stat-icon is-accent"><i class="bi bi-bullseye"></i></span>
-            <h3>Bütçe limitleri</h3><p>Kategori başına aylık limit koy, limite yaklaşınca haberin olsun.</p>
+            <h3>Bütçe limitleri</h3><p>Kategori başına aylık limit koy, limite yaklaşınca uyarı gör.</p>
           </div></article></div>
         </div>
 
@@ -291,7 +278,7 @@
     </section>
   </main>
 
-  <!-- ===== Alt bilgi (tum sayfalarda ayni) ===== -->
+  <!-- --- Alt Bilgi --- -->
   <footer class="site-footer">
     <div class="container">
       <div class="row g-4">
@@ -326,7 +313,15 @@
     </div>
   </footer>
 
-  <!-- Bootstrap JS: menü, dropdown, modal, sekme, akordeon ve carousel icin gerekli (kendi JavaScript kodumuz yok) -->
+  <!-- --- Bildirimler (Toast) ve Yukarı Çık Butonu --- -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="bildirimler"></div>
+  <button type="button" class="btn btn-brand" id="yukari-cik" aria-label="Yukarı çık"><i class="bi bi-arrow-up"></i></button>
+
+  <!-- --- JavaScript --- -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/veri.js"></script>
+  <script src="js/ortak.js"></script>
+  <script src="js/ana-sayfa.js"></script>
 </body>
 </html>

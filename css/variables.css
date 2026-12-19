@@ -1,32 +1,19 @@
-/* =========================================================
-   variables.css
-   Sitenin renk ve font kararlari BURADAN verilir.
+/* variables.css | Sitenin renk ve font kararları
+   Palet değiştirmek için HTML'deki data-palette değerini değiştirin: zumrut, lacivert, mor */
 
-   3 taslak palet hazir:
-     zumrut   (yesil-mavi, guven veren, varsayilan)
-     lacivert (kurumsal mavi)
-     mor      (canli, genc)
-
-   Palet degistirmek icin her HTML dosyasindaki
-   <html lang="tr" data-palette="zumrut"> satirinda
-   data-palette degerini degistirin.
-   Karar verilince kullanilmayan paletleri ve HTML'deki
-   kullanilmayan Google Fonts ailelerini silin.
-   ========================================================= */
-
-/* ---------- Taslak 1: Zumrut (varsayilan) ---------- */
+/* --- Palet 1: Zümrüt (varsayılan) --- */
 :root,
 html[data-palette="zumrut"] {
-  --brand: #0f766e;        /* ana renk: butonlar, linkler, basliklar */
+  --brand: #0f766e;        /* ana renk: butonlar, linkler, başlıklar */
   --brand-dark: #115e59;   /* hover ve koyu alanlar */
-  --brand-soft: #e6f4f1;   /* acik zemin tonu */
-  --accent: #f59e0b;       /* vurgu rengi (rozetler, ikon detaylari) */
-  --bg: #f4f7f6;           /* sayfa arka plani */
+  --brand-soft: #e6f4f1;   /* açık zemin tonu */
+  --accent: #f59e0b;       /* vurgu rengi (rozetler, ikon detayları) */
+  --bg: #f4f7f6;           /* sayfa arka planı */
   --font-heading: "Manrope", "Segoe UI", system-ui, sans-serif;
   --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
 }
 
-/* ---------- Taslak 2: Lacivert ---------- */
+/* --- Palet 2: Lacivert --- */
 html[data-palette="lacivert"] {
   --brand: #1d4ed8;
   --brand-dark: #1e3a8a;
@@ -37,7 +24,7 @@ html[data-palette="lacivert"] {
   --font-body: "DM Sans", "Segoe UI", system-ui, sans-serif;
 }
 
-/* ---------- Taslak 3: Mor ---------- */
+/* --- Palet 3: Mor --- */
 html[data-palette="mor"] {
   --brand: #6d28d9;
   --brand-dark: #5b21b6;
@@ -48,14 +35,19 @@ html[data-palette="mor"] {
   --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
 }
 
-/* ---------- Palete bagli olmayan sabit renkler ---------- */
+/* --- Sabit Renkler ve Ölçüler --- */
 :root {
   --surface: #ffffff;
   --text: #0f172a;
   --muted: #64748b;
   --border: #e2e8f0;
+  --input-border: #cbd5e1;
+  --track: #e2e8f0;              /* ilerleme çubuğunun boş kısmı */
+  --on-brand: #ffffff;           /* ana renk üstündeki yazı */
+  --band-from: var(--brand-dark); /* sayfa başlığı şeridi */
+  --band-to: var(--brand);
 
-  /* Gelir = yesil, gider = kirmizi (her palette ayni kalir) */
+  /* Gelir = yesil, gider = kırmızı (her palette aynı kalır) */
   --income: #15803d;
   --income-soft: #dcfce7;
   --expense: #b91c1c;
@@ -75,9 +67,36 @@ html[data-palette="mor"] {
   --cat-freelans: #0d9488;
   --cat-gelirdiger: #84cc16;
 
-  /* Olcu ve golge */
+  /* Ölçü ve gölge */
   --radius: 16px;
   --radius-sm: 10px;
   --shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.06);
   --shadow-hover: 0 2px 4px rgba(15, 23, 42, 0.08), 0 14px 32px rgba(15, 23, 42, 0.12);
 }
+
+/* --- Koyu Tema --- */
+html[data-bs-theme="dark"] {
+  --brand: #2dd4bf;
+  --brand-dark: #5eead4;
+  --bg: #0b1220;
+  --surface: #151e2e;
+  --text: #e2e8f0;
+  --muted: #9fb0c5;
+  --border: #2a3648;
+  --input-border: #3b4a60;
+  --track: #2a3648;
+  --on-brand: #0b1220;
+  --brand-soft: color-mix(in srgb, var(--brand) 14%, var(--surface));
+  --band-from: color-mix(in srgb, var(--brand) 18%, #0b1220);
+  --band-to: color-mix(in srgb, var(--brand) 38%, #0b1220);
+
+  --income: #4ade80;
+  --income-soft: #16352a;
+  --expense: #f87171;
+  --expense-soft: #40212a;
+  --warning-soft: #3d3016;
+  --warning-text: #fbbf24;
+}
+
+html[data-bs-theme="dark"][data-palette="lacivert"] { --brand: #7ba4ff; --brand-dark: #a9c4ff; }
+html[data-bs-theme="dark"][data-palette="mor"] { --brand: #b794f6; --brand-dark: #d0b8fa; }

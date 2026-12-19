@@ -7,21 +7,22 @@
   <title>Hakkında | Bütçem</title>
   <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 
-  <!-- Bootstrap 5 ve Bootstrap Icons (CDN) -->
+  <!-- --- Bootstrap 5 ve Bootstrap Icons --- -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-  <!-- Google Fonts: 3 palet icin gereken aileler. Palet secilince kullanilmayanlari silin -->
+  <!-- --- Google Fonts --- -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&family=Poppins:wght@600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Site stilleri: once degiskenler, sonra ortak stiller -->
+  <!-- --- Site Stilleri ve Tema --- -->
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/tema.js"></script>
 </head>
 <body>
-  <!-- ===== Ust menu (tum sayfalarda ayni) ===== -->
+  <!-- --- Üst Menü --- -->
   <header class="site-header sticky-top">
     <nav class="navbar navbar-expand-lg" aria-label="Ana menü">
       <div class="container">
@@ -29,6 +30,9 @@
           <img src="img/logo.svg" alt="Bütçem logosu" width="34" height="34">
           <span>Bütçem</span>
         </a>
+        <button type="button" class="btn tema-butonu ms-auto me-2 ms-lg-2 me-lg-0 order-lg-last" id="tema-butonu" aria-label="Temayı değiştir">
+          <i class="bi bi-moon-stars"></i>
+        </button>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu"
                 aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü aç veya kapat">
           <span class="navbar-toggler-icon"></span>
@@ -41,9 +45,9 @@
               <a class="nav-link dropdown-toggle" href="#" role="button"
                  data-bs-toggle="dropdown" aria-expanded="false">Raporlar</a>
               <ul class="dropdown-menu dropdown-menu-end">
-            <li><a class="dropdown-item" href="kategoriler.html"><i class="bi bi-pie-chart"></i>Kategori Grafikleri</a></li>
-            <li><a class="dropdown-item" href="aylik-rapor.html"><i class="bi bi-calendar3"></i>Aylık Rapor</a></li>
-            <li><a class="dropdown-item" href="butce.html"><i class="bi bi-bullseye"></i>Bütçe Hedefleri</a></li>
+                <li><a class="dropdown-item" href="kategoriler.html"><i class="bi bi-pie-chart"></i>Kategori Grafikleri</a></li>
+                <li><a class="dropdown-item" href="aylik-rapor.html"><i class="bi bi-calendar3"></i>Aylık Rapor</a></li>
+                <li><a class="dropdown-item" href="butce.html"><i class="bi bi-bullseye"></i>Bütçe Hedefleri</a></li>
               </ul>
             </li>
             <li class="nav-item"><a class="nav-link active" aria-current="page" href="hakkinda.html">Hakkında</a></li>
@@ -57,7 +61,7 @@
     </nav>
   </header>
 
-  <!-- ===== Sayfa basligi ===== -->
+  <!-- --- Sayfa Başlığı --- -->
   <section class="page-header">
     <div class="container">
       <nav aria-label="Sayfa yolu">
@@ -73,7 +77,7 @@
 
   <main id="icerik">
 
-    <!-- ===== Amac ===== -->
+    <!-- --- Amaç --- -->
     <section class="section" aria-labelledby="amac-baslik">
       <div class="container">
         <div class="row align-items-center g-4 g-lg-5">
@@ -84,7 +88,7 @@
           <div class="col-lg-6 order-lg-1">
             <h2 class="section-title" id="amac-baslik">Amacımız</h2>
             <p class="section-lead">Bütçem'in temel amacı, kullanıcıların günlük gelir ve gider akışlarını tek bir platformda kayıt altına almasını sağlamaktır.</p>
-            <p>Güncel bakiye durumunu anlık takip edebilmek ve elde edilen finansal verilerle bütçeyi daha verimli yönetebilmek hedeflenir. Şu anki sürüm yalnızca ön yüzdür. Kayıt ve hesaplama işlemleri için arka yüz sonraki aşamada eklenecektir.</p>
+            <p>Güncel bakiye durumunu anlık takip edebilmek ve elde edilen finansal verilerle bütçeyi daha verimli yönetebilmek hedeflenir. Site yalnızca ön yüzden oluşur. Hesaplamalar JavaScript ile yapılır, kayıtlar tarayıcıda saklanır.</p>
             <h3 class="h5 mt-4">Neler yapılabiliyor?</h3>
             <ul class="list-unstyled m-0">
               <li class="mb-2"><i class="bi bi-check-circle-fill text-income"></i> Gelir ve gider kaydı ekleme</li>
@@ -97,32 +101,32 @@
       </div>
     </section>
 
-    <!-- ===== Gelistirme plani ===== -->
+    <!-- --- Geliştirme Planı --- -->
     <section class="section pt-0" aria-labelledby="plan-baslik">
       <div class="container">
         <h2 class="section-title mb-4" id="plan-baslik">Geliştirme planı</h2>
         <div class="row g-3">
           <div class="col-md-4"><article class="card card-soft feature-card h-100"><div class="card-body">
             <span class="stat-icon is-income"><i class="bi bi-1-circle"></i></span>
-            <h3>Ön yüz (şu an)</h3><p>HTML, CSS ve Bootstrap ile tüm sayfaların tasarımı ve duyarlı yerleşim.</p>
+            <h3>Ön yüz (şu an)</h3><p>HTML, CSS, Bootstrap, JavaScript ve jQuery ile duyarlı ve etkileşimli sayfalar.</p>
           </div></article></div>
           <div class="col-md-4"><article class="card card-soft feature-card h-100"><div class="card-body">
             <span class="stat-icon"><i class="bi bi-2-circle"></i></span>
-            <h3>Arka yüz</h3><p>Kullanıcı girişi, işlemlerin veritabanına kaydı ve raporların hesaplanması.</p>
+            <h3>Arka yüz</h3><p>Kullanıcı girişi ve işlemlerin veritabanına kaydı.</p>
           </div></article></div>
           <div class="col-md-4"><article class="card card-soft feature-card h-100"><div class="card-body">
             <span class="stat-icon is-accent"><i class="bi bi-3-circle"></i></span>
-            <h3>Geliştirmeler</h3><p>Hedef takibi, dışa aktarma ve bildirimler.</p>
+            <h3>Geliştirmeler</h3><p>Dışa aktarma, e-posta bildirimleri ve çoklu hesap.</p>
           </div></article></div>
         </div>
       </div>
     </section>
 
-    <!-- ===== Ekip ===== -->
+    <!-- --- Ekip --- -->
     <section class="section pt-0" aria-labelledby="ekip-baslik">
       <div class="container">
         <h2 class="section-title mb-4" id="ekip-baslik">Ekip</h2>
-        <!-- TODO: isimleri ve gorevleri grup uyeleri yazsin -->
+        <!-- TODO: İsimleri ve görevleri grup üyeleri yazacak -->
         <div class="row g-3">
           <div class="col-6 col-md-4 col-lg"><article class="card card-soft card-hover team-card h-100 text-center"><div class="card-body">
             <img src="img/avatar-1.svg" width="88" height="88" loading="lazy" alt="Ekip üyesi 1 için avatar">
@@ -153,7 +157,7 @@
       </div>
     </section>
 
-    <!-- ===== Teknolojiler ve SSS ===== -->
+    <!-- --- Teknolojiler ve SSS (Accordion) --- -->
     <section class="section pt-0" aria-labelledby="sss-baslik">
       <div class="container">
         <div class="row g-4">
@@ -163,6 +167,8 @@
               <span class="badge text-bg-dark">HTML5</span>
               <span class="badge text-bg-primary">CSS3</span>
               <span class="badge text-bg-secondary">Bootstrap 5</span>
+              <span class="badge text-bg-warning">JavaScript</span>
+              <span class="badge text-bg-info">jQuery</span>
               <span class="badge text-bg-success">Bootstrap Icons</span>
             </p>
           </div>
@@ -171,7 +177,7 @@
             <div class="accordion" id="sss">
               <div class="accordion-item">
                 <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#s1" aria-expanded="true" aria-controls="s1">Verilerim nerede saklanıyor?</button></h3>
-                <div id="s1" class="accordion-collapse collapse show" data-bs-parent="#sss"><div class="accordion-body">Şu anki sürümde veri saklanmıyor, sayfalarda örnek veriler görünüyor. Arka yüz eklendiğinde kayıtlar veritabanında tutulacak.</div></div>
+                <div id="s1" class="accordion-collapse collapse show" data-bs-parent="#sss"><div class="accordion-body">Eklediğin işlemler ve limitler yalnızca kendi tarayıcında (localStorage) saklanır, hiçbir sunucuya gönderilmez.</div></div>
               </div>
               <div class="accordion-item">
                 <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#s2" aria-expanded="false" aria-controls="s2">Ücretli mi?</button></h3>
@@ -188,7 +194,7 @@
     </section>
   </main>
 
-  <!-- ===== Alt bilgi (tum sayfalarda ayni) ===== -->
+  <!-- --- Alt Bilgi --- -->
   <footer class="site-footer">
     <div class="container">
       <div class="row g-4">
@@ -223,7 +229,14 @@
     </div>
   </footer>
 
-  <!-- Bootstrap JS: menü, dropdown, modal, sekme, akordeon ve carousel icin gerekli (kendi JavaScript kodumuz yok) -->
+  <!-- --- Bildirimler (Toast) ve Yukarı Çık Butonu --- -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="bildirimler"></div>
+  <button type="button" class="btn btn-brand" id="yukari-cik" aria-label="Yukarı çık"><i class="bi bi-arrow-up"></i></button>
+
+  <!-- --- JavaScript --- -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/veri.js"></script>
+  <script src="js/ortak.js"></script>
 </body>
 </html>

@@ -7,21 +7,22 @@
   <title>Kategori Grafikleri | Bütçem</title>
   <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 
-  <!-- Bootstrap 5 ve Bootstrap Icons (CDN) -->
+  <!-- --- Bootstrap 5 ve Bootstrap Icons --- -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-  <!-- Google Fonts: 3 palet icin gereken aileler. Palet secilince kullanilmayanlari silin -->
+  <!-- --- Google Fonts --- -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&family=Poppins:wght@600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Site stilleri: once degiskenler, sonra ortak stiller -->
+  <!-- --- Site Stilleri ve Tema --- -->
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/tema.js"></script>
 </head>
 <body>
-  <!-- ===== Ust menu (tum sayfalarda ayni) ===== -->
+  <!-- --- Üst Menü --- -->
   <header class="site-header sticky-top">
     <nav class="navbar navbar-expand-lg" aria-label="Ana menü">
       <div class="container">
@@ -29,6 +30,9 @@
           <img src="img/logo.svg" alt="Bütçem logosu" width="34" height="34">
           <span>Bütçem</span>
         </a>
+        <button type="button" class="btn tema-butonu ms-auto me-2 ms-lg-2 me-lg-0 order-lg-last" id="tema-butonu" aria-label="Temayı değiştir">
+          <i class="bi bi-moon-stars"></i>
+        </button>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu"
                 aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü aç veya kapat">
           <span class="navbar-toggler-icon"></span>
@@ -41,9 +45,9 @@
               <a class="nav-link dropdown-toggle active" href="#" role="button"
                  data-bs-toggle="dropdown" aria-expanded="false">Raporlar</a>
               <ul class="dropdown-menu dropdown-menu-end">
-            <li><a class="dropdown-item active" href="kategoriler.html"><i class="bi bi-pie-chart"></i>Kategori Grafikleri</a></li>
-            <li><a class="dropdown-item" href="aylik-rapor.html"><i class="bi bi-calendar3"></i>Aylık Rapor</a></li>
-            <li><a class="dropdown-item" href="butce.html"><i class="bi bi-bullseye"></i>Bütçe Hedefleri</a></li>
+                <li><a class="dropdown-item active" href="kategoriler.html"><i class="bi bi-pie-chart"></i>Kategori Grafikleri</a></li>
+                <li><a class="dropdown-item" href="aylik-rapor.html"><i class="bi bi-calendar3"></i>Aylık Rapor</a></li>
+                <li><a class="dropdown-item" href="butce.html"><i class="bi bi-bullseye"></i>Bütçe Hedefleri</a></li>
               </ul>
             </li>
             <li class="nav-item"><a class="nav-link" href="hakkinda.html">Hakkında</a></li>
@@ -57,7 +61,7 @@
     </nav>
   </header>
 
-  <!-- ===== Sayfa basligi ===== -->
+  <!-- --- Sayfa Başlığı --- -->
   <section class="page-header">
     <div class="container">
       <nav aria-label="Sayfa yolu">
@@ -87,173 +91,77 @@
             </button>
           </li>
         </ul>
-        <!-- BACKEND NOTU: ay secimi GET /api/kategori-ozeti?ay=2026-11 istegine baglanacak -->
-        <form class="d-flex align-items-center gap-2" action="#" method="get">
-          <label for="ay" class="form-label m-0">Dönem</label>
-          <select class="form-select select-auto" id="ay" name="ay">
-            <option value="2026-11" selected>Kasım 2026</option>
-            <option value="2026-10">Ekim 2026</option>
-            <option value="2026-09">Eylül 2026</option>
-          </select>
-        </form>
+        <span class="badge-delta is-neutral"><i class="bi bi-calendar3"></i> Kasım 2026</span>
       </div>
 
       <div class="tab-content">
 
-        <!-- ===== Gider sekmesi ===== -->
+        <!-- --- Gider Sekmesi --- -->
         <div class="tab-pane fade show active" id="gider-panel" role="tabpanel" aria-labelledby="gider-sekme" tabindex="0">
           <div class="row g-4">
             <div class="col-lg-5">
               <section class="card card-soft h-100"><div class="card-body text-center py-4 d-flex flex-column justify-content-center">
                 <h2 class="h5 mb-4">Gider dağılımı</h2>
-                <div class="donut" style="--donut: conic-gradient(var(--cat-kira) 0.00% 38.96%, var(--cat-market) 38.96% 62.34%, var(--cat-ulasim) 62.34% 71.43%, var(--cat-fatura) 71.43% 83.12%, var(--cat-eglence) 83.12% 90.91%, var(--cat-saglik) 90.91% 94.81%, var(--cat-diger) 94.81% 100.00%)" role="img"
-                     aria-label="Gider dağılımı halka grafiği. Kira yüzde 39, market yüzde 23,4, fatura yüzde 11,7, ulaşım yüzde 9,1, eğlence yüzde 7,8, diğer yüzde 5,2, sağlık yüzde 3,9.">
-                  <div class="donut-center"><small>Toplam gider</small><strong>23.100,00 ₺</strong></div>
+                <div class="donut" id="gider-halka" role="img" aria-label="Gider dağılımı halka grafiği. Değerler kategori listesinde yer alır.">
+                  <div class="donut-center"><small>Toplam gider</small><strong id="gider-toplam"></strong></div>
                 </div>
               </div></section>
             </div>
             <div class="col-lg-7">
               <section class="card card-soft h-100"><div class="card-body">
                 <h2 class="h5 mb-2">Kategori listesi</h2>
-                <ul class="list-unstyled m-0">
-            <li class="cat-row cat-kira">
-              <span class="cat-name"><span class="dot"></span><i class="bi bi-house-door" aria-hidden="true"></i>Kira / Konut</span>
-              <span class="cat-value">9.000,00 ₺ <small>%39,0</small></span>
-              <div class="meter" style="--value:39.0" role="img" aria-label="Kira / Konut payı yüzde 39,0"><span></span></div>
-            </li>
-            <li class="cat-row cat-market">
-              <span class="cat-name"><span class="dot"></span><i class="bi bi-basket" aria-hidden="true"></i>Market</span>
-              <span class="cat-value">5.400,00 ₺ <small>%23,4</small></span>
-              <div class="meter" style="--value:23.4" role="img" aria-label="Market payı yüzde 23,4"><span></span></div>
-            </li>
-            <li class="cat-row cat-ulasim">
-              <span class="cat-name"><span class="dot"></span><i class="bi bi-bus-front" aria-hidden="true"></i>Ulaşım</span>
-              <span class="cat-value">2.100,00 ₺ <small>%9,1</small></span>
-              <div class="meter" style="--value:9.1" role="img" aria-label="Ulaşım payı yüzde 9,1"><span></span></div>
-            </li>
-            <li class="cat-row cat-fatura">
-              <span class="cat-name"><span class="dot"></span><i class="bi bi-lightning-charge" aria-hidden="true"></i>Fatura</span>
-              <span class="cat-value">2.700,00 ₺ <small>%11,7</small></span>
-              <div class="meter" style="--value:11.7" role="img" aria-label="Fatura payı yüzde 11,7"><span></span></div>
-            </li>
-            <li class="cat-row cat-eglence">
-              <span class="cat-name"><span class="dot"></span><i class="bi bi-controller" aria-hidden="true"></i>Eğlence</span>
-              <span class="cat-value">1.800,00 ₺ <small>%7,8</small></span>
-              <div class="meter" style="--value:7.8" role="img" aria-label="Eğlence payı yüzde 7,8"><span></span></div>
-            </li>
-            <li class="cat-row cat-saglik">
-              <span class="cat-name"><span class="dot"></span><i class="bi bi-heart-pulse" aria-hidden="true"></i>Sağlık</span>
-              <span class="cat-value">900,00 ₺ <small>%3,9</small></span>
-              <div class="meter" style="--value:3.9" role="img" aria-label="Sağlık payı yüzde 3,9"><span></span></div>
-            </li>
-            <li class="cat-row cat-diger">
-              <span class="cat-name"><span class="dot"></span><i class="bi bi-three-dots" aria-hidden="true"></i>Diğer</span>
-              <span class="cat-value">1.200,00 ₺ <small>%5,2</small></span>
-              <div class="meter" style="--value:5.2" role="img" aria-label="Diğer payı yüzde 5,2"><span></span></div>
-            </li>
-                </ul>
+                <ul class="list-unstyled m-0" id="gider-liste"></ul>
               </div></section>
             </div>
             <div class="col-12">
               <section class="card card-soft"><div class="card-body">
                 <h2 class="h5 mb-3">Tutara göre sıralama</h2>
-            <div class="chart-hbar cat-kira">
-              <span>Kira / Konut</span>
-              <div class="meter" style="--value:100.0" role="img" aria-label="Kira / Konut 9.000,00 lira"><span></span></div>
-              <b>9.000 ₺</b>
-            </div>
-            <div class="chart-hbar cat-market">
-              <span>Market</span>
-              <div class="meter" style="--value:60.0" role="img" aria-label="Market 5.400,00 lira"><span></span></div>
-              <b>5.400 ₺</b>
-            </div>
-            <div class="chart-hbar cat-fatura">
-              <span>Fatura</span>
-              <div class="meter" style="--value:30.0" role="img" aria-label="Fatura 2.700,00 lira"><span></span></div>
-              <b>2.700 ₺</b>
-            </div>
-            <div class="chart-hbar cat-ulasim">
-              <span>Ulaşım</span>
-              <div class="meter" style="--value:23.3" role="img" aria-label="Ulaşım 2.100,00 lira"><span></span></div>
-              <b>2.100 ₺</b>
-            </div>
-            <div class="chart-hbar cat-eglence">
-              <span>Eğlence</span>
-              <div class="meter" style="--value:20.0" role="img" aria-label="Eğlence 1.800,00 lira"><span></span></div>
-              <b>1.800 ₺</b>
-            </div>
-            <div class="chart-hbar cat-diger">
-              <span>Diğer</span>
-              <div class="meter" style="--value:13.3" role="img" aria-label="Diğer 1.200,00 lira"><span></span></div>
-              <b>1.200 ₺</b>
-            </div>
-            <div class="chart-hbar cat-saglik">
-              <span>Sağlık</span>
-              <div class="meter" style="--value:10.0" role="img" aria-label="Sağlık 900,00 lira"><span></span></div>
-              <b>900 ₺</b>
-            </div>
+                <div id="siralama"></div>
               </div></section>
             </div>
           </div>
         </div>
 
-        <!-- ===== Gelir sekmesi ===== -->
+        <!-- --- Gelir Sekmesi --- -->
         <div class="tab-pane fade" id="gelir-panel" role="tabpanel" aria-labelledby="gelir-sekme" tabindex="0">
           <div class="row g-4">
             <div class="col-lg-5">
               <section class="card card-soft h-100"><div class="card-body text-center py-4 d-flex flex-column justify-content-center">
                 <h2 class="h5 mb-4">Gelir kaynakları</h2>
-                <div class="donut" style="--donut: conic-gradient(var(--cat-maas) 0.00% 80.00%, var(--cat-freelans) 80.00% 96.25%, var(--cat-gelirdiger) 96.25% 100.00%)" role="img"
-                     aria-label="Gelir dağılımı halka grafiği. Maaş yüzde 80, freelans yüzde 16,3, diğer gelirler yüzde 3,8.">
-                  <div class="donut-center"><small>Toplam gelir</small><strong>40.000,00 ₺</strong></div>
+                <div class="donut" id="gelir-halka" role="img" aria-label="Gelir dağılımı halka grafiği. Değerler kaynak listesinde yer alır.">
+                  <div class="donut-center"><small>Toplam gelir</small><strong id="gelir-toplam"></strong></div>
                 </div>
               </div></section>
             </div>
             <div class="col-lg-7">
               <section class="card card-soft h-100"><div class="card-body">
                 <h2 class="h5 mb-2">Kaynak listesi</h2>
-                <ul class="list-unstyled m-0">
-            <li class="cat-row cat-maas">
-              <span class="cat-name"><span class="dot"></span><i class="bi bi-briefcase" aria-hidden="true"></i>Maaş</span>
-              <span class="cat-value">32.000,00 ₺ <small>%80,0</small></span>
-              <div class="meter" style="--value:80.0" role="img" aria-label="Maaş payı yüzde 80,0"><span></span></div>
-            </li>
-            <li class="cat-row cat-freelans">
-              <span class="cat-name"><span class="dot"></span><i class="bi bi-laptop" aria-hidden="true"></i>Freelans</span>
-              <span class="cat-value">6.500,00 ₺ <small>%16,2</small></span>
-              <div class="meter" style="--value:16.2" role="img" aria-label="Freelans payı yüzde 16,2"><span></span></div>
-            </li>
-            <li class="cat-row cat-gelirdiger">
-              <span class="cat-name"><span class="dot"></span><i class="bi bi-plus-circle" aria-hidden="true"></i>Diğer gelir</span>
-              <span class="cat-value">1.500,00 ₺ <small>%3,8</small></span>
-              <div class="meter" style="--value:3.8" role="img" aria-label="Diğer gelir payı yüzde 3,8"><span></span></div>
-            </li>
-                </ul>
+                <ul class="list-unstyled m-0" id="gelir-liste"></ul>
               </div></section>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- ===== Kisa notlar ===== -->
+      <!-- --- Kısa Notlar --- -->
       <div class="row g-3 mt-2">
         <div class="col-md-4"><article class="card card-soft h-100"><div class="card-body stat-card">
-          <span class="stat-icon" style="background:#e0e7ff;color:#4338ca"><i class="bi bi-house-door"></i></span>
-          <div><p class="stat-label">En yüksek gider</p><p class="stat-value h5">Kira / Konut</p><p class="stat-note">Toplam giderin %39,0'ı</p></div>
+          <span class="stat-icon"><i class="bi bi-house-door"></i></span>
+          <div><p class="stat-label">En yüksek gider</p><p class="stat-value h5" id="en-yuksek"></p><p class="stat-note">Toplam giderdeki payı <span id="en-yuksek-pay"></span></p></div>
         </div></article></div>
         <div class="col-md-4"><article class="card card-soft h-100"><div class="card-body stat-card">
           <span class="stat-icon is-income"><i class="bi bi-graph-down-arrow"></i></span>
-          <div><p class="stat-label">En çok azalan</p><p class="stat-value h5">Sağlık</p><p class="stat-note">Ekim'e göre %47,1 daha az</p></div>
+          <div><p class="stat-label">En çok azalan</p><p class="stat-value h5" id="en-azalan"></p><p class="stat-note">Ekim'e göre <span id="en-azalan-fark"></span></p></div>
         </div></article></div>
         <div class="col-md-4"><article class="card card-soft h-100"><div class="card-body stat-card">
           <span class="stat-icon is-accent"><i class="bi bi-exclamation-triangle"></i></span>
-          <div><p class="stat-label">Limit aşan</p><p class="stat-value h5">Eğlence</p><p class="stat-note">Limiti %20 aştı, <a href="butce.html">bütçeye bak</a></p></div>
+          <div><p class="stat-label">Limit aşan</p><p class="stat-value h5" id="limit-asan"></p><p class="stat-note"><a href="butce.html">Bütçe hedeflerine bak</a></p></div>
         </div></article></div>
       </div>
     </div>
   </main>
 
-  <!-- ===== Alt bilgi (tum sayfalarda ayni) ===== -->
+  <!-- --- Alt Bilgi --- -->
   <footer class="site-footer">
     <div class="container">
       <div class="row g-4">
@@ -288,7 +196,15 @@
     </div>
   </footer>
 
-  <!-- Bootstrap JS: menü, dropdown, modal, sekme, akordeon ve carousel icin gerekli (kendi JavaScript kodumuz yok) -->
+  <!-- --- Bildirimler (Toast) ve Yukarı Çık Butonu --- -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="bildirimler"></div>
+  <button type="button" class="btn btn-brand" id="yukari-cik" aria-label="Yukarı çık"><i class="bi bi-arrow-up"></i></button>
+
+  <!-- --- JavaScript --- -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/veri.js"></script>
+  <script src="js/ortak.js"></script>
+  <script src="js/kategoriler.js"></script>
 </body>
 </html>
