@@ -30,9 +30,7 @@
           <img src="img/logo.svg" alt="Bütçem logosu" width="34" height="34">
           <span>Bütçem</span>
         </a>
-        <button type="button" class="btn tema-butonu ms-auto me-2 ms-lg-2 me-lg-0 order-lg-last" id="tema-butonu" aria-label="Temayı değiştir">
-          <i class="bi bi-moon-stars"></i>
-        </button>
+        <button type="button" class="btn tema-butonu ms-auto me-2 ms-lg-2 me-lg-0 order-lg-last" id="tema-butonu" aria-label="Temayı değiştir"><i class="bi bi-moon-stars"></i><i class="bi bi-sun"></i></button>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu"
                 aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü aç veya kapat">
           <span class="navbar-toggler-icon"></span>
@@ -51,7 +49,6 @@
               </ul>
             </li>
             <li class="nav-item"><a class="nav-link active" aria-current="page" href="hakkinda.html">Hakkında</a></li>
-            <li class="nav-item"><a class="nav-link" href="iletisim.html">İletişim</a></li>
             <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
               <a class="btn btn-brand" href="islemler.html#yeni-islem"><i class="bi bi-plus-lg"></i> İşlem Ekle</a>
             </li>
@@ -121,103 +118,40 @@
         </div>
       </div>
     </section>
-
-    <!-- --- Ekip --- -->
-    <section class="section pt-0" aria-labelledby="ekip-baslik">
-      <div class="container">
-        <h2 class="section-title mb-4" id="ekip-baslik">Ekip</h2>
-        <div class="row g-3">
-          <div class="col-6 col-md-4 col-lg"><article class="card card-soft card-hover team-card h-100 text-center"><div class="card-body">
-            <img src="img/avatar-1.svg" width="88" height="88" loading="lazy" alt="Zekeriya Yusuf Cezlan için avatar">
-            <h3 class="h6 mb-1">Zekeriya Yusuf Cezlan</h3>
-            <p class="small text-muted-2 mb-0"><strong class="d-block">JavaScript hesaplamaları</strong>Bütçe tabloları ve ilerleme çubukları</p>
-          </div></article></div>
-          <div class="col-6 col-md-4 col-lg"><article class="card card-soft card-hover team-card h-100 text-center"><div class="card-body">
-            <img src="img/avatar-2.svg" width="88" height="88" loading="lazy" alt="Samet Muhammet Ali Şafak için avatar">
-            <h3 class="h6 mb-1">Samet Muhammet Ali Şafak</h3>
-            <p class="small text-muted-2 mb-0"><strong class="d-block">HTML sayfa yapısı</strong>Ana sayfa, menü ve sayfa geçişleri</p>
-          </div></article></div>
-          <div class="col-6 col-md-4 col-lg"><article class="card card-soft card-hover team-card h-100 text-center"><div class="card-body">
-            <img src="img/avatar-3.svg" width="88" height="88" loading="lazy" alt="Nilsu Güven için avatar">
-            <h3 class="h6 mb-1">Nilsu Güven</h3>
-            <p class="small text-muted-2 mb-0"><strong class="d-block">İletişim formu</strong>Form doğrulama ve bildirimler</p>
-          </div></article></div>
-          <div class="col-6 col-md-4 col-lg"><article class="card card-soft card-hover team-card h-100 text-center"><div class="card-body">
-            <img src="img/avatar-4.svg" width="88" height="88" loading="lazy" alt="Merve Bilgiç için avatar">
-            <h3 class="h6 mb-1">Merve Bilgiç</h3>
-            <p class="small text-muted-2 mb-0"><strong class="d-block">CSS ve Bootstrap tasarımı</strong>Mobil uyum ve koyu tema</p>
-          </div></article></div>
-          <div class="col-6 col-md-4 col-lg"><article class="card card-soft card-hover team-card h-100 text-center"><div class="card-body">
-            <img src="img/avatar-5.svg" width="88" height="88" loading="lazy" alt="Batuhan Uçak için avatar">
-            <h3 class="h6 mb-1">Batuhan Uçak</h3>
-            <p class="small text-muted-2 mb-0"><strong class="d-block">Raporlar ve grafikler</strong>jQuery efektleri, filtre ve arama</p>
-          </div></article></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- --- Teknolojiler ve SSS (Accordion) --- -->
-    <section class="section pt-0" aria-labelledby="sss-baslik">
-      <div class="container">
-        <div class="row g-4">
-          <div class="col-lg-4">
-            <h2 class="section-title" id="teknoloji-baslik">Kullanılan teknolojiler</h2>
-            <p class="d-flex flex-wrap gap-2 mt-3">
-              <span class="badge text-bg-dark">HTML5</span>
-              <span class="badge text-bg-primary">CSS3</span>
-              <span class="badge text-bg-secondary">Bootstrap 5</span>
-              <span class="badge text-bg-warning">JavaScript</span>
-              <span class="badge text-bg-info">jQuery</span>
-              <span class="badge text-bg-success">Bootstrap Icons</span>
-            </p>
-          </div>
-          <div class="col-lg-8">
-            <h2 class="section-title mb-3" id="sss-baslik">Sık sorulan sorular</h2>
-            <div class="accordion" id="sss">
-              <div class="accordion-item">
-                <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#s1" aria-expanded="true" aria-controls="s1">Verilerim nerede saklanıyor?</button></h3>
-                <div id="s1" class="accordion-collapse collapse show" data-bs-parent="#sss"><div class="accordion-body">Eklediğin işlemler ve limitler yalnızca kendi tarayıcında (localStorage) saklanır, hiçbir sunucuya gönderilmez.</div></div>
-              </div>
-              <div class="accordion-item">
-                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#s2" aria-expanded="false" aria-controls="s2">Ücretli mi?</button></h3>
-                <div id="s2" class="accordion-collapse collapse" data-bs-parent="#sss"><div class="accordion-body">Bu proje bir ders ödevidir ve ticari bir ürün değildir.</div></div>
-              </div>
-              <div class="accordion-item">
-                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#s3" aria-expanded="false" aria-controls="s3">Telefonda kullanabilir miyim?</button></h3>
-                <div id="s3" class="accordion-collapse collapse" data-bs-parent="#sss"><div class="accordion-body">Evet. Tüm sayfalar masaüstü, tablet ve mobil ekranlara uyumlu olacak şekilde hazırlandı.</div></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- --- Alt Bilgi --- -->
   <footer class="site-footer">
     <div class="container">
       <div class="row g-4">
-        <div class="col-lg-5">
+        <div class="col-lg-4">
           <a class="d-inline-flex align-items-center gap-2 mb-3 text-white fw-heading fs-4 fw-bold" href="index.html">
             <img src="img/logo.svg" alt="Bütçem logosu" width="34" height="34" loading="lazy"> Bütçem
           </a>
           <p class="mb-0">Günlük gelir ve giderlerini tek yerden kaydet, kategorilere göre incele ve ay sonunda raporunu gör.</p>
         </div>
-        <div class="col-6 col-lg-3">
+        <div class="col-6 col-lg-2">
           <h2>Sayfalar</h2>
           <ul>
             <li><a href="index.html">Ana Sayfa</a></li>
             <li><a href="islemler.html">İşlemler</a></li>
             <li><a href="hakkinda.html">Hakkında</a></li>
-            <li><a href="iletisim.html">İletişim</a></li>
           </ul>
         </div>
-        <div class="col-6 col-lg-4">
+        <div class="col-6 col-lg-3">
           <h2>Raporlar</h2>
           <ul>
             <li><a href="kategoriler.html">Kategori Grafikleri</a></li>
             <li><a href="aylik-rapor.html">Aylık Rapor</a></li>
             <li><a href="butce.html">Bütçe Hedefleri</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h2>İletişim</h2>
+          <ul>
+            <li><a href="iletisim.html"><i class="bi bi-chat-dots"></i> İletişim formu</a></li>
+            <li><a href="mailto:iletisim@butcem.example"><i class="bi bi-envelope"></i> iletisim@butcem.example</a></li>
+            <li><i class="bi bi-geo-alt"></i> Kırklareli Üniversitesi</li>
           </ul>
         </div>
       </div>
@@ -235,7 +169,6 @@
   <!-- --- JavaScript --- -->
   <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/veri.js"></script>
   <script src="js/ortak.js"></script>
 </body>
 </html>

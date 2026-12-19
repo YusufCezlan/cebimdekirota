@@ -30,9 +30,7 @@
           <img src="img/logo.svg" alt="Bütçem logosu" width="34" height="34">
           <span>Bütçem</span>
         </a>
-        <button type="button" class="btn tema-butonu ms-auto me-2 ms-lg-2 me-lg-0 order-lg-last" id="tema-butonu" aria-label="Temayı değiştir">
-          <i class="bi bi-moon-stars"></i>
-        </button>
+        <button type="button" class="btn tema-butonu ms-auto me-2 ms-lg-2 me-lg-0 order-lg-last" id="tema-butonu" aria-label="Temayı değiştir"><i class="bi bi-moon-stars"></i><i class="bi bi-sun"></i></button>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu"
                 aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü aç veya kapat">
           <span class="navbar-toggler-icon"></span>
@@ -51,7 +49,6 @@
               </ul>
             </li>
             <li class="nav-item"><a class="nav-link" href="hakkinda.html">Hakkında</a></li>
-            <li class="nav-item"><a class="nav-link active" aria-current="page" href="iletisim.html">İletişim</a></li>
             <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
               <a class="btn btn-brand" href="islemler.html#yeni-islem"><i class="bi bi-plus-lg"></i> İşlem Ekle</a>
             </li>
@@ -89,17 +86,17 @@
                   <div class="col-md-6">
                     <label for="ad" class="form-label">Ad Soyad</label>
                     <input type="text" class="form-control" id="ad" name="ad_soyad" autocomplete="name" placeholder="Adınız Soyadınız" aria-describedby="ad-hata" required>
-                    <div class="invalid-feedback" id="ad-hata"></div>
+                    <div class="invalid-feedback" id="ad-hata">Ad soyad boş bırakılamaz.</div>
                   </div>
                   <div class="col-md-6">
                     <label for="eposta" class="form-label">E-posta</label>
                     <input type="email" class="form-control" id="eposta" name="eposta" autocomplete="email" placeholder="ornek@mail.com" aria-describedby="eposta-hata" required>
-                    <div class="invalid-feedback" id="eposta-hata"></div>
+                    <div class="invalid-feedback" id="eposta-hata">Geçerli bir e-posta yazın. Örnek: ad@mail.com</div>
                   </div>
                   <div class="col-md-6">
                     <label for="telefon" class="form-label">Telefon <span class="text-muted-2 fw-normal">(isteğe bağlı)</span></label>
                     <input type="tel" class="form-control" id="telefon" name="telefon" autocomplete="tel" placeholder="05XX XXX XX XX" aria-describedby="telefon-hata">
-                    <div class="invalid-feedback" id="telefon-hata"></div>
+                    <div class="invalid-feedback" id="telefon-hata">Telefonu 05XX XXX XX XX biçiminde yazın.</div>
                   </div>
                   <div class="col-md-6">
                     <label for="konu" class="form-label">Konu</label>
@@ -110,17 +107,17 @@
                       <option value="soru">Soru</option>
                       <option value="diger">Diğer</option>
                     </select>
-                    <div class="invalid-feedback" id="konu-hata"></div>
+                    <div class="invalid-feedback" id="konu-hata">Bir konu seçin.</div>
                   </div>
                   <div class="col-md-6">
                     <label for="sifre" class="form-label">Mesaj takip şifresi</label>
                     <input type="password" class="form-control" id="sifre" name="sifre" autocomplete="new-password" placeholder="En az 8 karakter" aria-describedby="sifre-hata" required>
-                    <div class="invalid-feedback" id="sifre-hata"></div>
+                    <div class="invalid-feedback" id="sifre-hata">Şifre en az 8 karakter olmalı.</div>
                   </div>
                   <div class="col-md-6">
                     <label for="sifre-tekrar" class="form-label">Şifre tekrarı</label>
                     <input type="password" class="form-control" id="sifre-tekrar" name="sifre_tekrar" autocomplete="new-password" placeholder="Şifreyi tekrar yazın" aria-describedby="sifre-tekrar-hata" required>
-                    <div class="invalid-feedback" id="sifre-tekrar-hata"></div>
+                    <div class="invalid-feedback" id="sifre-tekrar-hata">Şifreler aynı değil.</div>
                   </div>
 
                   <fieldset class="col-12">
@@ -138,15 +135,14 @@
                   <div class="col-12">
                     <label for="mesaj" class="form-label">Mesajınız</label>
                     <textarea class="form-control" id="mesaj" name="mesaj" rows="5" minlength="10" maxlength="1000" placeholder="Mesajınızı buraya yazın" aria-describedby="mesaj-hata" required></textarea>
-                    <div class="invalid-feedback" id="mesaj-hata"></div>
-                    <small class="text-muted-2" id="mesaj-sayac">0 / 1000</small>
+                    <div class="invalid-feedback" id="mesaj-hata">Mesaj en az 10 karakter olmalı.</div>
                   </div>
 
                   <div class="col-12">
                     <div class="form-check">
                       <input class="form-check-input" type="checkbox" id="kvkk" name="kvkk" value="1" aria-describedby="kvkk-hata" required>
                       <label class="form-check-label" for="kvkk">Kişisel verilerimin yanıt verilmesi amacıyla işlenmesini kabul ediyorum.</label>
-                      <div class="invalid-feedback" id="kvkk-hata"></div>
+                      <div class="invalid-feedback" id="kvkk-hata">Devam etmek için onay vermelisiniz.</div>
                     </div>
                   </div>
 
@@ -212,27 +208,34 @@
   <footer class="site-footer">
     <div class="container">
       <div class="row g-4">
-        <div class="col-lg-5">
+        <div class="col-lg-4">
           <a class="d-inline-flex align-items-center gap-2 mb-3 text-white fw-heading fs-4 fw-bold" href="index.html">
             <img src="img/logo.svg" alt="Bütçem logosu" width="34" height="34" loading="lazy"> Bütçem
           </a>
           <p class="mb-0">Günlük gelir ve giderlerini tek yerden kaydet, kategorilere göre incele ve ay sonunda raporunu gör.</p>
         </div>
-        <div class="col-6 col-lg-3">
+        <div class="col-6 col-lg-2">
           <h2>Sayfalar</h2>
           <ul>
             <li><a href="index.html">Ana Sayfa</a></li>
             <li><a href="islemler.html">İşlemler</a></li>
             <li><a href="hakkinda.html">Hakkında</a></li>
-            <li><a href="iletisim.html">İletişim</a></li>
           </ul>
         </div>
-        <div class="col-6 col-lg-4">
+        <div class="col-6 col-lg-3">
           <h2>Raporlar</h2>
           <ul>
             <li><a href="kategoriler.html">Kategori Grafikleri</a></li>
             <li><a href="aylik-rapor.html">Aylık Rapor</a></li>
             <li><a href="butce.html">Bütçe Hedefleri</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h2>İletişim</h2>
+          <ul>
+            <li><a href="iletisim.html"><i class="bi bi-chat-dots"></i> İletişim formu</a></li>
+            <li><a href="mailto:iletisim@butcem.example"><i class="bi bi-envelope"></i> iletisim@butcem.example</a></li>
+            <li><i class="bi bi-geo-alt"></i> Kırklareli Üniversitesi</li>
           </ul>
         </div>
       </div>
@@ -250,7 +253,6 @@
   <!-- --- JavaScript --- -->
   <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/veri.js"></script>
   <script src="js/ortak.js"></script>
   <script src="js/iletisim.js"></script>
 </body>

@@ -30,9 +30,7 @@
           <img src="img/logo.svg" alt="Bütçem logosu" width="34" height="34">
           <span>Bütçem</span>
         </a>
-        <button type="button" class="btn tema-butonu ms-auto me-2 ms-lg-2 me-lg-0 order-lg-last" id="tema-butonu" aria-label="Temayı değiştir">
-          <i class="bi bi-moon-stars"></i>
-        </button>
+        <button type="button" class="btn tema-butonu ms-auto me-2 ms-lg-2 me-lg-0 order-lg-last" id="tema-butonu" aria-label="Temayı değiştir"><i class="bi bi-moon-stars"></i><i class="bi bi-sun"></i></button>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu"
                 aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü aç veya kapat">
           <span class="navbar-toggler-icon"></span>
@@ -51,7 +49,6 @@
               </ul>
             </li>
             <li class="nav-item"><a class="nav-link" href="hakkinda.html">Hakkında</a></li>
-            <li class="nav-item"><a class="nav-link" href="iletisim.html">İletişim</a></li>
             <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
               <a class="btn btn-brand" href="islemler.html#yeni-islem"><i class="bi bi-plus-lg"></i> İşlem Ekle</a>
             </li>
@@ -85,7 +82,11 @@
           <a href="kategoriler.html"><i class="bi bi-pie-chart"></i> Kategoriler</a>
           <a href="butce.html"><i class="bi bi-bullseye"></i> Bütçe</a>
         </nav>
-        <div class="ay-secici" id="ay-secici"></div>
+        <div class="ay-secici">
+          <button type="button" class="btn ay-butonu" data-fark="-1" aria-label="Önceki ay"><i class="bi bi-chevron-left"></i></button>
+          <select class="form-select" id="ay-listesi" aria-label="Gösterilen ay"></select>
+          <button type="button" class="btn ay-butonu" data-fark="1" aria-label="Sonraki ay"><i class="bi bi-chevron-right"></i></button>
+        </div>
       </div>
 
       <div class="row g-4">
@@ -126,7 +127,7 @@
                 <div class="mb-3" id="tekrar-alani">
                   <label for="tekrar-son" class="form-label">Hangi aya kadar?</label>
                   <select class="form-select" id="tekrar-son" name="tekrar_son" aria-describedby="tekrar-ozet"></select>
-                  <p class="form-text mb-0" id="tekrar-ozet"></p>
+                  <p class="form-text mb-0" id="tekrar-ozet">Seçtiğin ay dahildir. Kısa aylarda ayın son günü kullanılır.</p>
                 </div>
 
                 <div class="mb-3">
@@ -137,14 +138,6 @@
                 <div class="mb-3">
                   <label for="aciklama" class="form-label">Açıklama</label>
                   <input type="text" class="form-control" id="aciklama" name="aciklama" maxlength="80" placeholder="Örn. Haftalık market alışverişi">
-                </div>
-
-                <button type="button" class="btn btn-link btn-sm p-0 mb-3" id="not-butonu" aria-expanded="false" aria-controls="not-alani">
-                  <i class="bi bi-chat-left-text"></i> Not ekle
-                </button>
-                <div class="mb-3" id="not-alani">
-                  <label for="not" class="form-label">Not <span class="text-muted-2 fw-normal">(isteğe bağlı)</span></label>
-                  <textarea class="form-control" id="not" name="not" rows="2" maxlength="250"></textarea>
                 </div>
 
                 <div class="d-flex gap-2">
@@ -165,7 +158,7 @@
                 <span class="badge text-bg-secondary" id="kayit-sayisi"></span>
               </div>
               <p class="small mb-2" id="harcama-notu"></p>
-              <div class="meter mb-4" id="harcama-cubugu"><span></span></div>
+              <div class="mb-4" id="harcama-cubugu"></div>
               <div class="table-responsive">
                 <table class="table table-modern">
                   <caption class="visually-hidden">Seçili ayın gelir ve gider işlemleri</caption>
@@ -200,11 +193,11 @@
         </div>
         <div class="modal-body">
           Bu işlemi silmek istediğine emin misin? Silinen kayıt geri alınamaz.
-          <p class="small text-muted-2 mt-2 mb-0" id="sil-seri-notu">Bu kayıt her ay tekrarlanıyor. Yalnızca bu ayı veya bu ay ile sonrasını silebilirsin.</p>
+          <p class="small text-muted-2 mt-2 mb-0 seri-secenegi">Bu kayıt her ay tekrarlanıyor. Yalnızca bu ayı veya bu ay ile sonrasını silebilirsin.</p>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Vazgeç</button>
-          <button type="button" class="btn btn-outline-danger" id="sil-seri">Bunu ve sonrakileri sil</button>
+          <button type="button" class="btn btn-outline-danger seri-secenegi" id="sil-seri">Bunu ve sonrakileri sil</button>
           <button type="button" class="btn btn-danger" id="sil-onayla"><i class="bi bi-trash3"></i> Sil</button>
         </div>
       </div>
@@ -215,27 +208,34 @@
   <footer class="site-footer">
     <div class="container">
       <div class="row g-4">
-        <div class="col-lg-5">
+        <div class="col-lg-4">
           <a class="d-inline-flex align-items-center gap-2 mb-3 text-white fw-heading fs-4 fw-bold" href="index.html">
             <img src="img/logo.svg" alt="Bütçem logosu" width="34" height="34" loading="lazy"> Bütçem
           </a>
           <p class="mb-0">Günlük gelir ve giderlerini tek yerden kaydet, kategorilere göre incele ve ay sonunda raporunu gör.</p>
         </div>
-        <div class="col-6 col-lg-3">
+        <div class="col-6 col-lg-2">
           <h2>Sayfalar</h2>
           <ul>
             <li><a href="index.html">Ana Sayfa</a></li>
             <li><a href="islemler.html">İşlemler</a></li>
             <li><a href="hakkinda.html">Hakkında</a></li>
-            <li><a href="iletisim.html">İletişim</a></li>
           </ul>
         </div>
-        <div class="col-6 col-lg-4">
+        <div class="col-6 col-lg-3">
           <h2>Raporlar</h2>
           <ul>
             <li><a href="kategoriler.html">Kategori Grafikleri</a></li>
             <li><a href="aylik-rapor.html">Aylık Rapor</a></li>
             <li><a href="butce.html">Bütçe Hedefleri</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h2>İletişim</h2>
+          <ul>
+            <li><a href="iletisim.html"><i class="bi bi-chat-dots"></i> İletişim formu</a></li>
+            <li><a href="mailto:iletisim@butcem.example"><i class="bi bi-envelope"></i> iletisim@butcem.example</a></li>
+            <li><i class="bi bi-geo-alt"></i> Kırklareli Üniversitesi</li>
           </ul>
         </div>
       </div>

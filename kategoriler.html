@@ -30,9 +30,7 @@
           <img src="img/logo.svg" alt="Bütçem logosu" width="34" height="34">
           <span>Bütçem</span>
         </a>
-        <button type="button" class="btn tema-butonu ms-auto me-2 ms-lg-2 me-lg-0 order-lg-last" id="tema-butonu" aria-label="Temayı değiştir">
-          <i class="bi bi-moon-stars"></i>
-        </button>
+        <button type="button" class="btn tema-butonu ms-auto me-2 ms-lg-2 me-lg-0 order-lg-last" id="tema-butonu" aria-label="Temayı değiştir"><i class="bi bi-moon-stars"></i><i class="bi bi-sun"></i></button>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu"
                 aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü aç veya kapat">
           <span class="navbar-toggler-icon"></span>
@@ -51,7 +49,6 @@
               </ul>
             </li>
             <li class="nav-item"><a class="nav-link" href="hakkinda.html">Hakkında</a></li>
-            <li class="nav-item"><a class="nav-link" href="iletisim.html">İletişim</a></li>
             <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
               <a class="btn btn-brand" href="islemler.html#yeni-islem"><i class="bi bi-plus-lg"></i> İşlem Ekle</a>
             </li>
@@ -86,7 +83,11 @@
           <a class="active" aria-current="page" href="kategoriler.html"><i class="bi bi-pie-chart"></i> Kategoriler</a>
           <a href="butce.html"><i class="bi bi-bullseye"></i> Bütçe</a>
         </nav>
-        <div class="ay-secici" id="ay-secici"></div>
+        <div class="ay-secici">
+          <button type="button" class="btn ay-butonu" data-fark="-1" aria-label="Önceki ay"><i class="bi bi-chevron-left"></i></button>
+          <select class="form-select" id="ay-listesi" aria-label="Gösterilen ay"></select>
+          <button type="button" class="btn ay-butonu" data-fark="1" aria-label="Sonraki ay"><i class="bi bi-chevron-right"></i></button>
+        </div>
       </div>
 
       <!-- --- Gider ve Gelir Sekmeleri (Tab) --- -->
@@ -124,12 +125,6 @@
                 <ul class="list-unstyled m-0" id="gider-liste"></ul>
               </div></section>
             </div>
-            <div class="col-12">
-              <section class="card card-soft"><div class="card-body">
-                <h2 class="h5 mb-3">Tutara göre sıralama</h2>
-                <div id="siralama"></div>
-              </div></section>
-            </div>
           </div>
         </div>
 
@@ -153,22 +148,6 @@
           </div>
         </div>
       </div>
-
-      <!-- --- Kısa Notlar --- -->
-      <div class="row g-3 mt-2">
-        <div class="col-md-4"><article class="card card-soft h-100"><div class="card-body stat-card">
-          <span class="stat-icon"><i class="bi bi-house-door"></i></span>
-          <div><p class="stat-label">En yüksek gider</p><p class="stat-value h5" id="en-yuksek"></p><p class="stat-note">Toplam giderdeki payı <span id="en-yuksek-pay"></span></p></div>
-        </div></article></div>
-        <div class="col-md-4"><article class="card card-soft h-100"><div class="card-body stat-card">
-          <span class="stat-icon is-income"><i class="bi bi-graph-down-arrow"></i></span>
-          <div><p class="stat-label">En çok azalan</p><p class="stat-value h5" id="en-azalan"></p><p class="stat-note">Geçen aya göre <span id="en-azalan-fark"></span></p></div>
-        </div></article></div>
-        <div class="col-md-4"><article class="card card-soft h-100"><div class="card-body stat-card">
-          <span class="stat-icon is-accent"><i class="bi bi-exclamation-triangle"></i></span>
-          <div><p class="stat-label">Limit aşan</p><p class="stat-value h5" id="limit-asan"></p><p class="stat-note"><a href="butce.html">Bütçe hedeflerine bak</a></p></div>
-        </div></article></div>
-      </div>
     </div>
   </main>
 
@@ -176,27 +155,34 @@
   <footer class="site-footer">
     <div class="container">
       <div class="row g-4">
-        <div class="col-lg-5">
+        <div class="col-lg-4">
           <a class="d-inline-flex align-items-center gap-2 mb-3 text-white fw-heading fs-4 fw-bold" href="index.html">
             <img src="img/logo.svg" alt="Bütçem logosu" width="34" height="34" loading="lazy"> Bütçem
           </a>
           <p class="mb-0">Günlük gelir ve giderlerini tek yerden kaydet, kategorilere göre incele ve ay sonunda raporunu gör.</p>
         </div>
-        <div class="col-6 col-lg-3">
+        <div class="col-6 col-lg-2">
           <h2>Sayfalar</h2>
           <ul>
             <li><a href="index.html">Ana Sayfa</a></li>
             <li><a href="islemler.html">İşlemler</a></li>
             <li><a href="hakkinda.html">Hakkında</a></li>
-            <li><a href="iletisim.html">İletişim</a></li>
           </ul>
         </div>
-        <div class="col-6 col-lg-4">
+        <div class="col-6 col-lg-3">
           <h2>Raporlar</h2>
           <ul>
             <li><a href="kategoriler.html">Kategori Grafikleri</a></li>
             <li><a href="aylik-rapor.html">Aylık Rapor</a></li>
             <li><a href="butce.html">Bütçe Hedefleri</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h2>İletişim</h2>
+          <ul>
+            <li><a href="iletisim.html"><i class="bi bi-chat-dots"></i> İletişim formu</a></li>
+            <li><a href="mailto:iletisim@butcem.example"><i class="bi bi-envelope"></i> iletisim@butcem.example</a></li>
+            <li><i class="bi bi-geo-alt"></i> Kırklareli Üniversitesi</li>
           </ul>
         </div>
       </div>

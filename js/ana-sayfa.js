@@ -3,73 +3,59 @@
 $(function () {
   // --- Özet kutuları ---
   function ozetiGoster() {
-    const gelir = turToplami('gelir');
-    const gider = turToplami('gider');
+    const gelir = ayToplami('gelir');
+    const gider = ayToplami('gider');
     const oncekiAy = ayKaydir(veri.ay, -1);
 
-    $('#ozet-bakiye').text(para(aySonuBakiyesi()));
+    // Seçili ayın sonuna kadarki tüm gelirler eksi giderler
+    const bakiye = topla(veri.islemler
+      .filter(islem => islem.tarih.slice(0, 7) <= veri.ay)
+      .map(islem => KATEGORILER[islem.kategori].tur === 'gelir' ? islem.tutar : -islem.tutar));
+
+    $('#ozet-bakiye').text(para(bakiye));
     $('#ozet-gelir').text(para(gelir));
     $('#ozet-gider').text(para(gider));
-    $('#ozet-oran').text(yuzdeYaz(yuzdeBul(gelir - gider, gelir)));
     $('#ozet-net').text(para(gelir - gider));
-    $('#fark-gelir').html(farkRozeti(gelir, turToplami('gelir', oncekiAy), true));
-    $('#fark-gider').html(farkRozeti(gider, turToplami('gider', oncekiAy), false));
-  }
-
-  // --- Son işlemler ve en çok harcananlar ---
-  function listeleriGoster() {
-    const satirlar = siraliIslemler().slice(0, 5).map(islem => islemSatiri(islem)).join('');
-    const gider = turToplami('gider');
-
-    $('#son-islemler').html(satirlar || bosSatir(5));
-    $('#en-coklar').html(siraliKategoriler('gider').slice(0, 4).map(id => kategoriSatiri(id, gider)).join(''));
+    $('#ozet-oran').text(yuzdeYaz(yuzdeBul(gelir - gider, gelir)));
+    $('#fark-gelir').html(farkRozeti(gelir, ayToplami('gelir', oncekiAy), true));
+    $('#fark-gider').html(farkRozeti(gider, ayToplami('gider', oncekiAy), false));
   }
 
   // --- Bütçe durumu tablosu: satırları oluştur ---
-  function tabloyuOlustur() {
-    $('#butce-tablosu tbody').html(kategoriIdleri('gider').map(id => `
-      <tr data-kategori="${id}">
-        <td>${kategoriRozeti(id)}</td>
-        <td data-etiket="Limit (₺)"><input type="number" class="form-control form-control-sm tutar-girdisi" min="1"
-            value="${veri.limitler[id]}" aria-label="${KATEGORILER[id].ad} limiti"></td>
-        <td class="amount" data-etiket="Harcanan">${para(kategoriToplami(id))}</td>
-        <td class="amount kalan" data-etiket="Kalan"></td>
-        <td class="cubuk-hucresi"><div class="meter"><span></span></div><small class="oran"></small></td>
-      </tr>`).join(''));
-    tabloyuHesapla();
-  }
+  $('#butce-tablosu tbody').html(kategoriler('gider').map(id => `
+    <tr data-id="${id}">
+      <td>${kategoriRozeti(id)}</td>
+      <td data-etiket="Limit (₺)"><input type="number" class="form-control form-control-sm tutar-girdisi" min="1" required
+          value="${veri.limitler[id]}" aria-label="${KATEGORILER[id].ad} limiti"></td>
+      <td class="amount harcanan" data-etiket="Harcanan"></td>
+      <td class="amount kalan" data-etiket="Kalan"></td>
+      <td class="ilerleme"></td>
+    </tr>`).join(''));
 
   // --- Bütçe durumu tablosu: kalan tutarı ve çubuğu hesapla ---
-  function satiriHesapla($satir, limit, harcanan) {
-    const yuzde = yuzdeBul(harcanan, limit);
-    const durum = limitDurumu(yuzde);
-
-    $satir.find('.kalan').text(para(limit - harcanan)).toggleClass('text-expense', harcanan > limit);
-    $satir.find('.oran').text(`${yuzdeYaz(yuzde)} · ${durum.yazi}`);
-    cubuguAyarla($satir.find('.meter'), yuzde, durum.cubuk);
+  function limitSatiri($satir, limit, harcanan) {
+    const durum = limitDurumu(yuzdeBul(harcanan, limit));
+    $satir.find('.harcanan').text(para(harcanan));
+    satiriHesapla($satir, limit, harcanan, durum.renk, durum.yazi);
   }
 
   function tabloyuHesapla() {
     const toplamLimit = topla(Object.values(veri.limitler));
-    const gider = turToplami('gider');
 
     $('#butce-tablosu tbody tr').each(function () {
-      const id = $(this).data('kategori');
-      satiriHesapla($(this), veri.limitler[id], kategoriToplami(id));
+      const id = this.dataset.id;
+      limitSatiri($(this), veri.limitler[id], ayToplami(id));
     });
-
     $('#toplam-limit').text(para(toplamLimit));
-    $('#toplam-harcanan').text(para(gider));
-    satiriHesapla($('#butce-tablosu tfoot tr'), toplamLimit, gider);
+    limitSatiri($('#butce-tablosu tfoot tr'), toplamLimit, ayToplami('gider'));
   }
 
   // --- Limit değişince tabloyu yeniden hesapla ---
   $('#butce-tablosu').on('input', 'input', function () {
-    const limit = Number(this.value);
-    $(this).toggleClass('is-invalid', limit < 1);
-    if (limit < 1) return;
+    $(this).toggleClass('is-invalid', !this.checkValidity());
+    if (!this.checkValidity()) return;
 
-    veri.limitler[$(this).closest('tr').data('kategori')] = limit;
+    veri.limitler[$(this).closest('tr').data('id')] = Number(this.value);
     kaydet('limitler');
     tabloyuHesapla();
   });
@@ -77,7 +63,8 @@ $(function () {
   // --- Ay değiştikçe sayfayı yenile ---
   aySeciciyiBaslat(() => {
     ozetiGoster();
-    tabloyuOlustur();
-    listeleriGoster();
+    tabloyuHesapla();
+    $('#son-islemler').html(islemSatirlari(5));
+    $('#en-coklar').html(kategoriListesi('gider', 4));
   });
 });

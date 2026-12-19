@@ -30,9 +30,7 @@
           <img src="img/logo.svg" alt="Bütçem logosu" width="34" height="34">
           <span>Bütçem</span>
         </a>
-        <button type="button" class="btn tema-butonu ms-auto me-2 ms-lg-2 me-lg-0 order-lg-last" id="tema-butonu" aria-label="Temayı değiştir">
-          <i class="bi bi-moon-stars"></i>
-        </button>
+        <button type="button" class="btn tema-butonu ms-auto me-2 ms-lg-2 me-lg-0 order-lg-last" id="tema-butonu" aria-label="Temayı değiştir"><i class="bi bi-moon-stars"></i><i class="bi bi-sun"></i></button>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu"
                 aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü aç veya kapat">
           <span class="navbar-toggler-icon"></span>
@@ -51,7 +49,6 @@
               </ul>
             </li>
             <li class="nav-item"><a class="nav-link" href="hakkinda.html">Hakkında</a></li>
-            <li class="nav-item"><a class="nav-link" href="iletisim.html">İletişim</a></li>
             <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
               <a class="btn btn-brand" href="islemler.html#yeni-islem"><i class="bi bi-plus-lg"></i> İşlem Ekle</a>
             </li>
@@ -86,7 +83,11 @@
           <a href="kategoriler.html"><i class="bi bi-pie-chart"></i> Kategoriler</a>
           <a class="active" aria-current="page" href="butce.html"><i class="bi bi-bullseye"></i> Bütçe</a>
         </nav>
-        <div class="ay-secici" id="ay-secici"></div>
+        <div class="ay-secici">
+          <button type="button" class="btn ay-butonu" data-fark="-1" aria-label="Önceki ay"><i class="bi bi-chevron-left"></i></button>
+          <select class="form-select" id="ay-listesi" aria-label="Gösterilen ay"></select>
+          <button type="button" class="btn ay-butonu" data-fark="1" aria-label="Sonraki ay"><i class="bi bi-chevron-right"></i></button>
+        </div>
       </div>
 
       <!-- --- Limit Uyarısı (Alert) --- -->
@@ -101,11 +102,11 @@
           <div class="col-md-8">
             <h2 class="h5" id="genel-baslik">Toplam bütçe, <span class="ay-adi"></span></h2>
             <p class="stat-value mb-2"><span id="genel-harcanan"></span> <small class="fs-6 text-muted-2 fw-medium" id="genel-limit"></small></p>
-            <div class="meter" id="genel-cubuk"><span></span></div>
+            <div id="genel-cubuk"></div>
             <p class="stat-note mt-2 mb-0" id="genel-not"></p>
           </div>
           <div class="col-md-4 text-md-end">
-            <button type="button" class="btn btn-brand" data-bs-toggle="modal" data-bs-target="#limitModal"><i class="bi bi-sliders"></i> Limit belirle</button>
+            <a class="btn btn-brand" href="index.html#durum-baslik"><i class="bi bi-sliders"></i> Limitleri düzenle</a>
           </div>
         </div>
       </div></section>
@@ -115,10 +116,10 @@
         <h2 class="h4 mb-3" id="limit-kart-baslik">Kategori limitleri</h2>
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
           <div class="d-flex flex-wrap gap-2" role="group" aria-label="Kategori filtresi">
-            <button type="button" class="btn btn-outline-brand btn-sm filtre-butonu active" data-grup="tumu" aria-pressed="true">Tümü</button>
-            <button type="button" class="btn btn-outline-brand btn-sm filtre-butonu" data-grup="zorunlu" aria-pressed="false">Zorunlu</button>
-            <button type="button" class="btn btn-outline-brand btn-sm filtre-butonu" data-grup="gunluk" aria-pressed="false">Günlük</button>
-            <button type="button" class="btn btn-outline-brand btn-sm filtre-butonu" data-grup="keyfi" aria-pressed="false">Keyfi</button>
+            <button type="button" class="btn btn-outline-brand btn-sm filtre-butonu active" data-grup="tumu">Tümü</button>
+            <button type="button" class="btn btn-outline-brand btn-sm filtre-butonu" data-grup="zorunlu">Zorunlu</button>
+            <button type="button" class="btn btn-outline-brand btn-sm filtre-butonu" data-grup="gunluk">Günlük</button>
+            <button type="button" class="btn btn-outline-brand btn-sm filtre-butonu" data-grup="keyfi">Keyfi</button>
           </div>
           <input type="search" class="form-control" id="kart-arama" placeholder="Kategori ara" aria-label="Kategori ara">
         </div>
@@ -149,7 +150,7 @@
                 <td data-etiket="Hedef" id="toplam-hedef"></td>
                 <td data-etiket="Biriken" id="toplam-biriken"></td>
                 <td class="amount kalan" data-etiket="Kalan"></td>
-                <td class="cubuk-hucresi"><div class="meter"><span></span></div><small class="oran"></small></td>
+                <td class="ilerleme"></td>
               </tr>
             </tfoot>
           </table>
@@ -177,62 +178,38 @@
     </div>
   </main>
 
-  <!-- --- Limit Belirleme (Modal) --- -->
-  <div class="modal fade" id="limitModal" tabindex="-1" aria-labelledby="limitBaslik" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <form class="modal-content" id="limit-formu">
-        <div class="modal-header">
-          <h2 class="modal-title h5" id="limitBaslik">Aylık limit belirle</h2>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
-        </div>
-        <div class="modal-body">
-          <div class="mb-3">
-            <label for="limit-kategori" class="form-label">Kategori</label>
-            <select class="form-select" id="limit-kategori" name="kategori" required>
-              <option value="" selected disabled>Kategori seç</option>
-            </select>
-          </div>
-          <div class="mb-3">
-            <label for="limit-tutar" class="form-label">Aylık limit</label>
-            <div class="input-group">
-              <input type="number" class="form-control" id="limit-tutar" name="limit" min="1" step="1" required>
-              <span class="input-group-text">₺</span>
-            </div>
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Vazgeç</button>
-          <button type="submit" class="btn btn-brand">Kaydet</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
   <!-- --- Alt Bilgi --- -->
   <footer class="site-footer">
     <div class="container">
       <div class="row g-4">
-        <div class="col-lg-5">
+        <div class="col-lg-4">
           <a class="d-inline-flex align-items-center gap-2 mb-3 text-white fw-heading fs-4 fw-bold" href="index.html">
             <img src="img/logo.svg" alt="Bütçem logosu" width="34" height="34" loading="lazy"> Bütçem
           </a>
           <p class="mb-0">Günlük gelir ve giderlerini tek yerden kaydet, kategorilere göre incele ve ay sonunda raporunu gör.</p>
         </div>
-        <div class="col-6 col-lg-3">
+        <div class="col-6 col-lg-2">
           <h2>Sayfalar</h2>
           <ul>
             <li><a href="index.html">Ana Sayfa</a></li>
             <li><a href="islemler.html">İşlemler</a></li>
             <li><a href="hakkinda.html">Hakkında</a></li>
-            <li><a href="iletisim.html">İletişim</a></li>
           </ul>
         </div>
-        <div class="col-6 col-lg-4">
+        <div class="col-6 col-lg-3">
           <h2>Raporlar</h2>
           <ul>
             <li><a href="kategoriler.html">Kategori Grafikleri</a></li>
             <li><a href="aylik-rapor.html">Aylık Rapor</a></li>
             <li><a href="butce.html">Bütçe Hedefleri</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h2>İletişim</h2>
+          <ul>
+            <li><a href="iletisim.html"><i class="bi bi-chat-dots"></i> İletişim formu</a></li>
+            <li><a href="mailto:iletisim@butcem.example"><i class="bi bi-envelope"></i> iletisim@butcem.example</a></li>
+            <li><i class="bi bi-geo-alt"></i> Kırklareli Üniversitesi</li>
           </ul>
         </div>
       </div>

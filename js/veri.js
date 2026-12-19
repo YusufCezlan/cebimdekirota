@@ -64,27 +64,19 @@ const ORNEK_HEDEFLER = [
 
 // --- Tarayıcıda saklama (localStorage) ---
 function oku(anahtar, ornek) {
-  const kayit = localStorage.getItem(anahtar);
-  return kayit ? JSON.parse(kayit) : ornek;
+  return JSON.parse(localStorage.getItem(anahtar)) || ornek;
 }
-
-const veri = {
-  islemler: oku('islemler', KASIM_ISLEMLERI),
-  limitler: oku('limitler', ORNEK_LIMITLER),
-  hedefler: oku('hedefler', ORNEK_HEDEFLER),
-  ay: localStorage.getItem('ay') || '2026-11' // Ekranda gösterilen ay
-};
 
 function kaydet(anahtar) {
   localStorage.setItem(anahtar, JSON.stringify(veri[anahtar]));
 }
 
-// Geçmiş aylar yalnızca ilk açılışta eklenir, silinen kayıtlar geri gelmez
-if (!localStorage.getItem('gecmisEklendi')) {
-  veri.islemler = [...GECMIS_ISLEMLER, ...veri.islemler];
-  kaydet('islemler');
-  localStorage.setItem('gecmisEklendi', 'evet');
-}
+const veri = {
+  islemler: oku('islemler', [...GECMIS_ISLEMLER, ...KASIM_ISLEMLERI]),
+  limitler: oku('limitler', ORNEK_LIMITLER),
+  hedefler: oku('hedefler', ORNEK_HEDEFLER),
+  ay: localStorage.getItem('ay') || '2026-11' // Ekranda gösterilen ay
+};
 
 // --- Ay işlemleri (aylar "2026-11" biçimindedir) ---
 // ayKaydir('2026-11', 2) sonucu '2027-01'
@@ -95,22 +87,8 @@ function ayKaydir(ay, fark) {
 }
 
 // ayYaz('2026-11') sonucu 'Kasım 2026'
-function ayYaz(ay, bicim = 'long') {
-  const [yil, sira] = ay.split('-').map(Number);
-  return new Date(yil, sira - 1, 1).toLocaleDateString('tr-TR', { month: bicim, year: 'numeric' });
-}
-
-// Aynı günü son aya kadar tekrarlar. Kısa aylarda ayın son günü kullanılır
-function aylikTarihler(ilkTarih, sonAy) {
-  const gun = Number(ilkTarih.slice(8));
-  const tarihler = [];
-
-  for (let ay = ilkTarih.slice(0, 7); ay <= sonAy; ay = ayKaydir(ay, 1)) {
-    const [yil, sira] = ay.split('-').map(Number);
-    const sonGun = new Date(yil, sira, 0).getDate();
-    tarihler.push(`${ay}-${String(Math.min(gun, sonGun)).padStart(2, '0')}`);
-  }
-  return tarihler;
+function ayYaz(ay) {
+  return new Date(`${ay}-01T00:00`).toLocaleDateString('tr-TR', { month: 'long', year: 'numeric' });
 }
 
 // --- Hesaplamalar ---
@@ -122,7 +100,7 @@ function yuzdeBul(parca, butun) {
   return butun > 0 ? (parca / butun) * 100 : 0;
 }
 
-function kategoriIdleri(tur) {
+function kategoriler(tur) {
   return Object.keys(KATEGORILER).filter(id => KATEGORILER[id].tur === tur);
 }
 
@@ -130,34 +108,16 @@ function ayinIslemleri(ay = veri.ay) {
   return veri.islemler.filter(islem => islem.tarih.startsWith(ay));
 }
 
-function kategoriToplami(id, ay = veri.ay) {
-  return topla(ayinIslemleri(ay).filter(islem => islem.kategori === id).map(islem => islem.tutar));
+// Kategori veya tür toplamı: ayToplami('market'), ayToplami('gider')
+function ayToplami(ad, ay = veri.ay) {
+  return topla(ayinIslemleri(ay)
+    .filter(islem => islem.kategori === ad || KATEGORILER[islem.kategori].tur === ad)
+    .map(islem => islem.tutar));
 }
 
-function turToplami(tur, ay = veri.ay) {
-  return topla(kategoriIdleri(tur).map(id => kategoriToplami(id, ay)));
-}
-
-// Seçili ayın sonuna kadarki tüm gelirler eksi giderler
-function aySonuBakiyesi() {
-  return topla(veri.islemler
-    .filter(islem => islem.tarih.slice(0, 7) <= veri.ay)
-    .map(islem => KATEGORILER[islem.kategori].tur === 'gelir' ? islem.tutar : -islem.tutar));
-}
-
-// --- Limit kontrolü ---
-// Limiti aşan kategorilerin adları: "Eğlence, Market"
-function limitiAsanlar() {
-  return kategoriIdleri('gider')
-    .filter(id => kategoriToplami(id) > veri.limitler[id])
-    .map(id => KATEGORILER[id].ad)
-    .join(', ');
-}
-
-// Yüzdeye göre çubuk rengi, rozet rengi ve durum yazısı
+// Yüzdeye göre çubuğun rengi ve durum yazısı
 function limitDurumu(yuzde) {
-  if (yuzde > 100) return { cubuk: 'is-over', rozet: 'is-bad', yazi: 'Aşıldı' };
-  if (yuzde === 100) return { cubuk: 'is-warn', rozet: 'is-warn', yazi: 'Limit doldu' };
-  if (yuzde >= 90) return { cubuk: 'is-warn', rozet: 'is-warn', yazi: 'Yaklaşıyor' };
-  return { cubuk: 'is-ok', rozet: 'is-good', yazi: 'Rahat' };
+  if (yuzde > 100) return { renk: 'is-over', yazi: 'Aşıldı' };
+  if (yuzde >= 90) return { renk: 'is-warn', yazi: 'Sınırda' };
+  return { renk: 'is-ok', yazi: 'Rahat' };
 }

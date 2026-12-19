@@ -30,9 +30,7 @@
           <img src="img/logo.svg" alt="Bütçem logosu" width="34" height="34">
           <span>Bütçem</span>
         </a>
-        <button type="button" class="btn tema-butonu ms-auto me-2 ms-lg-2 me-lg-0 order-lg-last" id="tema-butonu" aria-label="Temayı değiştir">
-          <i class="bi bi-moon-stars"></i>
-        </button>
+        <button type="button" class="btn tema-butonu ms-auto me-2 ms-lg-2 me-lg-0 order-lg-last" id="tema-butonu" aria-label="Temayı değiştir"><i class="bi bi-moon-stars"></i><i class="bi bi-sun"></i></button>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu"
                 aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü aç veya kapat">
           <span class="navbar-toggler-icon"></span>
@@ -51,7 +49,6 @@
               </ul>
             </li>
             <li class="nav-item"><a class="nav-link" href="hakkinda.html">Hakkında</a></li>
-            <li class="nav-item"><a class="nav-link" href="iletisim.html">İletişim</a></li>
             <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
               <a class="btn btn-brand" href="islemler.html#yeni-islem"><i class="bi bi-plus-lg"></i> İşlem Ekle</a>
             </li>
@@ -86,7 +83,11 @@
           <a href="kategoriler.html"><i class="bi bi-pie-chart"></i> Kategoriler</a>
           <a href="butce.html"><i class="bi bi-bullseye"></i> Bütçe</a>
         </nav>
-        <div class="ay-secici" id="ay-secici"></div>
+        <div class="ay-secici">
+          <button type="button" class="btn ay-butonu" data-fark="-1" aria-label="Önceki ay"><i class="bi bi-chevron-left"></i></button>
+          <select class="form-select" id="ay-listesi" aria-label="Gösterilen ay"></select>
+          <button type="button" class="btn ay-butonu" data-fark="1" aria-label="Sonraki ay"><i class="bi bi-chevron-right"></i></button>
+        </div>
       </div>
 
       <!-- --- Özet Kutuları --- -->
@@ -139,45 +140,16 @@
         </div>
       </div>
 
-      <!-- --- Son 6 Ay Grafiği ve Haftalık Gider --- -->
-      <div class="row g-4 mt-1">
-        <div class="col-lg-8">
-          <section class="card card-soft h-100"><div class="card-body">
-            <h2 class="h5 mb-3">Son 6 ay: gelir ve gider</h2>
-            <ul class="legend">
-              <li><span class="dot" style="--c:var(--income)"></span> Gelir</li>
-              <li><span class="dot" style="--c:#ef4444"></span> Gider</li>
-            </ul>
-            <div class="chart-cols" id="ay-grafigi" role="img" aria-label="Son altı ayın gelir ve gider sütun grafiği. Tüm değerler aylık karşılaştırma tablosunda yer alır."></div>
-            <div class="chart-labels" id="ay-etiketleri" aria-hidden="true"></div>
-          </div></section>
-        </div>
-        <div class="col-lg-4">
-          <section class="card card-soft h-100"><div class="card-body">
-            <h2 class="h5 mb-3">Haftalık gider</h2>
-            <div id="haftalik-gider"></div>
-          </div></section>
-        </div>
-      </div>
-
-      <!-- --- Değerlendirme (Accordion) --- -->
-      <section class="mt-4" aria-labelledby="deg-baslik">
-        <h2 class="h4 mb-3" id="deg-baslik">Ayın değerlendirmesi</h2>
-        <div class="accordion" id="degerlendirme">
-          <div class="accordion-item">
-            <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#d1" aria-expanded="true" aria-controls="d1">Genel durum</button></h3>
-            <div id="d1" class="accordion-collapse collapse show" data-bs-parent="#degerlendirme"><div class="accordion-body"><span id="genel-durum"></span></div></div>
-          </div>
-          <div class="accordion-item">
-            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#d2" aria-expanded="false" aria-controls="d2">Dikkat edilecekler</button></h3>
-            <div id="d2" class="accordion-collapse collapse" data-bs-parent="#degerlendirme"><div class="accordion-body"><span id="dikkat"></span></div></div>
-          </div>
-          <div class="accordion-item">
-            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#d3" aria-expanded="false" aria-controls="d3">Veriler hakkında</button></h3>
-            <div id="d3" class="accordion-collapse collapse" data-bs-parent="#degerlendirme"><div class="accordion-body">Haziran-Kasım 2026 kayıtları örnek veridir. Rapor, seçtiğin ayın İşlemler sayfasındaki kayıtlarından otomatik hesaplanır.</div></div>
-          </div>
-        </div>
-      </section>
+      <!-- --- Son 6 Ay Grafiği --- -->
+      <section class="card card-soft mt-4"><div class="card-body">
+        <h2 class="h5 mb-3">Son 6 ay: gelir ve gider</h2>
+        <ul class="legend">
+          <li><span class="dot" style="--c:var(--income)"></span> Gelir</li>
+          <li><span class="dot" style="--c:#ef4444"></span> Gider</li>
+        </ul>
+        <div class="chart-cols" id="ay-grafigi" role="img" aria-label="Son altı ayın gelir ve gider sütun grafiği. Tüm değerler aylık karşılaştırma tablosunda yer alır."></div>
+        <div class="chart-labels" id="ay-etiketleri" aria-hidden="true"></div>
+      </div></section>
     </div>
   </main>
 
@@ -185,27 +157,34 @@
   <footer class="site-footer">
     <div class="container">
       <div class="row g-4">
-        <div class="col-lg-5">
+        <div class="col-lg-4">
           <a class="d-inline-flex align-items-center gap-2 mb-3 text-white fw-heading fs-4 fw-bold" href="index.html">
             <img src="img/logo.svg" alt="Bütçem logosu" width="34" height="34" loading="lazy"> Bütçem
           </a>
           <p class="mb-0">Günlük gelir ve giderlerini tek yerden kaydet, kategorilere göre incele ve ay sonunda raporunu gör.</p>
         </div>
-        <div class="col-6 col-lg-3">
+        <div class="col-6 col-lg-2">
           <h2>Sayfalar</h2>
           <ul>
             <li><a href="index.html">Ana Sayfa</a></li>
             <li><a href="islemler.html">İşlemler</a></li>
             <li><a href="hakkinda.html">Hakkında</a></li>
-            <li><a href="iletisim.html">İletişim</a></li>
           </ul>
         </div>
-        <div class="col-6 col-lg-4">
+        <div class="col-6 col-lg-3">
           <h2>Raporlar</h2>
           <ul>
             <li><a href="kategoriler.html">Kategori Grafikleri</a></li>
             <li><a href="aylik-rapor.html">Aylık Rapor</a></li>
             <li><a href="butce.html">Bütçe Hedefleri</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h2>İletişim</h2>
+          <ul>
+            <li><a href="iletisim.html"><i class="bi bi-chat-dots"></i> İletişim formu</a></li>
+            <li><a href="mailto:iletisim@butcem.example"><i class="bi bi-envelope"></i> iletisim@butcem.example</a></li>
+            <li><i class="bi bi-geo-alt"></i> Kırklareli Üniversitesi</li>
           </ul>
         </div>
       </div>

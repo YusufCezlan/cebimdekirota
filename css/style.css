@@ -11,7 +11,7 @@
 }
 
 /* jQuery animate ile çakışmasın diye tarayıcının yumuşak kaydırması kapalı */
-html { scroll-behavior: auto; }
+html { scroll-padding-top: 5.5rem; scroll-behavior: auto; }
 
 body {
   font-family: var(--font-body);
@@ -253,7 +253,6 @@ a { text-underline-offset: 3px; }
 .feature-card h3 { font-size: 1.1rem; }
 .feature-card p { color: var(--muted); margin: 0; }
 
-.team-card img { width: 88px; height: 88px; border-radius: 50%; margin-bottom: 0.8rem; }
 
 .cta-band {
   background: linear-gradient(120deg, var(--band-from), var(--band-to));
@@ -323,8 +322,8 @@ a { text-underline-offset: 3px; }
 /* Hesaplanan tablolar: sayı girdisi ve ilerleme çubuğu hücresi */
 .table-modern .secili-satir { background: var(--brand-soft); }
 .tutar-girdisi { width: 8rem; padding: 0.35rem 0.6rem; }
-.cubuk-hucresi { min-width: 11rem; }
-.cubuk-hucresi small { color: var(--muted); font-weight: 500; }
+.ilerleme { min-width: 11rem; }
+.ilerleme small { color: var(--muted); font-weight: 500; }
 
 /* --- Grafikler ve İlerleme Çubukları --- */
 /* Halka grafik: --donut değerini JavaScript yazar */
@@ -411,9 +410,6 @@ a { text-underline-offset: 3px; }
 .legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: 0 0 1rem; padding: 0; list-style: none; font-size: 0.85rem; color: var(--muted); }
 .legend li { display: flex; align-items: center; gap: 0.45rem; }
 
-.chart-hbar { display: grid; grid-template-columns: 5.5rem 1fr 6.5rem; align-items: center; gap: 0.75rem; margin-bottom: 0.7rem; font-size: 0.9rem; }
-.chart-hbar .meter { height: 14px; }
-.chart-hbar b { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 /* --- Form --- */
 .form-label { font-weight: 600; font-size: 0.9rem; }
@@ -443,7 +439,6 @@ a { text-underline-offset: 3px; }
 .btn-check:focus-visible + .btn { outline: 3px solid color-mix(in srgb, var(--brand) 45%, white); outline-offset: 2px; }
 
 /* Kapalı başlar, jQuery slideToggle ile açılır */
-#not-alani,
 #tekrar-alani { display: none; }
 #kart-arama { width: 16rem; }
 
@@ -513,7 +508,7 @@ a { text-underline-offset: 3px; }
   .tablo-hesap td,
   .tablo-hesap th { padding: 0; border: 0; text-align: left; }
   .tablo-hesap tr > :first-child,
-  .tablo-hesap .cubuk-hucresi { grid-column: 1 / -1; }
+  .tablo-hesap .ilerleme { grid-column: 1 / -1; }
   .tablo-hesap [data-etiket]::before {
     content: attr(data-etiket);
     display: block;
@@ -532,7 +527,6 @@ a { text-underline-offset: 3px; }
   .donut { width: 190px; }
   .chart-cols { height: 200px; gap: 0.4rem; }
   .chart-bar { width: min(16px, 40%); }
-  .chart-hbar { grid-template-columns: 4.4rem 1fr 5.6rem; font-size: 0.8rem; }
   .stat-value { font-size: 1.35rem; }
   .cta-band { padding: 1.6rem; }
   #kart-arama { width: 100%; }
@@ -542,3 +536,7 @@ a { text-underline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* --- Tema ikonu: açık temada ay, koyu temada güneş --- */
+[data-bs-theme="light"] #tema-butonu .bi-sun,
+[data-bs-theme="dark"] #tema-butonu .bi-moon-stars { display: none; }

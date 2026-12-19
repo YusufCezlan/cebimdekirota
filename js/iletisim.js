@@ -1,65 +1,40 @@
-/* iletisim.js | İletişim formu doğrulaması */
+/* iletisim.js | İletişim formu doğrulaması (hata mesajları iletisim.html içinde) */
 
 $(function () {
   const $form = $('#iletisim-formu');
 
-  // --- Doğrulama kuralları (hata yoksa boş metin döner) ---
+  // --- Kurallar: alan doğruysa true döner ---
   const kurallar = {
-    ad: deger => deger.trim() ? '' : 'Ad soyad boş bırakılamaz.',
-
-    eposta: deger => {
-      if (!deger.trim()) return 'E-posta boş bırakılamaz.';
-      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(deger.trim()) ? '' : 'Geçerli bir e-posta yazın. Örnek: ad@mail.com';
-    },
-
-    telefon: deger => {
-      const rakamlar = deger.replace(/\s/g, '');
-      if (!rakamlar) return $('#donus-telefon').is(':checked') ? 'Telefonla dönüş için numara gerekli.' : '';
-      return /^0\d{10}$/.test(rakamlar) ? '' : 'Telefonu 05XX XXX XX XX biçiminde yazın.';
-    },
-
-    konu: deger => deger ? '' : 'Bir konu seçin.',
-
-    sifre: deger => deger.length >= 8 ? '' : 'Şifre en az 8 karakter olmalı.',
-
-    'sifre-tekrar': deger => {
-      if (!deger) return 'Şifreyi tekrar yazın.';
-      return deger === $('#sifre').val() ? '' : 'Şifreler aynı değil.';
-    },
-
-    mesaj: deger => deger.trim().length >= 10 ? '' : 'Mesaj en az 10 karakter olmalı.',
-
-    kvkk: () => $('#kvkk').is(':checked') ? '' : 'Devam etmek için onay vermelisiniz.'
+    ad: deger => deger.trim() !== '',
+    eposta: deger => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(deger.trim()),
+    telefon: deger => deger === '' ? !$('#donus-telefon').is(':checked') : /^0\d{10}$/.test(deger.replace(/\s/g, '')),
+    konu: deger => deger !== null,
+    sifre: deger => deger.length >= 8,
+    'sifre-tekrar': deger => deger !== '' && deger === $('#sifre').val(),
+    mesaj: deger => deger.trim().length >= 10,
+    kvkk: () => $('#kvkk').is(':checked')
   };
 
-  // --- Tek alanı kontrol et, hatayı altında göster ---
-  function alanGecerliMi(id) {
-    const $alan = $('#' + id);
-    const hata = kurallar[id]($alan.val() || '');
-
-    $alan.toggleClass('is-invalid', hata !== '').attr('aria-invalid', hata !== '');
-    $(`#${id}-hata`).text(hata);
-    return hata === '';
+  // --- Alanı kontrol et, hatalıysa mesajını göster ---
+  function gecerliMi(id) {
+    const sonuc = kurallar[id]($(`#${id}`).val());
+    $(`#${id}`).toggleClass('is-invalid', !sonuc);
+    return sonuc;
   }
 
-  // --- Hatalı alan düzeltilirken mesajı güncelle ---
-  $form.on('input change', function () {
-    $form.find('.is-invalid').each(function () { alanGecerliMi(this.id); });
-  });
-
-  // --- Mesaj karakter sayacı ---
-  $('#mesaj').on('input', function () {
-    $('#mesaj-sayac').text(`${this.value.length} / 1000`);
+  // --- Hatalı alan düzeltilince mesajı kaldır ---
+  $form.on('input change', () => {
+    $form.find('.is-invalid').each(function () { gecerliMi(this.id); });
   });
 
   // --- Form gönderimi ---
   $form.on('submit', function (olay) {
     olay.preventDefault();
-    const hataliAlanlar = Object.keys(kurallar).filter(id => !alanGecerliMi(id));
+    const hatalilar = Object.keys(kurallar).filter(id => !gecerliMi(id));
 
-    if (hataliAlanlar.length > 0) {
-      $('#' + hataliAlanlar[0]).trigger('focus');
-      bildir(`${hataliAlanlar.length} alanı kontrol edin.`, 'danger');
+    if (hatalilar.length > 0) {
+      $(`#${hatalilar[0]}`).trigger('focus');
+      bildir(`${hatalilar.length} alanı kontrol edin.`, 'danger');
       return;
     }
 
@@ -68,9 +43,5 @@ $(function () {
     this.reset();
   });
 
-  // --- Temizle: hata mesajlarını ve sayacı sıfırla ---
-  $form.on('reset', function () {
-    $form.find('.is-invalid').removeClass('is-invalid').removeAttr('aria-invalid');
-    $('#mesaj-sayac').text('0 / 1000');
-  });
+  $form.on('reset', () => $form.find('.is-invalid').removeClass('is-invalid'));
 });
