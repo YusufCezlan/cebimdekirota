@@ -33,10 +33,13 @@ $(function () {
     </tr>`).join(''));
 
   // --- Bütçe durumu tablosu: kalan tutarı ve çubuğu hesapla ---
-  function limitSatiri($satir, limit, harcanan) {
-    const durum = limitDurumu(yuzdeBul(harcanan, limit));
+  function satiriHesapla($satir, limit, harcanan) {
+    const yuzde = yuzdeBul(harcanan, limit);
+    const durum = limitDurumu(yuzde);
+
     $satir.find('.harcanan').text(para(harcanan));
-    satiriHesapla($satir, limit, harcanan, durum.renk, durum.yazi);
+    $satir.find('.kalan').text(para(limit - harcanan));
+    $satir.find('.ilerleme').html(`${cubuk(yuzde, durum.renk)}<small>${yuzdeYaz(yuzde)} · ${durum.yazi}</small>`);
   }
 
   function tabloyuHesapla() {
@@ -44,10 +47,10 @@ $(function () {
 
     $('#butce-tablosu tbody tr').each(function () {
       const id = this.dataset.id;
-      limitSatiri($(this), veri.limitler[id], ayToplami(id));
+      satiriHesapla($(this), veri.limitler[id], ayToplami(id));
     });
     $('#toplam-limit').text(para(toplamLimit));
-    limitSatiri($('#butce-tablosu tfoot tr'), toplamLimit, ayToplami('gider'));
+    satiriHesapla($('#butce-tablosu tfoot tr'), toplamLimit, ayToplami('gider'));
   }
 
   // --- Limit değişince tabloyu yeniden hesapla ---

@@ -1,4 +1,4 @@
-/* butce.js | Limit kartları, filtreleme, arama ve birikim hedefleri tablosu */
+/* butce.js | Toplam bütçe, limit kartları, filtreleme ve arama */
 
 $(function () {
   // --- Toplam bütçe ve limit uyarısı ---
@@ -53,45 +53,6 @@ $(function () {
   });
 
   $('#kart-arama').on('input', kartlariFiltrele);
-
-  // --- Birikim hedefleri tablosu: satırları oluştur ---
-  $('#hedef-tablosu tbody').html(veri.hedefler.map((kayit, sira) => `
-    <tr data-sira="${sira}">
-      <th scope="row">${kayit.ad}</th>
-      <td data-etiket="Hedef (₺)"><input type="number" class="form-control form-control-sm tutar-girdisi" data-alan="hedef" min="1" required
-          value="${kayit.hedef}" aria-label="${kayit.ad} hedef tutarı"></td>
-      <td data-etiket="Biriken (₺)"><input type="number" class="form-control form-control-sm tutar-girdisi" data-alan="biriken" min="0" required
-          value="${kayit.biriken}" aria-label="${kayit.ad} biriken tutar"></td>
-      <td class="amount kalan" data-etiket="Kalan"></td>
-      <td class="ilerleme"></td>
-    </tr>`).join(''));
-
-  // --- Birikim hedefleri tablosu: kalan tutarı ve çubuğu hesapla ---
-  function hedefleriHesapla() {
-    const toplamHedef = topla(veri.hedefler.map(kayit => kayit.hedef));
-    const toplamBiriken = topla(veri.hedefler.map(kayit => kayit.biriken));
-
-    $('#hedef-tablosu tbody tr').each(function () {
-      const { hedef, biriken } = veri.hedefler[this.dataset.sira];
-      satiriHesapla($(this), hedef, biriken, 'is-ok', 'birikti');
-    });
-    $('#toplam-hedef').text(para(toplamHedef));
-    $('#toplam-biriken').text(para(toplamBiriken));
-    satiriHesapla($('#hedef-tablosu tfoot tr'), toplamHedef, toplamBiriken, 'is-ok', 'birikti');
-  }
-
-  // --- Sayı değişince hedefleri yeniden hesapla ---
-  $('#hedef-tablosu').on('input', 'input', function () {
-    $(this).toggleClass('is-invalid', !this.checkValidity());
-    if (!this.checkValidity()) return;
-
-    const sira = $(this).closest('tr').data('sira');
-    veri.hedefler[sira][this.dataset.alan] = Number(this.value);
-    kaydet('hedefler');
-    hedefleriHesapla();
-  });
-
-  hedefleriHesapla();
 
   // --- Ay değiştikçe limitleri yenile ---
   aySeciciyiBaslat(() => {

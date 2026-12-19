@@ -19,13 +19,6 @@ function cubuk(yuzde, renk = '') {
   return `<div class="meter ${renk}" style="--value:${yuzde}" role="img" aria-label="${yuzdeYaz(yuzde)}"><span></span></div>`;
 }
 
-// --- Hesaplanan tablo satırı: kalan tutar, çubuk ve yüzde ---
-function satiriHesapla($satir, hedef, tutar, renk, yazi) {
-  const yuzde = yuzdeBul(tutar, hedef);
-  $satir.find('.kalan').text(para(hedef - tutar));
-  $satir.find('.ilerleme').html(`${cubuk(yuzde, renk)}<small>${yuzdeYaz(yuzde)} · ${yazi}</small>`);
-}
-
 // --- Rozetler ---
 function kategoriRozeti(id) {
   return `<span class="badge-cat cat-${id}">${KATEGORILER[id].ad}</span>`;
@@ -67,7 +60,7 @@ function kategoriListesi(tur, adet) {
     const pay = yuzdeBul(ayToplami(id), ayToplami(tur));
 
     return `<li class="cat-row cat-${id}">
-      <span class="cat-name"><span class="dot"></span><i class="bi ${KATEGORILER[id].ikon}"></i>${KATEGORILER[id].ad}</span>
+      <span class="cat-name"><span class="dot"></span>${KATEGORILER[id].ad}</span>
       <span class="cat-value">${para(ayToplami(id))} <small>${yuzdeYaz(pay)}</small></span>
       ${cubuk(pay)}
     </li>`;

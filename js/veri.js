@@ -1,17 +1,17 @@
 /* veri.js | Örnek veriler, tarayıcıda saklama ve hesaplama fonksiyonları */
 
-// --- Kategoriler (gun: örnek geçmiş kayıtlarının ayın kaçında olduğu) ---
+// --- Kategoriler (grup: Bütçe sayfasındaki filtre butonları için) ---
 const KATEGORILER = {
-  kira:       { ad: 'Kira / Konut', tur: 'gider', grup: 'zorunlu', ikon: 'bi-house-door',       gun: '05' },
-  market:     { ad: 'Market',       tur: 'gider', grup: 'gunluk',  ikon: 'bi-basket',           gun: '12' },
-  ulasim:     { ad: 'Ulaşım',       tur: 'gider', grup: 'gunluk',  ikon: 'bi-bus-front',        gun: '08' },
-  fatura:     { ad: 'Fatura',       tur: 'gider', grup: 'zorunlu', ikon: 'bi-lightning-charge', gun: '15' },
-  eglence:    { ad: 'Eğlence',      tur: 'gider', grup: 'keyfi',   ikon: 'bi-controller',       gun: '20' },
-  saglik:     { ad: 'Sağlık',       tur: 'gider', grup: 'zorunlu', ikon: 'bi-heart-pulse',      gun: '18' },
-  diger:      { ad: 'Diğer',        tur: 'gider', grup: 'keyfi',   ikon: 'bi-three-dots',       gun: '25' },
-  maas:       { ad: 'Maaş',         tur: 'gelir', ikon: 'bi-briefcase',   gun: '01' },
-  freelans:   { ad: 'Freelans',     tur: 'gelir', ikon: 'bi-laptop',      gun: '14' },
-  gelirdiger: { ad: 'Diğer gelir',  tur: 'gelir', ikon: 'bi-plus-circle', gun: '10' }
+  kira:       { ad: 'Kira / Konut', tur: 'gider', grup: 'zorunlu' },
+  market:     { ad: 'Market',       tur: 'gider', grup: 'gunluk' },
+  ulasim:     { ad: 'Ulaşım',       tur: 'gider', grup: 'gunluk' },
+  fatura:     { ad: 'Fatura',       tur: 'gider', grup: 'zorunlu' },
+  eglence:    { ad: 'Eğlence',      tur: 'gider', grup: 'keyfi' },
+  saglik:     { ad: 'Sağlık',       tur: 'gider', grup: 'zorunlu' },
+  diger:      { ad: 'Diğer',        tur: 'gider', grup: 'keyfi' },
+  maas:       { ad: 'Maaş',         tur: 'gelir' },
+  freelans:   { ad: 'Freelans',     tur: 'gelir' },
+  gelirdiger: { ad: 'Diğer gelir',  tur: 'gelir' }
 };
 
 // --- Örnek veriler: geçmiş aylar (her kategori için aylık tek kayıt) ---
@@ -26,7 +26,7 @@ const GECMIS_AYLAR = {
 const GECMIS_ISLEMLER = Object.entries(GECMIS_AYLAR).flatMap(([ay, tutarlar]) =>
   Object.entries(tutarlar).map(([kategori, tutar]) => ({
     id: `${ay}-${kategori}`,
-    tarih: `${ay}-${KATEGORILER[kategori].gun}`,
+    tarih: `${ay}-05`,
     kategori: kategori,
     tutar: tutar,
     aciklama: KATEGORILER[kategori].ad
@@ -53,14 +53,8 @@ const KASIM_ISLEMLERI = [
   { id: 16, tarih: '2026-11-27', kategori: 'eglence',    tutar: 600,   aciklama: 'Sinema bileti' }
 ];
 
-// --- Örnek limitler ve birikim hedefleri ---
+// --- Örnek aylık limitler ---
 const ORNEK_LIMITLER = { kira: 9000, market: 6000, ulasim: 2500, fatura: 3000, eglence: 1500, saglik: 1500, diger: 1500 };
-
-const ORNEK_HEDEFLER = [
-  { ad: 'Acil durum fonu', hedef: 60000, biriken: 27000 },
-  { ad: 'Yeni bilgisayar', hedef: 35000, biriken: 31500 },
-  { ad: 'Yaz tatili',      hedef: 20000, biriken: 5000 }
-];
 
 // --- Tarayıcıda saklama (localStorage) ---
 function oku(anahtar, ornek) {
@@ -74,7 +68,6 @@ function kaydet(anahtar) {
 const veri = {
   islemler: oku('islemler', [...GECMIS_ISLEMLER, ...KASIM_ISLEMLERI]),
   limitler: oku('limitler', ORNEK_LIMITLER),
-  hedefler: oku('hedefler', ORNEK_HEDEFLER),
   ay: localStorage.getItem('ay') || '2026-11' // Ekranda gösterilen ay
 };
 

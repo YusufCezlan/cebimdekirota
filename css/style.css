@@ -89,6 +89,10 @@ a { text-underline-offset: 3px; }
 .tema-butonu { padding: 0.45rem 0.7rem; border: 1px solid var(--border); color: var(--text); }
 .tema-butonu:hover { background: var(--brand-soft); color: var(--brand-dark); }
 
+/* Tema ikonu: açık temada ay, koyu temada güneş */
+[data-bs-theme="light"] #tema-butonu .bi-sun,
+[data-bs-theme="dark"] #tema-butonu .bi-moon-stars { display: none; }
+
 .site-footer {
   background: #0f172a;
   color: #cbd5e1;
@@ -253,15 +257,6 @@ a { text-underline-offset: 3px; }
 .feature-card h3 { font-size: 1.1rem; }
 .feature-card p { color: var(--muted); margin: 0; }
 
-
-.cta-band {
-  background: linear-gradient(120deg, var(--band-from), var(--band-to));
-  color: #fff;
-  border-radius: calc(var(--radius) + 6px);
-  padding: 2.5rem;
-}
-.cta-band p { color: rgba(255, 255, 255, 0.85); }
-
 /* --- Tablo ve Rozetler --- */
 /* Gizli başlıklar tabloyu taşırmasın diye kaydırma alanı konumlu olmalı */
 .table-responsive { position: relative; overflow-y: hidden; }
@@ -354,7 +349,7 @@ a { text-underline-offset: 3px; }
   text-align: center;
 }
 .donut-center small { color: var(--muted); font-size: 0.78rem; }
-.donut-center strong { font-family: var(--font-heading); font-size: 1.2rem; }
+.donut-center strong { font-family: var(--font-heading); font-size: 1rem; }
 
 /* İlerleme çubuğu: --value yüzdesini JavaScript yazar, --c renktir */
 .meter {
@@ -410,7 +405,6 @@ a { text-underline-offset: 3px; }
 .legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: 0 0 1rem; padding: 0; list-style: none; font-size: 0.85rem; color: var(--muted); }
 .legend li { display: flex; align-items: center; gap: 0.45rem; }
 
-
 /* --- Form --- */
 .form-label { font-weight: 600; font-size: 0.9rem; }
 .form-control,
@@ -450,11 +444,6 @@ a { text-underline-offset: 3px; }
 }
 
 /* --- Bootstrap Bileşen Ayarları --- */
-.nav-tabs { border-bottom: 2px solid var(--border); gap: 0.25rem; }
-.nav-tabs .nav-link { border: 0; border-radius: 10px 10px 0 0; color: var(--muted); font-weight: 600; padding: 0.7rem 1.2rem; }
-.nav-tabs .nav-link:hover { color: var(--brand); background: var(--brand-soft); }
-.nav-tabs .nav-link.active { color: var(--brand); background: var(--surface); box-shadow: inset 0 -3px 0 var(--brand); }
-
 .accordion {
   --bs-accordion-border-color: var(--border);
   --bs-accordion-border-radius: var(--radius);
@@ -528,7 +517,6 @@ a { text-underline-offset: 3px; }
   .chart-cols { height: 200px; gap: 0.4rem; }
   .chart-bar { width: min(16px, 40%); }
   .stat-value { font-size: 1.35rem; }
-  .cta-band { padding: 1.6rem; }
   #kart-arama { width: 100%; }
   .table-modern { font-size: 0.85rem; }
 }
@@ -536,7 +524,3 @@ a { text-underline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
-
-/* --- Tema ikonu: açık temada ay, koyu temada güneş --- */
-[data-bs-theme="light"] #tema-butonu .bi-sun,
-[data-bs-theme="dark"] #tema-butonu .bi-moon-stars { display: none; }

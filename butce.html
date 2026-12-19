@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Kategori başına aylık harcama limiti belirle ve takip et.">
-  <title>Bütçe Hedefleri | Bütçem</title>
+  <title>Bütçe Limitleri | Bütçem</title>
   <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 
   <!-- --- Bootstrap 5 ve Bootstrap Icons --- -->
@@ -45,7 +45,7 @@
               <ul class="dropdown-menu dropdown-menu-end">
                 <li><a class="dropdown-item" href="kategoriler.html"><i class="bi bi-pie-chart"></i>Kategori Grafikleri</a></li>
                 <li><a class="dropdown-item" href="aylik-rapor.html"><i class="bi bi-calendar3"></i>Aylık Rapor</a></li>
-                <li><a class="dropdown-item active" href="butce.html"><i class="bi bi-bullseye"></i>Bütçe Hedefleri</a></li>
+                <li><a class="dropdown-item active" href="butce.html"><i class="bi bi-bullseye"></i>Bütçe Limitleri</a></li>
               </ul>
             </li>
             <li class="nav-item"><a class="nav-link" href="hakkinda.html">Hakkında</a></li>
@@ -64,10 +64,10 @@
       <nav aria-label="Sayfa yolu">
         <ol class="breadcrumb">
           <li class="breadcrumb-item"><a href="index.html">Ana Sayfa</a></li>
-          <li class="breadcrumb-item active" aria-current="page">Bütçe Hedefleri</li>
+          <li class="breadcrumb-item active" aria-current="page">Bütçe Limitleri</li>
         </ol>
       </nav>
-      <h1>Bütçe Hedefleri</h1>
+      <h1>Bütçe Limitleri</h1>
       <p>Kategori başına aylık limit belirle ve harcamanı bu limite göre takip et.</p>
     </div>
   </section>
@@ -127,36 +127,6 @@
         <p class="text-center text-muted-2 py-4 mb-0 d-none" id="sonuc-yok" role="status">Aramana uygun kategori yok.</p>
       </section>
 
-      <!-- --- Birikim Hedefleri Tablosu --- -->
-      <section class="card card-soft mt-5" aria-labelledby="hedef-baslik"><div class="card-body p-4">
-        <h2 class="h5" id="hedef-baslik">Birikim hedefleri</h2>
-        <p class="small text-muted-2">Hedef veya biriken tutarı değiştir; kalan ve ilerleme çubuğu otomatik hesaplansın.</p>
-        <div class="table-responsive">
-          <table class="table table-modern tablo-hesap" id="hedef-tablosu">
-            <caption class="visually-hidden">Birikim hedefleri, biriken ve kalan tutarlar</caption>
-            <thead>
-              <tr>
-                <th scope="col">Hedef</th>
-                <th scope="col">Hedef tutar (₺)</th>
-                <th scope="col">Biriken (₺)</th>
-                <th scope="col" class="text-end">Kalan</th>
-                <th scope="col">İlerleme</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-            <tfoot>
-              <tr>
-                <td>Toplam</td>
-                <td data-etiket="Hedef" id="toplam-hedef"></td>
-                <td data-etiket="Biriken" id="toplam-biriken"></td>
-                <td class="amount kalan" data-etiket="Kalan"></td>
-                <td class="ilerleme"></td>
-              </tr>
-            </tfoot>
-          </table>
-        </div>
-      </div></section>
-
       <!-- --- İpuçları (Accordion) --- -->
       <section class="mt-5" aria-labelledby="ipucu-baslik">
         <h2 class="h4 mb-3" id="ipucu-baslik">Bütçe belirleme ipuçları</h2>
@@ -201,7 +171,7 @@
           <ul>
             <li><a href="kategoriler.html">Kategori Grafikleri</a></li>
             <li><a href="aylik-rapor.html">Aylık Rapor</a></li>
-            <li><a href="butce.html">Bütçe Hedefleri</a></li>
+            <li><a href="butce.html">Bütçe Limitleri</a></li>
           </ul>
         </div>
         <div class="col-lg-3">
