@@ -16,7 +16,7 @@
   <text x="420" y="158" font-family="Arial, sans-serif" font-size="16" fill="#1e293b">₺ 640,00</text>
   <rect x="402" y="186" width="396" height="40" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
   <text x="420" y="212" font-family="Arial, sans-serif" font-size="16" fill="#1e293b">Haftalık market alışverişi</text>
-  <rect x="402" y="246" width="396" height="48" rx="24" fill="#0f766e"/>
+  <rect x="402" y="246" width="396" height="48" rx="24" fill="#12784a"/>
   <text x="600" y="277" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#fff">Kaydet</text>
   <circle cx="200" cy="200" r="70" fill="#f59e0b"/><circle cx="200" cy="200" r="52" fill="none" stroke="#fff" stroke-width="5" opacity="0.8"/>
   <text x="200" y="222" text-anchor="middle" font-family="Arial, sans-serif" font-size="60" font-weight="700" fill="#fff">₺</text>

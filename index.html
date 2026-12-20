@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="tr" data-palette="zumrut">
+<html lang="tr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Günlük gelir ve giderlerini kaydet, kategori bazlı grafiklerle incele ve aylık raporunu gör.">
-  <title>Ana Sayfa | Bütçem</title>
-  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <meta name="description" content="Gelir ve giderlerinizi kaydedin, kategori bazlı grafiklerle inceleyin ve aylık raporunuzu görüntüleyin.">
+  <title>Ana Sayfa | CebimdekiRota</title>
+  <link rel="icon" type="image/png" href="img/favicon.png">
 
   <!-- --- Bootstrap 5 ve Bootstrap Icons --- -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
@@ -14,7 +14,7 @@
   <!-- --- Google Fonts --- -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&family=Poppins:wght@600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 
   <!-- --- Site Stilleri ve Tema --- -->
   <link rel="stylesheet" href="css/variables.css">
@@ -27,8 +27,8 @@
     <nav class="navbar navbar-expand-lg" aria-label="Ana menü">
       <div class="container">
         <a class="navbar-brand" href="index.html">
-          <img src="img/logo.svg" alt="Bütçem logosu" width="34" height="34">
-          <span>Bütçem</span>
+          <img class="site-logo" src="img/logo.png" alt="CebimdekiRota logosu" width="34" height="34">
+          <span>CebimdekiRota</span>
         </a>
         <button type="button" class="btn tema-butonu ms-auto me-2 ms-lg-2 me-lg-0 order-lg-last" id="tema-butonu" aria-label="Temayı değiştir"><i class="bi bi-moon-stars"></i><i class="bi bi-sun"></i></button>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu"
@@ -39,6 +39,8 @@
           <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
             <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Ana Sayfa</a></li>
             <li class="nav-item"><a class="nav-link" href="islemler.html">İşlemler</a></li>
+            <li class="nav-item"><a class="nav-link" href="hakkinda.html">Hakkında</a></li>
+            <li class="nav-item"><a class="nav-link" href="iletisim.html">İletişim</a></li>
             <li class="nav-item dropdown">
               <a class="nav-link dropdown-toggle" href="#" role="button"
                  data-bs-toggle="dropdown" aria-expanded="false">Raporlar</a>
@@ -48,7 +50,6 @@
                 <li><a class="dropdown-item" href="butce.html"><i class="bi bi-bullseye"></i>Bütçe Limitleri</a></li>
               </ul>
             </li>
-            <li class="nav-item"><a class="nav-link" href="hakkinda.html">Hakkında</a></li>
             <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
               <a class="btn btn-brand" href="islemler.html#yeni-islem"><i class="bi bi-plus-lg"></i> İşlem Ekle</a>
             </li>
@@ -63,14 +64,14 @@
     <!-- --- Karşılama Alanı --- -->
     <section class="hero" aria-labelledby="hero-baslik">
       <div class="container">
-        <div class="row align-items-center g-4 g-lg-5">
+        <div class="row align-items-center g-4">
           <div class="col-lg-6">
             <p class="badge text-bg-light border mb-3 px-3 py-2"><i class="bi bi-stars text-warning"></i> Kişisel bütçe takibi</p>
-            <h1 id="hero-baslik">Paranın nereye gittiğini <span>tek ekranda</span> gör.</h1>
-            <p class="lead text-muted-2 mt-3">Gelir ve giderlerini kaydet, gelecek ayları planla, bütçeni verilerle yönet.</p>
+            <h1 id="hero-baslik">Paranızın nereye gittiğini <span>tek ekranda</span> görün.</h1>
+            <p class="lead text-muted-2 mt-3">Gelir ve giderlerinizi kaydedin, gelecek ayları planlayın, bütçenizi verilerle yönetin.</p>
             <div class="d-flex flex-wrap gap-2 mt-4">
               <a class="btn btn-brand btn-lg" href="islemler.html#yeni-islem"><i class="bi bi-plus-lg"></i> İşlem Ekle</a>
-              <a class="btn btn-outline-brand btn-lg" href="aylik-rapor.html"><i class="bi bi-bar-chart-line"></i> Aylık Raporu Gör</a>
+              <a class="btn btn-outline-brand btn-lg" href="aylik-rapor.html"><i class="bi bi-bar-chart-line"></i> Aylık Raporu Görüntüle</a>
             </div>
           </div>
           <div class="col-lg-6 d-none d-lg-block text-center">
@@ -148,9 +149,9 @@
         <div class="card card-soft"><div class="card-body">
           <div class="card-title-row">
             <h2 id="durum-baslik">Bütçe durumu</h2>
-            <a class="btn btn-outline-brand btn-sm" href="butce.html">Limitleri gör</a>
+            <a class="btn btn-outline-brand btn-sm" href="butce.html">Limitleri görüntüle</a>
           </div>
-            <p class="small text-muted-2">Limiti değiştir; kalan tutar ve ilerleme çubuğu otomatik hesaplansın.</p>
+            <p class="small text-muted-2">Limiti değiştirdiğinizde kalan tutar ve ilerleme çubuğu otomatik olarak güncellenir.</p>
             <div class="table-responsive">
               <table class="table table-modern tablo-hesap" id="butce-tablosu">
                 <caption class="visually-hidden">Kategorilere göre limit, harcanan ve kalan tutarlar</caption>
@@ -187,7 +188,7 @@
             <div class="card card-soft h-100"><div class="card-body">
               <div class="card-title-row">
                 <h2 id="son-baslik">Son işlemler</h2>
-                <a class="btn btn-outline-brand btn-sm" href="islemler.html">Tümünü gör</a>
+                <a class="btn btn-outline-brand btn-sm" href="islemler.html">Tümünü görüntüle</a>
               </div>
               <div class="table-responsive">
                 <table class="table table-modern">
@@ -201,7 +202,7 @@
           <div class="col-lg-4">
             <div class="card card-soft h-100"><div class="card-body">
               <div class="card-title-row">
-                <h2>En çok harcananlar</h2>
+                <h2>En yüksek harcamalar</h2>
                 <a href="kategoriler.html" class="small fw-semibold">Grafikler</a>
               </div>
               <ul class="list-unstyled m-0" id="en-coklar"></ul>
@@ -215,7 +216,10 @@
     <div class="container mb-5">
       <div class="alert alert-info alert-dismissible fade show d-flex align-items-start gap-2" role="alert">
         <i class="bi bi-info-circle-fill mt-1"></i>
-        <div>Başlangıçtaki rakamlar <strong>örnek verilerdir</strong>. İşlem ekledikçe tüm hesaplar güncellenir ve kayıtların yalnızca bu tarayıcıda saklanır.</div>
+        <div>
+          <p class="mb-2">Uygulama <strong>boş başlar</strong>. İşlem ekledikçe tüm hesaplar güncellenir ve kayıtlarınız yalnızca bu tarayıcıda saklanır. Uygulamayı incelemek için örnek senaryoyu yükleyebilirsiniz.</p>
+          <button type="button" class="btn btn-brand btn-sm" id="ornek-butonu"></button>
+        </div>
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Uyarıyı kapat"></button>
       </div>
     </div>
@@ -224,7 +228,7 @@
     <section class="section pt-0" aria-labelledby="nasil-baslik">
       <div class="container">
         <h2 class="section-title" id="nasil-baslik">3 adımda nasıl çalışır?</h2>
-        <p class="section-lead mb-4">Kaydet, kategorilere ayır, raporunu al.</p>
+        <p class="section-lead mb-4">Kaydedin, kategorilere ayırın, raporunuzu alın.</p>
         <div id="adimlar" class="carousel slide" data-bs-ride="carousel" role="region" aria-label="Kullanım adımları">
           <div class="carousel-indicators">
             <button type="button" data-bs-target="#adimlar" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Adım 1"></button>
@@ -234,15 +238,15 @@
           <div class="carousel-inner">
             <div class="carousel-item active">
               <img src="img/slide-1.svg" class="d-block w-100" width="1200" height="420" alt="Gelir veya gider türü seçilen ve tutarı girilen işlem formu">
-              <div class="carousel-caption"><h3>1. İşlemini kaydet</h3><p>Gelir mi gider mi, ne kadar ve hangi kategori. Birkaç saniyede biter.</p></div>
+              <div class="carousel-caption"><h3>1. İşleminizi kaydedin</h3><p>Türü, tutarı ve kategoriyi seçin. İşlem birkaç saniyede kaydedilir.</p></div>
             </div>
             <div class="carousel-item">
               <img src="img/slide-2.svg" class="d-block w-100" width="1200" height="420" alt="Renkli halka grafik ve yanında kategori etiketleri">
-              <div class="carousel-caption"><h3>2. Kategorilere ayır</h3><p>Kira, market, ulaşım gibi gruplarla paranın nereye gittiğini gör.</p></div>
+              <div class="carousel-caption"><h3>2. Kategorilere ayırın</h3><p>Kira, market ve ulaşım gibi kategorilerle harcamalarınızın dağılımını görün.</p></div>
             </div>
             <div class="carousel-item">
               <img src="img/slide-3.svg" class="d-block w-100" width="1200" height="420" alt="Aylık gelir ve gider sütun grafiği">
-              <div class="carousel-caption"><h3>3. Aylık raporunu al</h3><p>Aylar arası farkları karşılaştır, bütçeni buna göre ayarla.</p></div>
+              <div class="carousel-caption"><h3>3. Aylık raporunuzu alın</h3><p>Aylar arasındaki farkları karşılaştırın ve bütçenizi buna göre planlayın.</p></div>
             </div>
           </div>
           <button class="carousel-control-prev" type="button" data-bs-target="#adimlar" data-bs-slide="prev">
@@ -260,11 +264,11 @@
   <footer class="site-footer">
     <div class="container">
       <div class="row g-4">
-        <div class="col-lg-4">
+        <div class="col-lg-3">
           <a class="d-inline-flex align-items-center gap-2 mb-3 text-white fw-heading fs-4 fw-bold" href="index.html">
-            <img src="img/logo.svg" alt="Bütçem logosu" width="34" height="34" loading="lazy"> Bütçem
+            <img class="site-logo" src="img/logo.png" alt="CebimdekiRota logosu" width="34" height="34" loading="lazy"> CebimdekiRota
           </a>
-          <p class="mb-0">Günlük gelir ve giderlerini tek yerden kaydet, kategorilere göre incele ve ay sonunda raporunu gör.</p>
+          <p class="mb-0">Gelir ve giderlerinizi tek yerden kaydedin, kategorilere göre inceleyin ve ay sonunda raporunuzu görüntüleyin.</p>
         </div>
         <div class="col-6 col-lg-2">
           <h2>Sayfalar</h2>
@@ -282,18 +286,18 @@
             <li><a href="butce.html">Bütçe Limitleri</a></li>
           </ul>
         </div>
-        <div class="col-lg-3">
+        <div class="col-lg-4">
           <h2>İletişim</h2>
           <ul>
             <li><a href="iletisim.html"><i class="bi bi-chat-dots"></i> İletişim formu</a></li>
-            <li><a href="mailto:iletisim@butcem.example"><i class="bi bi-envelope"></i> iletisim@butcem.example</a></li>
+            <li><a href="mailto:iletisim@cebimdekirota.example"><i class="bi bi-envelope"></i> iletisim@cebimdekirota.example</a></li>
             <li><i class="bi bi-geo-alt"></i> Kırklareli Üniversitesi</li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2">
-        <span>&copy; 2026 Bütçem. Web Programlama 1 dönem ödevi.</span>
-        <span>Kırklareli Üniversitesi, Yazılım Mühendisliği</span>
+        <span>&copy; 2026 CebimdekiRota. Tüm hakları saklıdır.</span>
+        <span>Kayıtlarınız yalnızca bu tarayıcıda saklanır.</span>
       </div>
     </div>
   </footer>

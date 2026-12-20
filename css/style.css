@@ -1,4 +1,4 @@
-/* style.css | Bütçem, ortak stiller (tüm sayfalar) */
+/* style.css | CebimdekiRota, ortak stiller (tüm sayfalar) */
 
 /* --- Temel Ayarlar --- */
 :root {
@@ -93,6 +93,9 @@ a { text-underline-offset: 3px; }
 [data-bs-theme="light"] #tema-butonu .bi-sun,
 [data-bs-theme="dark"] #tema-butonu .bi-moon-stars { display: none; }
 
+/* Logodaki siyah yol koyu zeminde kaybolmasın diye logonun arkasında beyaz bir kutu durur */
+.site-logo { background: #fff; border-radius: 8px; padding: 2px; }
+
 .site-footer {
   background: #0f172a;
   color: #cbd5e1;
@@ -100,10 +103,13 @@ a { text-underline-offset: 3px; }
   margin-top: 3rem;
 }
 .site-footer h2 { color: #fff; font-size: 1rem; margin-bottom: 1rem; }
-.site-footer a { color: #cbd5e1; text-decoration: none; }
+/* overflow-wrap: uzun e-posta adresi dar sütundan taşmasın */
+.site-footer a { color: #cbd5e1; text-decoration: none; overflow-wrap: anywhere; }
 .site-footer a:hover { color: #fff; text-decoration: underline; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; }
 .site-footer li { margin-bottom: 0.5rem; }
+/* Simge ile yazı yan yana durur; uzun e-posta adresi kırılsa bile simge alt satıra düşmez */
+.site-footer li a { display: flex; align-items: baseline; gap: 0.35rem; }
 .footer-bottom {
   border-top: 1px solid #1e293b;
   margin-top: 2rem;
@@ -465,7 +471,18 @@ a { text-underline-offset: 3px; }
 }
 .carousel-caption h3 { font-size: 1.1rem; margin-bottom: 0.2rem; }
 .carousel-caption p { margin: 0; font-size: 0.9rem; }
-.carousel-indicators [data-bs-target] { background-color: var(--brand); }
+
+/* Şerit iki temada da koyu olduğu için yazı hep açık renk kalır.
+   Bootstrap koyu temada bu yazıyı ve noktaları siyaha çevirir; aşağıdaki seçiciler onu ezer */
+.carousel .carousel-caption,
+[data-bs-theme="dark"] .carousel .carousel-caption { color: #cbd5e1; }
+.carousel .carousel-caption h3 { color: #fff; }
+.carousel .carousel-indicators [data-bs-target],
+[data-bs-theme="dark"] .carousel .carousel-indicators [data-bs-target] { background-color: #86efac; }
+
+/* Görseller açık renk olduğu için oklar iki temada da koyu durur */
+.carousel .carousel-control-prev-icon,
+.carousel .carousel-control-next-icon { filter: invert(1) grayscale(100); }
 
 .alert { border-radius: var(--radius-sm); }
 .modal-content { border: 0; border-radius: var(--radius); }
@@ -513,6 +530,8 @@ a { text-underline-offset: 3px; }
 }
 
 @media (max-width: 575.98px) {
+  /* Uzun site adı telefonda menü butonunu alt satıra itmesin */
+  .navbar-brand { font-size: 1.1rem; gap: 0.4rem; margin-right: 0.5rem; }
   .donut { width: 190px; }
   .chart-cols { height: 200px; gap: 0.4rem; }
   .chart-bar { width: min(16px, 40%); }
