@@ -63,8 +63,32 @@ $(function () {
     tabloyuHesapla();
   });
 
+  // --- Örnek senaryo butonu: yüklüyse kaldırır, değilse yükler ---
+  function ornekYukluMu() {
+    return veri.islemler.some(islem => islem.ornek);
+  }
+
+  function ornekButonunuGuncelle() {
+    $('#ornek-butonu').html(ornekYukluMu()
+      ? '<i class="bi bi-trash3"></i> Örnek verileri kaldır'
+      : '<i class="bi bi-magic"></i> Örnek senaryoyu yükle');
+  }
+
+  $('#ornek-butonu').on('click', () => {
+    const yukluydu = ornekYukluMu();
+
+    // Kullanıcının kendi kayıtlarına dokunulmaz
+    veri.islemler = veri.islemler.filter(islem => !islem.ornek);
+    if (!yukluydu) veri.islemler.push(...ornekIslemler());
+
+    kaydet('islemler');
+    ayiDegistir(BU_AY);
+    bildir(yukluydu ? 'Örnek veriler kaldırıldı.' : 'Örnek senaryo yüklendi.', yukluydu ? 'danger' : 'success');
+  });
+
   // --- Ay değiştikçe sayfayı yenile ---
   aySeciciyiBaslat(() => {
+    ornekButonunuGuncelle();
     ozetiGoster();
     tabloyuHesapla();
     $('#son-islemler').html(islemSatirlari(5));

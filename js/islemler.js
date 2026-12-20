@@ -25,7 +25,7 @@ $(function () {
   function kategorileriDoldur() {
     const tur = $('input[name="tur"]:checked').val();
     const secenekler = kategoriler(tur).map(id => `<option value="${id}">${KATEGORILER[id].ad}</option>`);
-    $('#kategori').html('<option value="" selected disabled>Kategori seç</option>' + secenekler.join(''));
+    $('#kategori').html('<option value="" selected disabled>Kategori seçin</option>' + secenekler.join(''));
   }
 
   $('input[name="tur"]').on('change', kategorileriDoldur);

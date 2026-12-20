@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="tr" data-palette="zumrut">
+<html lang="tr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Bütçem'in amacı, özellikleri, ekibi ve geliştirme planı.">
-  <title>Hakkında | Bütçem</title>
-  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <meta name="description" content="CebimdekiRota'nın amacı, özellikleri ve yol haritası.">
+  <title>Hakkında | CebimdekiRota</title>
+  <link rel="icon" type="image/png" href="img/favicon.png">
 
   <!-- --- Bootstrap 5 ve Bootstrap Icons --- -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
@@ -14,7 +14,7 @@
   <!-- --- Google Fonts --- -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&family=Poppins:wght@600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 
   <!-- --- Site Stilleri ve Tema --- -->
   <link rel="stylesheet" href="css/variables.css">
@@ -27,8 +27,8 @@
     <nav class="navbar navbar-expand-lg" aria-label="Ana menü">
       <div class="container">
         <a class="navbar-brand" href="index.html">
-          <img src="img/logo.svg" alt="Bütçem logosu" width="34" height="34">
-          <span>Bütçem</span>
+          <img class="site-logo" src="img/logo.png" alt="CebimdekiRota logosu" width="34" height="34">
+          <span>CebimdekiRota</span>
         </a>
         <button type="button" class="btn tema-butonu ms-auto me-2 ms-lg-2 me-lg-0 order-lg-last" id="tema-butonu" aria-label="Temayı değiştir"><i class="bi bi-moon-stars"></i><i class="bi bi-sun"></i></button>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu"
@@ -39,6 +39,8 @@
           <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
             <li class="nav-item"><a class="nav-link" href="index.html">Ana Sayfa</a></li>
             <li class="nav-item"><a class="nav-link" href="islemler.html">İşlemler</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="hakkinda.html">Hakkında</a></li>
+            <li class="nav-item"><a class="nav-link" href="iletisim.html">İletişim</a></li>
             <li class="nav-item dropdown">
               <a class="nav-link dropdown-toggle" href="#" role="button"
                  data-bs-toggle="dropdown" aria-expanded="false">Raporlar</a>
@@ -48,7 +50,6 @@
                 <li><a class="dropdown-item" href="butce.html"><i class="bi bi-bullseye"></i>Bütçe Limitleri</a></li>
               </ul>
             </li>
-            <li class="nav-item"><a class="nav-link active" aria-current="page" href="hakkinda.html">Hakkında</a></li>
             <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
               <a class="btn btn-brand" href="islemler.html#yeni-islem"><i class="bi bi-plus-lg"></i> İşlem Ekle</a>
             </li>
@@ -68,7 +69,7 @@
         </ol>
       </nav>
       <h1>Hakkında</h1>
-      <p>Bütçem neden var, ne yapıyor ve nasıl geliştiriliyor?</p>
+      <p>CebimdekiRota'nın amacı, sunduğu özellikler ve yol haritası.</p>
     </div>
   </section>
 
@@ -77,16 +78,16 @@
     <!-- --- Amaç --- -->
     <section class="section" aria-labelledby="amac-baslik">
       <div class="container">
-        <div class="row align-items-center g-4 g-lg-5">
+        <div class="row align-items-center g-4">
           <div class="col-lg-6 order-lg-2">
             <img class="img-fluid rounded-4" src="img/about.svg" width="560" height="400" loading="lazy"
                  alt="Üst üste duran madeni paralar ve yükselen sütun grafik">
           </div>
           <div class="col-lg-6 order-lg-1">
             <h2 class="section-title" id="amac-baslik">Amacımız</h2>
-            <p class="section-lead">Bütçem'in temel amacı, kullanıcıların günlük gelir ve gider akışlarını tek bir platformda kayıt altına almasını sağlamaktır.</p>
-            <p>Güncel bakiye durumunu anlık takip edebilmek ve elde edilen finansal verilerle bütçeyi daha verimli yönetebilmek hedeflenir. Site yalnızca ön yüzden oluşur. Hesaplamalar JavaScript ile yapılır, kayıtlar tarayıcıda saklanır.</p>
-            <h3 class="h5 mt-4">Neler yapılabiliyor?</h3>
+            <p class="section-lead">CebimdekiRota'nın temel amacı, kullanıcıların günlük gelir ve gider akışlarını tek bir platformda kayıt altına almasını sağlamaktır.</p>
+            <p>Güncel bakiye durumunu anlık takip edebilmek ve elde edilen finansal verilerle bütçeyi daha verimli yönetebilmek hedeflenir. Hesap açmanız gerekmez. Hesaplamalar tarayıcınızda yapılır ve kayıtlarınız yalnızca kendi cihazınızda saklanır.</p>
+            <h3 class="h5 mt-4">Özellikler</h3>
             <ul class="list-unstyled m-0">
               <li class="mb-2"><i class="bi bi-check-circle-fill text-income"></i> Gelir ve gider kaydı ekleme</li>
               <li class="mb-2"><i class="bi bi-check-circle-fill text-income"></i> Kategori bazlı halka ve çubuk grafikler</li>
@@ -98,22 +99,22 @@
       </div>
     </section>
 
-    <!-- --- Geliştirme Planı --- -->
+    <!-- --- Yol Haritası --- -->
     <section class="section pt-0" aria-labelledby="plan-baslik">
       <div class="container">
-        <h2 class="section-title mb-4" id="plan-baslik">Geliştirme planı</h2>
+        <h2 class="section-title mb-4" id="plan-baslik">Yol haritası</h2>
         <div class="row g-3">
           <div class="col-md-4"><article class="card card-soft feature-card h-100"><div class="card-body">
             <span class="stat-icon is-income"><i class="bi bi-1-circle"></i></span>
-            <h3>Ön yüz (şu an)</h3><p>HTML, CSS, Bootstrap, JavaScript ve jQuery ile duyarlı ve etkileşimli sayfalar.</p>
+            <h3>Mevcut sürüm</h3><p>Gelir ve gider kaydı, kategori grafikleri, aylık rapor ve bütçe limitleri.</p>
           </div></article></div>
           <div class="col-md-4"><article class="card card-soft feature-card h-100"><div class="card-body">
             <span class="stat-icon"><i class="bi bi-2-circle"></i></span>
-            <h3>Arka yüz</h3><p>Kullanıcı girişi ve işlemlerin veritabanına kaydı.</p>
+            <h3>Planlanan</h3><p>Hesap açma ve kayıtların cihazlar arasında eşitlenmesi.</p>
           </div></article></div>
           <div class="col-md-4"><article class="card card-soft feature-card h-100"><div class="card-body">
             <span class="stat-icon is-accent"><i class="bi bi-3-circle"></i></span>
-            <h3>Geliştirmeler</h3><p>Dışa aktarma, e-posta bildirimleri ve çoklu hesap.</p>
+            <h3>Uzun vadede</h3><p>Dışa aktarma, e-posta bildirimleri ve çoklu hesap.</p>
           </div></article></div>
         </div>
       </div>
@@ -124,11 +125,11 @@
   <footer class="site-footer">
     <div class="container">
       <div class="row g-4">
-        <div class="col-lg-4">
+        <div class="col-lg-3">
           <a class="d-inline-flex align-items-center gap-2 mb-3 text-white fw-heading fs-4 fw-bold" href="index.html">
-            <img src="img/logo.svg" alt="Bütçem logosu" width="34" height="34" loading="lazy"> Bütçem
+            <img class="site-logo" src="img/logo.png" alt="CebimdekiRota logosu" width="34" height="34" loading="lazy"> CebimdekiRota
           </a>
-          <p class="mb-0">Günlük gelir ve giderlerini tek yerden kaydet, kategorilere göre incele ve ay sonunda raporunu gör.</p>
+          <p class="mb-0">Gelir ve giderlerinizi tek yerden kaydedin, kategorilere göre inceleyin ve ay sonunda raporunuzu görüntüleyin.</p>
         </div>
         <div class="col-6 col-lg-2">
           <h2>Sayfalar</h2>
@@ -146,18 +147,18 @@
             <li><a href="butce.html">Bütçe Limitleri</a></li>
           </ul>
         </div>
-        <div class="col-lg-3">
+        <div class="col-lg-4">
           <h2>İletişim</h2>
           <ul>
             <li><a href="iletisim.html"><i class="bi bi-chat-dots"></i> İletişim formu</a></li>
-            <li><a href="mailto:iletisim@butcem.example"><i class="bi bi-envelope"></i> iletisim@butcem.example</a></li>
+            <li><a href="mailto:iletisim@cebimdekirota.example"><i class="bi bi-envelope"></i> iletisim@cebimdekirota.example</a></li>
             <li><i class="bi bi-geo-alt"></i> Kırklareli Üniversitesi</li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2">
-        <span>&copy; 2026 Bütçem. Web Programlama 1 dönem ödevi.</span>
-        <span>Kırklareli Üniversitesi, Yazılım Mühendisliği</span>
+        <span>&copy; 2026 CebimdekiRota. Tüm hakları saklıdır.</span>
+        <span>Kayıtlarınız yalnızca bu tarayıcıda saklanır.</span>
       </div>
     </div>
   </footer>
